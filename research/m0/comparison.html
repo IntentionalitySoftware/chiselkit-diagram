@@ -1,0 +1,1028 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChiselKit Diagram: layout comparisons</title><style>
+/* capy:page:start */
+/* Standalone page base stylesheet (inlined by scripts/inline.mjs).
+   Colors resolve from the viewer's theme variables first, then default light/dark tokens via light-dark(). */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: var(--capy-bg, light-dark(#ffffff, #09090a));
+  --panel: var(--capy-panel, light-dark(#f6f6f8, #121213));
+  --card: var(--capy-card, light-dark(#ffffff, #18181a));
+  --card-hover: var(--capy-card-hover, light-dark(#f4f4f6, #1f1f20));
+  --popover: var(--capy-popover, light-dark(#ffffff, #222223));
+  --secondary: var(--capy-secondary, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08)));
+  --section: var(--capy-section, light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04)));
+  --popover-hover: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.065));
+  --input: var(--capy-input, var(--card));
+  --button: var(--capy-button, light-dark(#ffffff, rgba(255, 255, 255, 0.07)));
+  --button-hover: var(--capy-button-hover, light-dark(#f4f4f6, rgba(255, 255, 255, 0.1)));
+  --fill-strong: light-dark(#e1e1e3, #353537);
+  --overlay: light-dark(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65));
+
+  --text: var(--capy-text, light-dark(#18181b, #ebebec));
+  --muted-1: var(--capy-muted-foreground-1, light-dark(#626268, #a3a3a6));
+  --muted-2: var(--capy-muted-foreground-2, light-dark(#76767c, #8e8e93));
+  --muted-3: var(--capy-muted-foreground-3, light-dark(#a4a4a8, #5d5d60));
+  --icon-muted: var(--capy-icon-muted, light-dark(#8d8d91, #5f5f62));
+
+  --border-1: var(--capy-border-1, light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.09)));
+  --border-2: var(--capy-border-2, light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.14)));
+  --border-3: var(--capy-border-3, light-dark(rgba(0, 0, 0, 0.19), rgba(255, 255, 255, 0.2)));
+
+  --primary: var(--capy-primary, light-dark(#3b5de8, #456af6));
+  --primary-ink: var(--capy-primary-ink, light-dark(#3550d6, #7699fb));
+  --primary-text: var(--capy-primary-text, #ffffff);
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+  --ring: var(--primary);
+  --destructive: var(--capy-destructive, light-dark(#c7332f, #e5534b));
+  --success: var(--capy-success, light-dark(#1f9d3a, #3fb950));
+  --warning: var(--capy-warning-fg, light-dark(#946900, #e8c547));
+  --warning-fg: var(--warning);
+  --destructive-soft: color-mix(in srgb, var(--destructive) 18%, transparent);
+  --info: var(--capy-info, light-dark(#0b7fe0, #4aa3f5));
+
+  --chart-1: var(--capy-chart-1, var(--primary));
+  --chart-2: var(--capy-chart-2, light-dark(#c9c9cf, #5a5a64));
+  --chart-grid: var(--border-1);
+
+  --sh-plate: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3));
+  --sh-card:
+    0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.07)),
+    0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.3));
+  --sh-overlay:
+    0 0 0 0.5px var(--border-2), 0 8px 24px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5));
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-card: 10px;
+  --radius-panel: 10px;
+
+  --font-sans:
+    Inter, "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+    sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 450;
+  font-feature-settings: "cv01", "cv05", "cv08", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 560;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+a {
+  color: var(--primary-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+strong,
+b {
+  font-weight: 560;
+}
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--muted-1);
+}
+
+/* Charts drawn by chart.js; sit directly on the page canvas. */
+.chart {
+  padding: 8px 0 4px;
+}
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 18px;
+}
+.chart-head h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.chart-head p {
+  font-size: 13.5px;
+  color: var(--muted-2);
+}
+.chart .plot {
+  font-size: 12px;
+}
+.chart svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart .grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.chart .zero {
+  stroke: var(--border-2);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.chart .axis {
+  fill: var(--muted-2);
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+}
+.chart .legend {
+  fill: var(--muted-1);
+  font-family: var(--font-sans);
+  font-size: 1em;
+}
+.chart .bar {
+  fill: var(--chart-2);
+}
+.chart .bar.hot {
+  fill: var(--chart-1);
+}
+.chart .line {
+  fill: none;
+  stroke: var(--chart-1);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart .line.muted {
+  stroke: var(--chart-2);
+}
+.chart .area {
+  fill: color-mix(in srgb, var(--chart-1) 10%, transparent);
+}
+.chart .dot {
+  fill: var(--chart-1);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.chart .label {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.chart .label.muted {
+  fill: light-dark(#525259, #c4c4ca);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Capy page stylesheet: documents, reports, dashboards, comparisons. Goes under style.css in the same <style>. */
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 40px 96px;
+}
+.page.wide {
+  max-width: 1200px;
+}
+.prose,
+.doc-head,
+.page > p,
+.page > ul,
+.page > ol,
+section > p,
+section > ul,
+section > ol,
+section > h2,
+section > h3,
+section > .intro {
+  max-width: 680px;
+}
+
+.doc-head {
+  margin: 0 0 48px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-1);
+}
+.doc-head:has(+ .contents),
+.doc-head:has(+ .stats),
+.doc-head:has(+ section > .stats:first-child) {
+  margin-bottom: 28px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.kicker {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--muted-1);
+}
+.title {
+  font-size: 38px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+}
+.lede {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted-1);
+}
+.lede strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.byline {
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--muted-2);
+}
+
+section {
+  margin-top: 56px;
+  scroll-margin-top: 28px;
+}
+.doc-head + section,
+.contents + section {
+  margin-top: 0;
+}
+section > h2,
+.h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+}
+section > h2 + *,
+.h2 + * {
+  margin-top: 14px;
+}
+.intro,
+section > .lede {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  margin: 32px 0 0;
+  scroll-margin-top: 28px;
+}
+h3 + * {
+  margin-top: 8px;
+}
+section > p + p,
+.prose > p + p,
+section > :is(ul, ol, pre, blockquote) + p {
+  margin-top: 16px;
+}
+section ul,
+section ol,
+.prose ul,
+.prose ol {
+  margin: 16px 0 0;
+  padding-left: 1.3em;
+}
+section li + li,
+.prose li + li {
+  margin-top: 8px;
+}
+li::marker {
+  color: var(--muted-3);
+}
+section > * + .block,
+.block + * {
+  margin-top: 32px;
+}
+.block {
+  margin-top: 32px;
+}
+
+:not(pre) > code {
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--secondary);
+  font-size: 0.86em;
+}
+pre {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+  background: var(--panel);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+blockquote {
+  margin: 24px 0 0;
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--border-2);
+  color: var(--muted-1);
+  font-size: 17px;
+}
+hr {
+  margin: 44px 0;
+  border: 0;
+  border-top: 1px solid var(--border-1);
+}
+
+.contents {
+  max-width: 680px;
+  margin: 0 0 48px;
+  padding: 4px 0;
+  border-top: 1px solid var(--border-1);
+  border-bottom: 1px solid var(--border-1);
+}
+.doc-head + .contents {
+  margin-top: 0;
+}
+.contents ol {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0;
+  columns: 2;
+  column-gap: 48px;
+  counter-reset: c;
+}
+.contents li {
+  break-inside: avoid;
+  counter-increment: c;
+}
+.contents a {
+  display: flex;
+  gap: 14px;
+  padding: 5px 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted-1);
+  text-decoration: none;
+}
+.contents a::before {
+  content: counter(c, decimal-leading-zero);
+  flex: none;
+  color: var(--muted-3);
+  font-variant-numeric: tabular-nums;
+}
+.contents a:hover {
+  color: var(--text);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 28px 44px;
+}
+.cols.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cols.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cols.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.col {
+  min-width: 0;
+}
+.col > h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.col > p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.col > * + * {
+  margin-top: 6px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-1);
+  background: var(--panel);
+}
+.card > h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.card > p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.card > * + * {
+  margin-top: 6px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+.cards.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.note {
+  max-width: 680px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.note > strong:first-child {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-weight: 560;
+}
+.note[data-kind="warning"] > strong:first-child {
+  color: var(--warning);
+}
+.note[data-kind="danger"] > strong:first-child {
+  color: var(--destructive);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px 32px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border-1);
+  border-bottom: 1px solid var(--border-1);
+}
+.stat {
+  min-width: 0;
+}
+.stat .label {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--muted-1);
+}
+.stat .value {
+  margin-top: 8px;
+  font-size: 36px;
+  line-height: 1.05;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.stat .value small,
+.stat .value .unit {
+  margin-left: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--muted-1);
+}
+.stat .delta {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.good,
+.up,
+.compare td.good,
+.compare td.up {
+  color: var(--success);
+}
+.bad,
+.down,
+.compare td.bad,
+.compare td.down {
+  color: var(--destructive);
+}
+
+.table {
+  overflow-x: auto;
+}
+.table.card {
+  padding: 8px 20px 4px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+}
+th {
+  padding: 12px 16px 10px 0;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted-1);
+  border-bottom: 1px solid var(--border-2);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 16px 13px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-1);
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+td .sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted-2);
+}
+td.lead {
+  font-weight: 500;
+}
+.caption,
+figcaption {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted-2);
+}
+
+.compare th.pick,
+.compare td.pick {
+  color: var(--text);
+}
+.compare th.pick {
+  color: var(--primary-ink);
+}
+.compare td {
+  color: var(--muted-1);
+}
+.compare td.lead {
+  color: var(--text);
+}
+
+figure {
+  margin: 0;
+}
+.diagram {
+  padding: 8px 0;
+  overflow-x: auto;
+}
+.diagram .node {
+  fill: var(--panel);
+  stroke: var(--border-3);
+  stroke-width: 1;
+}
+.diagram .node.hot {
+  stroke: var(--primary);
+}
+.diagram .node.warn {
+  stroke: var(--warning);
+}
+.diagram .node.danger {
+  stroke: var(--destructive);
+}
+.diagram .edge {
+  fill: none;
+  stroke: var(--muted-3);
+  stroke-width: 1.25;
+}
+.diagram .edge.hot {
+  stroke: var(--primary);
+}
+.diagram .edge.warn {
+  stroke: var(--warning);
+}
+.diagram .edge.danger {
+  stroke: var(--destructive);
+}
+.diagram .arrow {
+  fill: var(--muted-3);
+}
+.diagram .arrow.hot {
+  fill: var(--primary);
+}
+.diagram .arrow.warn {
+  fill: var(--warning);
+}
+.diagram .arrow.danger {
+  fill: var(--destructive);
+}
+.diagram .t {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+.diagram .s {
+  fill: var(--muted-1);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.shot img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+}
+.shot-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.shot-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+dialog.lightbox {
+  max-width: min(94vw, 1320px);
+  max-height: 92vh;
+  padding: 12px;
+  border: 1px solid var(--border-2);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--sh-overlay);
+}
+dialog.lightbox::backdrop {
+  background: var(--overlay);
+}
+dialog.lightbox img {
+  max-height: 82vh;
+  width: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+.on-dark {
+  display: none;
+}
+:root[data-theme="dark"] .on-light {
+  display: none;
+}
+:root[data-theme="dark"] .on-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .on-light {
+    display: none;
+  }
+  :root:not([data-theme]) .on-dark {
+    display: block;
+  }
+}
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+  background: var(--section);
+}
+.tabs button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-1);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast),
+    background var(--duration-fast);
+}
+.tabs button:hover {
+  color: var(--text);
+}
+.tabs button[aria-selected="true"],
+.tabs button[aria-pressed="true"],
+.tabs button.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--sh-plate);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.timeline li {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-1);
+}
+.timeline li:last-child {
+  border-bottom: 1px solid var(--border-1);
+}
+.timeline .when {
+  font-size: 14px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.timeline .what {
+  font-weight: 560;
+}
+.timeline .detail {
+  grid-column: 2;
+  font-size: 15px;
+  color: var(--muted-1);
+}
+.timeline li[data-state="current"] .when {
+  color: var(--primary-ink);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--muted-1);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: 2px;
+}
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--badge-dot, var(--muted-3));
+}
+.badge[data-color="accent"] {
+  --badge-dot: var(--primary);
+}
+.badge[data-color="success"] {
+  --badge-dot: var(--success);
+}
+.badge[data-color="warning"] {
+  --badge-dot: var(--warning);
+}
+.badge[data-color="danger"] {
+  --badge-dot: var(--destructive);
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  box-shadow:
+    0 0 0 0.5px var(--border-2),
+    0 1px 0 var(--border-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.footnotes {
+  max-width: 680px;
+  margin-top: 56px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+.page > footer {
+  max-width: 680px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-1);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+.footnotes ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.footnotes li + li {
+  margin-top: 6px;
+}
+sup {
+  line-height: 0;
+  font-size: 11px;
+}
+sup a {
+  text-decoration: none;
+  padding: 0 1px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .cols.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 40px 20px 80px;
+  }
+  .doc-head {
+    margin-bottom: 40px;
+  }
+  .title {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    font-size: 17px;
+  }
+  section {
+    margin-top: 48px;
+  }
+  section > h2,
+  .h2 {
+    font-size: 22px;
+  }
+  .contents {
+    display: none;
+  }
+  .split,
+  .shot-pair,
+  .cols.two,
+  .cols.three,
+  .cols.four,
+  .cards.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    padding: 18px 0;
+  }
+  .stat .value {
+    font-size: 28px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .table.card {
+    padding: 4px 16px;
+  }
+  .timeline li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timeline .detail {
+    grid-column: 1;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+  .stats,
+  .chart,
+  .diagram,
+  .note,
+  .card,
+  pre {
+    break-inside: avoid;
+  }
+  section > h2,
+  h3 {
+    break-after: avoid;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555;
+  }
+  @page {
+    margin: 0.75in;
+  }
+}
+/* capy:page:end */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 6px}.grid[hidden]{display:none}.grid figure{text-align:center;margin:0;min-width:0}.grid h3{font-size:15px;margin:0}.metric{font-size:13px;color:var(--muted-1);margin:3px 0 14px;font-variant-numeric:tabular-nums}.grid svg{display:block;width:100%;height:auto;margin:auto}.grid text{text-anchor:middle;font:13px Menlo,monospace;fill:var(--text)}.grid .tag{font:11px Menlo,monospace;fill:var(--primary-ink)}.grid polyline,.grid .group{fill:none;stroke:var(--muted-1);stroke-width:1.6}.grid .group{stroke-dasharray:5 4;stroke:var(--muted-3)}.grid g rect,.grid polygon{stroke:var(--primary-ink);fill:var(--bg);stroke-width:1.4}.grid .added rect{fill:var(--primary-soft);stroke-width:2.6}.grid .label{fill:var(--bg)}.grid .fail{stroke:var(--danger, var(--text));stroke-width:2.6}.grid figure:first-child g rect,.grid figure:first-child polygon{stroke:var(--muted-1)}.kicker+h2{margin-top:6px}.page section{margin-top:46px}.page section:first-of-type{margin-top:22px}.intro{max-width:78ch}.tabs{margin:6px 0} @media(max-width:820px){.grid{grid-template-columns:1fr;gap:30px}.grid figure{width:100%;max-width:420px;margin:auto}} @media print{.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs{display:none}.page section{break-inside:avoid}}
+</style></head><body><main class="page wide"><header class="doc-head"><p class="kicker">ChiselKit Diagram / M0</p><h1 class="title">Three layouts, six everyday edits</h1><p class="lede">Dugong placed 50 nodes and 80 edges in <strong>0.59 ms at p95</strong>, including the WASM boundary. Its visible geometry matched the other Rust port on all 12 originals. Neither port solves routing.</p>
+<p class="byline">Select Insert Review to split one edge. Movement excludes its endpoints and uses the original scene origin. Each drawing fits its own bounds.</p></header>
+<section id="case-1"><p class="kicker">01 / 06</p><h2>Expense approval</h2><p class="intro">Dagre puts Approve on the right. Both ports put it on the left. The graph alone does not determine branch order.</p><div class="tabs"><button aria-pressed="true">Original</button><button id="edit0" aria-pressed="false">Insert Review</button></div><div class="grid"><figure><h3>TS / Dagre</h3><p class="metric">0 crossings · 4 bends</p><svg role="img" aria-label="Expense approval TS / Dagre" viewBox="-12 -12 256 448" style="max-width:294.4px"><defs><marker id="tips000" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips000)" class="" /><polyline points="149.171875,188 184,230 184,272" marker-end="url(#tips000)" class="" /><polyline points="82.828125,188 48,230 48,272" marker-end="url(#tips000)" class="" /><polyline points="184,316 184,348 143.703125,380" marker-end="url(#tips000)" class="" /><polyline points="48,316 48,348 88.296875,380" marker-end="url(#tips000)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Submit</text></g><g class=""><polygon points="116,108 204,148 116,188 28,148"/><text x="116" y="148" dy=".33em" class="">In policy</text></g><g class=""><rect x="136" y="272" width="96" height="44" rx="3"/><text x="184" y="294" dy=".33em" class="">Approve</text></g><g class=""><rect x="0" y="272" width="96" height="44" rx="3"/><text x="48" y="294" dy=".33em" class="">Revise</text></g><g class=""><rect x="68" y="380" width="96" height="44" rx="22"/><text x="116" y="402" dy=".33em" class="">Notify</text></g><rect x="194" y="220" width="35" height="20" class="label"/><text x="211.5" y="230" dy=".33em" class="tag">yes</text><rect x="58" y="220" width="28" height="20" class="label"/><text x="72" y="230" dy=".33em" class="tag">no</text></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">0 crossings · 4 bends</p><svg role="img" aria-label="Expense approval Rust / Dugong" viewBox="-12 -12 256 448" style="max-width:294.4px"><defs><marker id="tips001" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips001)" class="" /><polyline points="82.828125,188 48,230 48,272" marker-end="url(#tips001)" class="" /><polyline points="149.171875,188 184,230 184,272" marker-end="url(#tips001)" class="" /><polyline points="48,316 48,348 88.296875,380" marker-end="url(#tips001)" class="" /><polyline points="184,316 184,348 143.703125,380" marker-end="url(#tips001)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Submit</text></g><g class=""><polygon points="116,108 204,148 116,188 28,148"/><text x="116" y="148" dy=".33em" class="">In policy</text></g><g class=""><rect x="0" y="272" width="96" height="44" rx="3"/><text x="48" y="294" dy=".33em" class="">Approve</text></g><g class=""><rect x="136" y="272" width="96" height="44" rx="3"/><text x="184" y="294" dy=".33em" class="">Revise</text></g><g class=""><rect x="68" y="380" width="96" height="44" rx="22"/><text x="116" y="402" dy=".33em" class="">Notify</text></g><rect x="58" y="220" width="35" height="20" class="label"/><text x="75.5" y="230" dy=".33em" class="tag">yes</text><rect x="194" y="220" width="28" height="20" class="label"/><text x="208" y="230" dy=".33em" class="tag">no</text></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">0 crossings · 4 bends</p><svg role="img" aria-label="Expense approval Rust / mermaid-dagre" viewBox="-12 -12 256 448" style="max-width:294.4px"><defs><marker id="tips002" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips002)" class="" /><polyline points="82.828125,188 48,230 48,272" marker-end="url(#tips002)" class="" /><polyline points="149.171875,188 184,230 184,272" marker-end="url(#tips002)" class="" /><polyline points="48,316 48,348 88.296875,380" marker-end="url(#tips002)" class="" /><polyline points="184,316 184,348 143.703125,380" marker-end="url(#tips002)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Submit</text></g><g class=""><polygon points="116,108 204,148 116,188 28,148"/><text x="116" y="148" dy=".33em" class="">In policy</text></g><g class=""><rect x="0" y="272" width="96" height="44" rx="3"/><text x="48" y="294" dy=".33em" class="">Approve</text></g><g class=""><rect x="136" y="272" width="96" height="44" rx="3"/><text x="184" y="294" dy=".33em" class="">Revise</text></g><g class=""><rect x="68" y="380" width="96" height="44" rx="22"/><text x="116" y="402" dy=".33em" class="">Notify</text></g><rect x="58" y="220" width="35" height="20" class="label"/><text x="75.5" y="230" dy=".33em" class="tag">yes</text><rect x="194" y="220" width="28" height="20" class="label"/><text x="208" y="230" dy=".33em" class="tag">no</text></svg></figure></div><div class="grid" hidden><figure><h3>TS / Dagre</h3><p class="metric">2 of 3 moved · max 108 px</p><svg role="img" aria-label="Expense approval TS / Dagre" viewBox="-12 -12 256 556" style="max-width:294.4px"><defs><marker id="tips010" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips010)" class="" /><polyline points="149.171875,188 184,230 184,294 184,348 184,380" marker-end="url(#tips010)" class="" /><polyline points="82.828125,188 48,230 48,272" marker-end="url(#tips010)" class="" /><polyline points="184,424 184,456 143.703125,488" marker-end="url(#tips010)" class="" /><polyline points="48,424 48,456 88.296875,488" marker-end="url(#tips010)" class="" /><polyline points="48,316 48,348 48,380" marker-end="url(#tips010)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Submit</text></g><g class=""><polygon points="116,108 204,148 116,188 28,148"/><text x="116" y="148" dy=".33em" class="">In policy</text></g><g class=""><rect x="136" y="380" width="96" height="44" rx="3"/><text x="184" y="402" dy=".33em" class="">Approve</text></g><g class=""><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Revise</text></g><g class=""><rect x="68" y="488" width="96" height="44" rx="22"/><text x="116" y="510" dy=".33em" class="">Notify</text></g><g class="added"><rect x="0" y="272" width="96" height="44" rx="3"/><text x="48" y="294" dy=".33em" class="">Review</text></g><rect x="194" y="284" width="35" height="20" class="label"/><text x="211.5" y="294" dy=".33em" class="tag">yes</text><rect x="58" y="220" width="28" height="20" class="label"/><text x="72" y="230" dy=".33em" class="tag">no</text></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">2 of 3 moved · max 108 px</p><svg role="img" aria-label="Expense approval Rust / Dugong" viewBox="-12 -12 256 556" style="max-width:294.4px"><defs><marker id="tips011" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips011)" class="" /><polyline points="82.828125,188 48,230 48,294 48,348 48,380" marker-end="url(#tips011)" class="" /><polyline points="149.171875,188 184,230 184,272" marker-end="url(#tips011)" class="" /><polyline points="48,424 48,456 88.296875,488" marker-end="url(#tips011)" class="" /><polyline points="184,424 184,456 143.703125,488" marker-end="url(#tips011)" class="" /><polyline points="184,316 184,348 184,380" marker-end="url(#tips011)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Submit</text></g><g class=""><polygon points="116,108 204,148 116,188 28,148"/><text x="116" y="148" dy=".33em" class="">In policy</text></g><g class=""><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Approve</text></g><g class=""><rect x="136" y="380" width="96" height="44" rx="3"/><text x="184" y="402" dy=".33em" class="">Revise</text></g><g class=""><rect x="68" y="488" width="96" height="44" rx="22"/><text x="116" y="510" dy=".33em" class="">Notify</text></g><g class="added"><rect x="136" y="272" width="96" height="44" rx="3"/><text x="184" y="294" dy=".33em" class="">Review</text></g><rect x="58" y="284" width="35" height="20" class="label"/><text x="75.5" y="294" dy=".33em" class="tag">yes</text><rect x="194" y="220" width="28" height="20" class="label"/><text x="208" y="230" dy=".33em" class="tag">no</text></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">2 of 3 moved · max 108 px</p><svg role="img" aria-label="Expense approval Rust / mermaid-dagre" viewBox="-12 -12 256 556" style="max-width:294.4px"><defs><marker id="tips012" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips012)" class="" /><polyline points="82.828125,188 48,230 48,294 48,348 48,380" marker-end="url(#tips012)" class="" /><polyline points="149.171875,188 184,230 184,272" marker-end="url(#tips012)" class="" /><polyline points="48,424 48,456 88.296875,488" marker-end="url(#tips012)" class="" /><polyline points="184,424 184,456 143.703125,488" marker-end="url(#tips012)" class="" /><polyline points="184,316 184,348 184,380" marker-end="url(#tips012)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Submit</text></g><g class=""><polygon points="116,108 204,148 116,188 28,148"/><text x="116" y="148" dy=".33em" class="">In policy</text></g><g class=""><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Approve</text></g><g class=""><rect x="136" y="380" width="96" height="44" rx="3"/><text x="184" y="402" dy=".33em" class="">Revise</text></g><g class=""><rect x="68" y="488" width="96" height="44" rx="22"/><text x="116" y="510" dy=".33em" class="">Notify</text></g><g class="added"><rect x="136" y="272" width="96" height="44" rx="3"/><text x="184" y="294" dy=".33em" class="">Review</text></g><rect x="58" y="284" width="35" height="20" class="label"/><text x="75.5" y="294" dy=".33em" class="tag">yes</text><rect x="194" y="220" width="28" height="20" class="label"/><text x="208" y="230" dy=".33em" class="tag">no</text></svg></figure></div></section><section id="case-2"><p class="kicker">02 / 06</p><h2>Checkout retry</h2><p class="intro">All three send the retry path up the left. The sloped arrows leave the decision’s rectangular bounds, not its diamond. Shape-aware endpoints still need work.</p><div class="tabs"><button aria-pressed="true">Original</button><button id="edit1" aria-pressed="false">Insert Review</button></div><div class="grid"><figure><h3>TS / Dagre</h3><p class="metric">0 crossings · 5 bends</p><svg role="img" aria-label="Checkout retry TS / Dagre" viewBox="-12 -12 315.5 556" style="max-width:362.825px"><defs><marker id="tips100" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips100)" class="" /><polyline points="147.578125,152 193.5,184 193.5,216" marker-end="url(#tips100)" class="" /><polyline points="160.328125,296 125.5,338 74.640625,380" marker-end="url(#tips100)" class="" /><polyline points="44.5625,380 38,338 38,256 38,184 84.21875,152" marker-end="url(#tips100)" class="" /><polyline points="217.890625,296 243.5,338 243.5,380" marker-end="url(#tips100)" class="" /><polyline points="243.5,424 243.5,456 243.5,488" marker-end="url(#tips100)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Cart</text></g><g class=""><rect x="68" y="108" width="96" height="44" rx="3"/><text x="116" y="130" dy=".33em" class="">Pay</text></g><g class=""><polygon points="193.5,216 259.5,256 193.5,296 127.5,256"/><text x="193.5" y="256" dy=".33em" class="">Paid</text></g><g class=""><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Retry</text></g><g class=""><rect x="195.5" y="380" width="96" height="44" rx="3"/><text x="243.5" y="402" dy=".33em" class="">Ship</text></g><g class=""><rect x="195.5" y="488" width="96" height="44" rx="22"/><text x="243.5" y="510" dy=".33em" class="">Receipt</text></g><rect x="135.5" y="328" width="70" height="20" class="label"/><text x="170.5" y="338" dy=".33em" class="tag">declined</text><rect x="48" y="246" width="49" height="20" class="label"/><text x="72.5" y="256" dy=".33em" class="tag">again</text><rect x="253.5" y="328" width="35" height="20" class="label"/><text x="271" y="338" dy=".33em" class="tag">yes</text></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">0 crossings · 5 bends</p><svg role="img" aria-label="Checkout retry Rust / Dugong" viewBox="-12 -12 315.5 556" style="max-width:362.825px"><defs><marker id="tips101" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips101)" class="" /><polyline points="147.578125,152 193.5,184 193.5,216" marker-end="url(#tips101)" class="" /><polyline points="160.328125,296 125.5,338 74.640625,380" marker-end="url(#tips101)" class="" /><polyline points="44.5625,380 38,338 38,256 38,184 84.21875,152" marker-end="url(#tips101)" class="" /><polyline points="217.890625,296 243.5,338 243.5,380" marker-end="url(#tips101)" class="" /><polyline points="243.5,424 243.5,456 243.5,488" marker-end="url(#tips101)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Cart</text></g><g class=""><rect x="68" y="108" width="96" height="44" rx="3"/><text x="116" y="130" dy=".33em" class="">Pay</text></g><g class=""><polygon points="193.5,216 259.5,256 193.5,296 127.5,256"/><text x="193.5" y="256" dy=".33em" class="">Paid</text></g><g class=""><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Retry</text></g><g class=""><rect x="195.5" y="380" width="96" height="44" rx="3"/><text x="243.5" y="402" dy=".33em" class="">Ship</text></g><g class=""><rect x="195.5" y="488" width="96" height="44" rx="22"/><text x="243.5" y="510" dy=".33em" class="">Receipt</text></g><rect x="135.5" y="328" width="70" height="20" class="label"/><text x="170.5" y="338" dy=".33em" class="tag">declined</text><rect x="48" y="246" width="49" height="20" class="label"/><text x="72.5" y="256" dy=".33em" class="tag">again</text><rect x="253.5" y="328" width="35" height="20" class="label"/><text x="271" y="338" dy=".33em" class="tag">yes</text></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">0 crossings · 5 bends</p><svg role="img" aria-label="Checkout retry Rust / mermaid-dagre" viewBox="-12 -12 315.5 556" style="max-width:362.825px"><defs><marker id="tips102" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips102)" class="" /><polyline points="147.578125,152 193.5,184 193.5,216" marker-end="url(#tips102)" class="" /><polyline points="160.328125,296 125.5,338 74.640625,380" marker-end="url(#tips102)" class="" /><polyline points="44.5625,380 38,338 38,256 38,184 84.21875,152" marker-end="url(#tips102)" class="" /><polyline points="217.890625,296 243.5,338 243.5,380" marker-end="url(#tips102)" class="" /><polyline points="243.5,424 243.5,456 243.5,488" marker-end="url(#tips102)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Cart</text></g><g class=""><rect x="68" y="108" width="96" height="44" rx="3"/><text x="116" y="130" dy=".33em" class="">Pay</text></g><g class=""><polygon points="193.5,216 259.5,256 193.5,296 127.5,256"/><text x="193.5" y="256" dy=".33em" class="">Paid</text></g><g class=""><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Retry</text></g><g class=""><rect x="195.5" y="380" width="96" height="44" rx="3"/><text x="243.5" y="402" dy=".33em" class="">Ship</text></g><g class=""><rect x="195.5" y="488" width="96" height="44" rx="22"/><text x="243.5" y="510" dy=".33em" class="">Receipt</text></g><rect x="135.5" y="328" width="70" height="20" class="label"/><text x="170.5" y="338" dy=".33em" class="tag">declined</text><rect x="48" y="246" width="49" height="20" class="label"/><text x="72.5" y="256" dy=".33em" class="tag">again</text><rect x="253.5" y="328" width="35" height="20" class="label"/><text x="271" y="338" dy=".33em" class="tag">yes</text></svg></figure></div><div class="grid" hidden><figure><h3>TS / Dagre</h3><p class="metric">2 of 4 moved · max 12 px</p><svg role="img" aria-label="Checkout retry TS / Dagre" viewBox="-12 -12 304 556" style="max-width:349.59999999999997px"><defs><marker id="tips110" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips110)" class="" /><polyline points="135.5625,152 164,184 164,216" marker-end="url(#tips110)" class="" /><polyline points="130.828125,296 96,338 96,380" marker-end="url(#tips110)" class="" /><polyline points="31.90625,488 8.5,456 8.5,402 8.5,338 8.5,256 8.5,184 72.203125,152" marker-end="url(#tips110)" class="" /><polyline points="197.171875,296 232,338 232,380" marker-end="url(#tips110)" class="" /><polyline points="232,424 232,456 232,488" marker-end="url(#tips110)" class="" /><polyline points="96,424 96,456 67.5625,488" marker-end="url(#tips110)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Cart</text></g><g class=""><rect x="68" y="108" width="96" height="44" rx="3"/><text x="116" y="130" dy=".33em" class="">Pay</text></g><g class=""><polygon points="164,216 230,256 164,296 98,256"/><text x="164" y="256" dy=".33em" class="">Paid</text></g><g class=""><rect x="0" y="488" width="96" height="44" rx="3"/><text x="48" y="510" dy=".33em" class="">Retry</text></g><g class=""><rect x="184" y="380" width="96" height="44" rx="3"/><text x="232" y="402" dy=".33em" class="">Ship</text></g><g class=""><rect x="184" y="488" width="96" height="44" rx="22"/><text x="232" y="510" dy=".33em" class="">Receipt</text></g><g class="added"><rect x="48" y="380" width="96" height="44" rx="3"/><text x="96" y="402" dy=".33em" class="">Review</text></g><rect x="106" y="328" width="70" height="20" class="label"/><text x="141" y="338" dy=".33em" class="tag">declined</text><rect x="18.5" y="328" width="49" height="20" class="label"/><text x="43" y="338" dy=".33em" class="tag">again</text><rect x="242" y="328" width="35" height="20" class="label"/><text x="259.5" y="338" dy=".33em" class="tag">yes</text></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">2 of 4 moved · max 12 px</p><svg role="img" aria-label="Checkout retry Rust / Dugong" viewBox="-12 -12 304 556" style="max-width:349.59999999999997px"><defs><marker id="tips111" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips111)" class="" /><polyline points="135.5625,152 164,184 164,216" marker-end="url(#tips111)" class="" /><polyline points="130.828125,296 96,338 96,380" marker-end="url(#tips111)" class="" /><polyline points="31.90625,488 8.5,456 8.5,402 8.5,338 8.5,256 8.5,184 72.203125,152" marker-end="url(#tips111)" class="" /><polyline points="197.171875,296 232,338 232,380" marker-end="url(#tips111)" class="" /><polyline points="232,424 232,456 232,488" marker-end="url(#tips111)" class="" /><polyline points="96,424 96,456 67.5625,488" marker-end="url(#tips111)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Cart</text></g><g class=""><rect x="68" y="108" width="96" height="44" rx="3"/><text x="116" y="130" dy=".33em" class="">Pay</text></g><g class=""><polygon points="164,216 230,256 164,296 98,256"/><text x="164" y="256" dy=".33em" class="">Paid</text></g><g class=""><rect x="0" y="488" width="96" height="44" rx="3"/><text x="48" y="510" dy=".33em" class="">Retry</text></g><g class=""><rect x="184" y="380" width="96" height="44" rx="3"/><text x="232" y="402" dy=".33em" class="">Ship</text></g><g class=""><rect x="184" y="488" width="96" height="44" rx="22"/><text x="232" y="510" dy=".33em" class="">Receipt</text></g><g class="added"><rect x="48" y="380" width="96" height="44" rx="3"/><text x="96" y="402" dy=".33em" class="">Review</text></g><rect x="106" y="328" width="70" height="20" class="label"/><text x="141" y="338" dy=".33em" class="tag">declined</text><rect x="18.5" y="328" width="49" height="20" class="label"/><text x="43" y="338" dy=".33em" class="tag">again</text><rect x="242" y="328" width="35" height="20" class="label"/><text x="259.5" y="338" dy=".33em" class="tag">yes</text></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">2 of 4 moved · max 12 px</p><svg role="img" aria-label="Checkout retry Rust / mermaid-dagre" viewBox="-12 -12 304 556" style="max-width:349.59999999999997px"><defs><marker id="tips112" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tips112)" class="" /><polyline points="135.5625,152 164,184 164,216" marker-end="url(#tips112)" class="" /><polyline points="130.828125,296 96,338 96,380" marker-end="url(#tips112)" class="" /><polyline points="31.90625,488 8.5,456 8.5,402 8.5,338 8.5,256 8.5,184 72.203125,152" marker-end="url(#tips112)" class="" /><polyline points="197.171875,296 232,338 232,380" marker-end="url(#tips112)" class="" /><polyline points="232,424 232,456 232,488" marker-end="url(#tips112)" class="" /><polyline points="96,424 96,456 67.5625,488" marker-end="url(#tips112)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="22"/><text x="116" y="22" dy=".33em" class="">Cart</text></g><g class=""><rect x="68" y="108" width="96" height="44" rx="3"/><text x="116" y="130" dy=".33em" class="">Pay</text></g><g class=""><polygon points="164,216 230,256 164,296 98,256"/><text x="164" y="256" dy=".33em" class="">Paid</text></g><g class=""><rect x="0" y="488" width="96" height="44" rx="3"/><text x="48" y="510" dy=".33em" class="">Retry</text></g><g class=""><rect x="184" y="380" width="96" height="44" rx="3"/><text x="232" y="402" dy=".33em" class="">Ship</text></g><g class=""><rect x="184" y="488" width="96" height="44" rx="22"/><text x="232" y="510" dy=".33em" class="">Receipt</text></g><g class="added"><rect x="48" y="380" width="96" height="44" rx="3"/><text x="96" y="402" dy=".33em" class="">Review</text></g><rect x="106" y="328" width="70" height="20" class="label"/><text x="141" y="338" dy=".33em" class="tag">declined</text><rect x="18.5" y="328" width="49" height="20" class="label"/><text x="43" y="338" dy=".33em" class="tag">again</text><rect x="242" y="328" width="35" height="20" class="label"/><text x="259.5" y="338" dy=".33em" class="tag">yes</text></svg></figure></div></section><section id="case-3"><p class="kicker">03 / 06</p><h2>Catalog read path</h2><p class="intro">Look at Stock and Catalog. The ports swap the outer services but preserve the two paths into Store. Adding Review on the cache leg does not move any unrelated box.</p><div class="tabs"><button aria-pressed="true">Original</button><button id="edit2" aria-pressed="false">Insert Review</button></div><div class="grid"><figure><h3>TS / Dagre</h3><p class="metric">0 crossings · 6 bends</p><svg role="img" aria-label="Catalog read path TS / Dagre" viewBox="-12 -12 428 412" style="max-width:492.2px"><defs><marker id="tips200" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="174,44 174,76 174,108" marker-end="url(#tips200)" class="" /><polyline points="222,147.75 320,184 320,216" marker-end="url(#tips200)" class="" /><polyline points="178.078125,152 184,184 184,216" marker-end="url(#tips200)" class="" /><polyline points="126,150.578125 48,184 48,216" marker-end="url(#tips200)" class="" /><polyline points="332.375,260 356,302 356,344" marker-end="url(#tips200)" class="" /><polyline points="300.0625,260 262,302 210.8125,344" marker-end="url(#tips200)" class="" /><polyline points="184,260 184,302 184,344" marker-end="url(#tips200)" class="" /><polyline points="48,260 48,302 137.25,344" marker-end="url(#tips200)" class="" /><g class=""><rect x="126" y="0" width="96" height="44" rx="22"/><text x="174" y="22" dy=".33em" class="">Web</text></g><g class=""><rect x="126" y="108" width="96" height="44" rx="3"/><text x="174" y="130" dy=".33em" class="">Gateway</text></g><g class=""><rect x="272" y="216" width="96" height="44" rx="3"/><text x="320" y="238" dy=".33em" class="">Catalog</text></g><g class=""><rect x="136" y="216" width="96" height="44" rx="3"/><text x="184" y="238" dy=".33em" class="">Pricing</text></g><g class=""><rect x="0" y="216" width="96" height="44" rx="3"/><text x="48" y="238" dy=".33em" class="">Stock</text></g><g class=""><rect x="308" y="344" width="96" height="44" rx="3"/><text x="356" y="366" dy=".33em" class="">Cache</text></g><g class=""><rect x="136" y="344" width="96" height="44" rx="3"/><text x="184" y="366" dy=".33em" class="">Store</text></g><rect x="366" y="292" width="35" height="20" class="label"/><text x="383.5" y="302" dy=".33em" class="tag">hit</text><rect x="272" y="292" width="42" height="20" class="label"/><text x="293" y="302" dy=".33em" class="tag">miss</text></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">0 crossings · 6 bends</p><svg role="img" aria-label="Catalog read path Rust / Dugong" viewBox="-12 -12 425 412" style="max-width:488.74999999999994px"><defs><marker id="tips201" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="252.5,44 252.5,76 252.5,108" marker-end="url(#tips201)" class="" /><polyline points="204.5,145.0625 80.5,184 80.5,216" marker-end="url(#tips201)" class="" /><polyline points="238.03125,152 217,184 217,216" marker-end="url(#tips201)" class="" /><polyline points="293.4375,152 353,184 353,216" marker-end="url(#tips201)" class="" /><polyline points="69.328125,260 48,302 48,344" marker-end="url(#tips201)" class="" /><polyline points="91.671875,260 113,302 181.25,344" marker-end="url(#tips201)" class="" /><polyline points="217,260 217,302 217,344" marker-end="url(#tips201)" class="" /><polyline points="353,260 353,302 263.75,344" marker-end="url(#tips201)" class="" /><g class=""><rect x="204.5" y="0" width="96" height="44" rx="22"/><text x="252.5" y="22" dy=".33em" class="">Web</text></g><g class=""><rect x="204.5" y="108" width="96" height="44" rx="3"/><text x="252.5" y="130" dy=".33em" class="">Gateway</text></g><g class=""><rect x="32.5" y="216" width="96" height="44" rx="3"/><text x="80.5" y="238" dy=".33em" class="">Catalog</text></g><g class=""><rect x="169" y="216" width="96" height="44" rx="3"/><text x="217" y="238" dy=".33em" class="">Pricing</text></g><g class=""><rect x="305" y="216" width="96" height="44" rx="3"/><text x="353" y="238" dy=".33em" class="">Stock</text></g><g class=""><rect x="0" y="344" width="96" height="44" rx="3"/><text x="48" y="366" dy=".33em" class="">Cache</text></g><g class=""><rect x="169" y="344" width="96" height="44" rx="3"/><text x="217" y="366" dy=".33em" class="">Store</text></g><rect x="58" y="292" width="35" height="20" class="label"/><text x="75.5" y="302" dy=".33em" class="tag">hit</text><rect x="123" y="292" width="42" height="20" class="label"/><text x="144" y="302" dy=".33em" class="tag">miss</text></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">0 crossings · 6 bends</p><svg role="img" aria-label="Catalog read path Rust / mermaid-dagre" viewBox="-12 -12 425 412" style="max-width:488.74999999999994px"><defs><marker id="tips202" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="252.5,44 252.5,76 252.5,108" marker-end="url(#tips202)" class="" /><polyline points="204.5,145.0625 80.5,184 80.5,216" marker-end="url(#tips202)" class="" /><polyline points="238.03125,152 217,184 217,216" marker-end="url(#tips202)" class="" /><polyline points="293.4375,152 353,184 353,216" marker-end="url(#tips202)" class="" /><polyline points="69.328125,260 48,302 48,344" marker-end="url(#tips202)" class="" /><polyline points="91.671875,260 113,302 181.25,344" marker-end="url(#tips202)" class="" /><polyline points="217,260 217,302 217,344" marker-end="url(#tips202)" class="" /><polyline points="353,260 353,302 263.75,344" marker-end="url(#tips202)" class="" /><g class=""><rect x="204.5" y="0" width="96" height="44" rx="22"/><text x="252.5" y="22" dy=".33em" class="">Web</text></g><g class=""><rect x="204.5" y="108" width="96" height="44" rx="3"/><text x="252.5" y="130" dy=".33em" class="">Gateway</text></g><g class=""><rect x="32.5" y="216" width="96" height="44" rx="3"/><text x="80.5" y="238" dy=".33em" class="">Catalog</text></g><g class=""><rect x="169" y="216" width="96" height="44" rx="3"/><text x="217" y="238" dy=".33em" class="">Pricing</text></g><g class=""><rect x="305" y="216" width="96" height="44" rx="3"/><text x="353" y="238" dy=".33em" class="">Stock</text></g><g class=""><rect x="0" y="344" width="96" height="44" rx="3"/><text x="48" y="366" dy=".33em" class="">Cache</text></g><g class=""><rect x="169" y="344" width="96" height="44" rx="3"/><text x="217" y="366" dy=".33em" class="">Store</text></g><rect x="58" y="292" width="35" height="20" class="label"/><text x="75.5" y="302" dy=".33em" class="tag">hit</text><rect x="123" y="292" width="42" height="20" class="label"/><text x="144" y="302" dy=".33em" class="tag">miss</text></svg></figure></div><div class="grid" hidden><figure><h3>TS / Dagre</h3><p class="metric">0 of 5 moved · max 0 px</p><svg role="img" aria-label="Catalog read path TS / Dagre" viewBox="-12 -12 428 520" style="max-width:492.2px"><defs><marker id="tips210" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="174,44 174,76 174,108" marker-end="url(#tips210)" class="" /><polyline points="222,147.75 320,184 320,216" marker-end="url(#tips210)" class="" /><polyline points="178.078125,152 184,184 184,216" marker-end="url(#tips210)" class="" /><polyline points="126,150.578125 48,184 48,216" marker-end="url(#tips210)" class="" /><polyline points="332.375,260 356,302 356,344" marker-end="url(#tips210)" class="" /><polyline points="300.0625,260 262,302 210.8125,344" marker-end="url(#tips210)" class="" /><polyline points="184,260 184,302 184,344" marker-end="url(#tips210)" class="" /><polyline points="48,260 48,302 137.25,344" marker-end="url(#tips210)" class="" /><polyline points="356,388 356,420 356,452" marker-end="url(#tips210)" class="" /><g class=""><rect x="126" y="0" width="96" height="44" rx="22"/><text x="174" y="22" dy=".33em" class="">Web</text></g><g class=""><rect x="126" y="108" width="96" height="44" rx="3"/><text x="174" y="130" dy=".33em" class="">Gateway</text></g><g class=""><rect x="272" y="216" width="96" height="44" rx="3"/><text x="320" y="238" dy=".33em" class="">Catalog</text></g><g class=""><rect x="136" y="216" width="96" height="44" rx="3"/><text x="184" y="238" dy=".33em" class="">Pricing</text></g><g class=""><rect x="0" y="216" width="96" height="44" rx="3"/><text x="48" y="238" dy=".33em" class="">Stock</text></g><g class=""><rect x="308" y="452" width="96" height="44" rx="3"/><text x="356" y="474" dy=".33em" class="">Cache</text></g><g class=""><rect x="136" y="344" width="96" height="44" rx="3"/><text x="184" y="366" dy=".33em" class="">Store</text></g><g class="added"><rect x="308" y="344" width="96" height="44" rx="3"/><text x="356" y="366" dy=".33em" class="">Review</text></g><rect x="366" y="292" width="35" height="20" class="label"/><text x="383.5" y="302" dy=".33em" class="tag">hit</text><rect x="272" y="292" width="42" height="20" class="label"/><text x="293" y="302" dy=".33em" class="tag">miss</text></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">0 of 5 moved · max 0 px</p><svg role="img" aria-label="Catalog read path Rust / Dugong" viewBox="-12 -12 425 520" style="max-width:488.74999999999994px"><defs><marker id="tips211" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="252.5,44 252.5,76 252.5,108" marker-end="url(#tips211)" class="" /><polyline points="204.5,145.0625 80.5,184 80.5,216" marker-end="url(#tips211)" class="" /><polyline points="238.03125,152 217,184 217,216" marker-end="url(#tips211)" class="" /><polyline points="293.4375,152 353,184 353,216" marker-end="url(#tips211)" class="" /><polyline points="69.328125,260 48,302 48,344" marker-end="url(#tips211)" class="" /><polyline points="91.671875,260 113,302 181.25,344" marker-end="url(#tips211)" class="" /><polyline points="217,260 217,302 217,344" marker-end="url(#tips211)" class="" /><polyline points="353,260 353,302 263.75,344" marker-end="url(#tips211)" class="" /><polyline points="48,388 48,420 48,452" marker-end="url(#tips211)" class="" /><g class=""><rect x="204.5" y="0" width="96" height="44" rx="22"/><text x="252.5" y="22" dy=".33em" class="">Web</text></g><g class=""><rect x="204.5" y="108" width="96" height="44" rx="3"/><text x="252.5" y="130" dy=".33em" class="">Gateway</text></g><g class=""><rect x="32.5" y="216" width="96" height="44" rx="3"/><text x="80.5" y="238" dy=".33em" class="">Catalog</text></g><g class=""><rect x="169" y="216" width="96" height="44" rx="3"/><text x="217" y="238" dy=".33em" class="">Pricing</text></g><g class=""><rect x="305" y="216" width="96" height="44" rx="3"/><text x="353" y="238" dy=".33em" class="">Stock</text></g><g class=""><rect x="0" y="452" width="96" height="44" rx="3"/><text x="48" y="474" dy=".33em" class="">Cache</text></g><g class=""><rect x="169" y="344" width="96" height="44" rx="3"/><text x="217" y="366" dy=".33em" class="">Store</text></g><g class="added"><rect x="0" y="344" width="96" height="44" rx="3"/><text x="48" y="366" dy=".33em" class="">Review</text></g><rect x="58" y="292" width="35" height="20" class="label"/><text x="75.5" y="302" dy=".33em" class="tag">hit</text><rect x="123" y="292" width="42" height="20" class="label"/><text x="144" y="302" dy=".33em" class="tag">miss</text></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">0 of 5 moved · max 0 px</p><svg role="img" aria-label="Catalog read path Rust / mermaid-dagre" viewBox="-12 -12 425 520" style="max-width:488.74999999999994px"><defs><marker id="tips212" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="252.5,44 252.5,76 252.5,108" marker-end="url(#tips212)" class="" /><polyline points="204.5,145.0625 80.5,184 80.5,216" marker-end="url(#tips212)" class="" /><polyline points="238.03125,152 217,184 217,216" marker-end="url(#tips212)" class="" /><polyline points="293.4375,152 353,184 353,216" marker-end="url(#tips212)" class="" /><polyline points="69.328125,260 48,302 48,344" marker-end="url(#tips212)" class="" /><polyline points="91.671875,260 113,302 181.25,344" marker-end="url(#tips212)" class="" /><polyline points="217,260 217,302 217,344" marker-end="url(#tips212)" class="" /><polyline points="353,260 353,302 263.75,344" marker-end="url(#tips212)" class="" /><polyline points="48,388 48,420 48,452" marker-end="url(#tips212)" class="" /><g class=""><rect x="204.5" y="0" width="96" height="44" rx="22"/><text x="252.5" y="22" dy=".33em" class="">Web</text></g><g class=""><rect x="204.5" y="108" width="96" height="44" rx="3"/><text x="252.5" y="130" dy=".33em" class="">Gateway</text></g><g class=""><rect x="32.5" y="216" width="96" height="44" rx="3"/><text x="80.5" y="238" dy=".33em" class="">Catalog</text></g><g class=""><rect x="169" y="216" width="96" height="44" rx="3"/><text x="217" y="238" dy=".33em" class="">Pricing</text></g><g class=""><rect x="305" y="216" width="96" height="44" rx="3"/><text x="353" y="238" dy=".33em" class="">Stock</text></g><g class=""><rect x="0" y="452" width="96" height="44" rx="3"/><text x="48" y="474" dy=".33em" class="">Cache</text></g><g class=""><rect x="169" y="344" width="96" height="44" rx="3"/><text x="217" y="366" dy=".33em" class="">Store</text></g><g class="added"><rect x="0" y="344" width="96" height="44" rx="3"/><text x="48" y="366" dy=".33em" class="">Review</text></g><rect x="58" y="292" width="35" height="20" class="label"/><text x="75.5" y="302" dy=".33em" class="tag">hit</text><rect x="123" y="292" width="42" height="20" class="label"/><text x="144" y="302" dy=".33em" class="tag">miss</text></svg></figure></div></section><section id="case-4"><p class="kicker">04 / 06</p><h2>Release checks</h2><p class="intro">Read from the bottom. Lint and Package trade sides, while Unit stays centered. Zero crossings do not guarantee a stable reading order.</p><div class="tabs"><button aria-pressed="true">Original</button><button id="edit3" aria-pressed="false">Insert Review</button></div><div class="grid"><figure><h3>TS / Dagre</h3><p class="metric">0 crossings · 4 bends</p><svg role="img" aria-label="Release checks TS / Dagre" viewBox="-12 -12 392 392" style="max-width:450.79999999999995px"><defs><marker id="tips300" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="184,324 184,292 184,260" marker-end="url(#tips300)" class="" /><polyline points="232,218.9375 320,184 320,152" marker-end="url(#tips300)" class="" /><polyline points="184,216 184,184 184,152" marker-end="url(#tips300)" class="" /><polyline points="136,218.9375 48,184 48,152" marker-end="url(#tips300)" class="" /><polyline points="320,108 320,76 232,41.0625" marker-end="url(#tips300)" class="" /><polyline points="184,108 184,76 184,44" marker-end="url(#tips300)" class="" /><polyline points="48,108 48,76 136,41.0625" marker-end="url(#tips300)" class="" /><g class=""><rect x="136" y="324" width="96" height="44" rx="3"/><text x="184" y="346" dy=".33em" class="">Push</text></g><g class=""><rect x="136" y="216" width="96" height="44" rx="3"/><text x="184" y="238" dy=".33em" class="">Build</text></g><g class=""><rect x="272" y="108" width="96" height="44" rx="3"/><text x="320" y="130" dy=".33em" class="">Lint</text></g><g class=""><rect x="136" y="108" width="96" height="44" rx="3"/><text x="184" y="130" dy=".33em" class="">Unit</text></g><g class=""><rect x="0" y="108" width="96" height="44" rx="3"/><text x="48" y="130" dy=".33em" class="">Package</text></g><g class=""><rect x="136" y="0" width="96" height="44" rx="3"/><text x="184" y="22" dy=".33em" class="">Deploy</text></g></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">0 crossings · 4 bends</p><svg role="img" aria-label="Release checks Rust / Dugong" viewBox="-12 -12 392 392" style="max-width:450.79999999999995px"><defs><marker id="tips301" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="184,324 184,292 184,260" marker-end="url(#tips301)" class="" /><polyline points="136,218.9375 48,184 48,152" marker-end="url(#tips301)" class="" /><polyline points="184,216 184,184 184,152" marker-end="url(#tips301)" class="" /><polyline points="232,218.9375 320,184 320,152" marker-end="url(#tips301)" class="" /><polyline points="48,108 48,76 136,41.0625" marker-end="url(#tips301)" class="" /><polyline points="184,108 184,76 184,44" marker-end="url(#tips301)" class="" /><polyline points="320,108 320,76 232,41.0625" marker-end="url(#tips301)" class="" /><g class=""><rect x="136" y="324" width="96" height="44" rx="3"/><text x="184" y="346" dy=".33em" class="">Push</text></g><g class=""><rect x="136" y="216" width="96" height="44" rx="3"/><text x="184" y="238" dy=".33em" class="">Build</text></g><g class=""><rect x="0" y="108" width="96" height="44" rx="3"/><text x="48" y="130" dy=".33em" class="">Lint</text></g><g class=""><rect x="136" y="108" width="96" height="44" rx="3"/><text x="184" y="130" dy=".33em" class="">Unit</text></g><g class=""><rect x="272" y="108" width="96" height="44" rx="3"/><text x="320" y="130" dy=".33em" class="">Package</text></g><g class=""><rect x="136" y="0" width="96" height="44" rx="3"/><text x="184" y="22" dy=".33em" class="">Deploy</text></g></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">0 crossings · 4 bends</p><svg role="img" aria-label="Release checks Rust / mermaid-dagre" viewBox="-12 -12 392 392" style="max-width:450.79999999999995px"><defs><marker id="tips302" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="184,324 184,292 184,260" marker-end="url(#tips302)" class="" /><polyline points="136,218.9375 48,184 48,152" marker-end="url(#tips302)" class="" /><polyline points="184,216 184,184 184,152" marker-end="url(#tips302)" class="" /><polyline points="232,218.9375 320,184 320,152" marker-end="url(#tips302)" class="" /><polyline points="48,108 48,76 136,41.0625" marker-end="url(#tips302)" class="" /><polyline points="184,108 184,76 184,44" marker-end="url(#tips302)" class="" /><polyline points="320,108 320,76 232,41.0625" marker-end="url(#tips302)" class="" /><g class=""><rect x="136" y="324" width="96" height="44" rx="3"/><text x="184" y="346" dy=".33em" class="">Push</text></g><g class=""><rect x="136" y="216" width="96" height="44" rx="3"/><text x="184" y="238" dy=".33em" class="">Build</text></g><g class=""><rect x="0" y="108" width="96" height="44" rx="3"/><text x="48" y="130" dy=".33em" class="">Lint</text></g><g class=""><rect x="136" y="108" width="96" height="44" rx="3"/><text x="184" y="130" dy=".33em" class="">Unit</text></g><g class=""><rect x="272" y="108" width="96" height="44" rx="3"/><text x="320" y="130" dy=".33em" class="">Package</text></g><g class=""><rect x="136" y="0" width="96" height="44" rx="3"/><text x="184" y="22" dy=".33em" class="">Deploy</text></g></svg></figure></div><div class="grid" hidden><figure><h3>TS / Dagre</h3><p class="metric">1 of 4 moved · max 108 px</p><svg role="img" aria-label="Release checks TS / Dagre" viewBox="-12 -12 392 500" style="max-width:450.79999999999995px"><defs><marker id="tips310" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="184,432 184,400 184,368" marker-end="url(#tips310)" class="" /><polyline points="232,326.9375 320,292 320,238 320,184 320,152" marker-end="url(#tips310)" class="" /><polyline points="184,324 184,292 184,238 184,184 184,152" marker-end="url(#tips310)" class="" /><polyline points="136,326.9375 48,292 48,260" marker-end="url(#tips310)" class="" /><polyline points="320,108 320,76 232,41.0625" marker-end="url(#tips310)" class="" /><polyline points="184,108 184,76 184,44" marker-end="url(#tips310)" class="" /><polyline points="48,108 48,76 136,41.0625" marker-end="url(#tips310)" class="" /><polyline points="48,216 48,184 48,152" marker-end="url(#tips310)" class="" /><g class=""><rect x="136" y="432" width="96" height="44" rx="3"/><text x="184" y="454" dy=".33em" class="">Push</text></g><g class=""><rect x="136" y="324" width="96" height="44" rx="3"/><text x="184" y="346" dy=".33em" class="">Build</text></g><g class=""><rect x="272" y="108" width="96" height="44" rx="3"/><text x="320" y="130" dy=".33em" class="">Lint</text></g><g class=""><rect x="136" y="108" width="96" height="44" rx="3"/><text x="184" y="130" dy=".33em" class="">Unit</text></g><g class=""><rect x="0" y="108" width="96" height="44" rx="3"/><text x="48" y="130" dy=".33em" class="">Package</text></g><g class=""><rect x="136" y="0" width="96" height="44" rx="3"/><text x="184" y="22" dy=".33em" class="">Deploy</text></g><g class="added"><rect x="0" y="216" width="96" height="44" rx="3"/><text x="48" y="238" dy=".33em" class="">Review</text></g></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">1 of 4 moved · max 108 px</p><svg role="img" aria-label="Release checks Rust / Dugong" viewBox="-12 -12 392 500" style="max-width:450.79999999999995px"><defs><marker id="tips311" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="184,432 184,400 184,368" marker-end="url(#tips311)" class="" /><polyline points="136,326.9375 48,292 48,238 48,184 48,152" marker-end="url(#tips311)" class="" /><polyline points="184,324 184,292 184,238 184,184 184,152" marker-end="url(#tips311)" class="" /><polyline points="232,326.9375 320,292 320,260" marker-end="url(#tips311)" class="" /><polyline points="48,108 48,76 136,41.0625" marker-end="url(#tips311)" class="" /><polyline points="184,108 184,76 184,44" marker-end="url(#tips311)" class="" /><polyline points="320,108 320,76 232,41.0625" marker-end="url(#tips311)" class="" /><polyline points="320,216 320,184 320,152" marker-end="url(#tips311)" class="" /><g class=""><rect x="136" y="432" width="96" height="44" rx="3"/><text x="184" y="454" dy=".33em" class="">Push</text></g><g class=""><rect x="136" y="324" width="96" height="44" rx="3"/><text x="184" y="346" dy=".33em" class="">Build</text></g><g class=""><rect x="0" y="108" width="96" height="44" rx="3"/><text x="48" y="130" dy=".33em" class="">Lint</text></g><g class=""><rect x="136" y="108" width="96" height="44" rx="3"/><text x="184" y="130" dy=".33em" class="">Unit</text></g><g class=""><rect x="272" y="108" width="96" height="44" rx="3"/><text x="320" y="130" dy=".33em" class="">Package</text></g><g class=""><rect x="136" y="0" width="96" height="44" rx="3"/><text x="184" y="22" dy=".33em" class="">Deploy</text></g><g class="added"><rect x="272" y="216" width="96" height="44" rx="3"/><text x="320" y="238" dy=".33em" class="">Review</text></g></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">1 of 4 moved · max 108 px</p><svg role="img" aria-label="Release checks Rust / mermaid-dagre" viewBox="-12 -12 392 500" style="max-width:450.79999999999995px"><defs><marker id="tips312" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="184,432 184,400 184,368" marker-end="url(#tips312)" class="" /><polyline points="136,326.9375 48,292 48,238 48,184 48,152" marker-end="url(#tips312)" class="" /><polyline points="184,324 184,292 184,238 184,184 184,152" marker-end="url(#tips312)" class="" /><polyline points="232,326.9375 320,292 320,260" marker-end="url(#tips312)" class="" /><polyline points="48,108 48,76 136,41.0625" marker-end="url(#tips312)" class="" /><polyline points="184,108 184,76 184,44" marker-end="url(#tips312)" class="" /><polyline points="320,108 320,76 232,41.0625" marker-end="url(#tips312)" class="" /><polyline points="320,216 320,184 320,152" marker-end="url(#tips312)" class="" /><g class=""><rect x="136" y="432" width="96" height="44" rx="3"/><text x="184" y="454" dy=".33em" class="">Push</text></g><g class=""><rect x="136" y="324" width="96" height="44" rx="3"/><text x="184" y="346" dy=".33em" class="">Build</text></g><g class=""><rect x="0" y="108" width="96" height="44" rx="3"/><text x="48" y="130" dy=".33em" class="">Lint</text></g><g class=""><rect x="136" y="108" width="96" height="44" rx="3"/><text x="184" y="130" dy=".33em" class="">Unit</text></g><g class=""><rect x="272" y="108" width="96" height="44" rx="3"/><text x="320" y="130" dy=".33em" class="">Package</text></g><g class=""><rect x="136" y="0" width="96" height="44" rx="3"/><text x="184" y="22" dy=".33em" class="">Deploy</text></g><g class="added"><rect x="272" y="216" width="96" height="44" rx="3"/><text x="320" y="238" dy=".33em" class="">Review</text></g></svg></figure></div></section><section id="case-5"><p class="kicker">05 / 06</p><h2>Event delivery</h2><p class="intro">The two messages into Ledger keep separate labels. Both ports move Search to the right, shrinking the original bounding area by about 15%.</p><div class="tabs"><button aria-pressed="true">Original</button><button id="edit4" aria-pressed="false">Insert Review</button></div><div class="grid"><figure><h3>TS / Dagre</h3><p class="metric">0 crossings · 5 bends</p><svg role="img" aria-label="Event delivery TS / Dagre" viewBox="-12 -12 331.5 412" style="max-width:381.22499999999997px"><defs><marker id="tips400" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="155.5,44 155.5,76 155.5,108" marker-end="url(#tips400)" class="" /><polyline points="187.46875,152 248.5,194 217.984375,236" marker-end="url(#tips400)" class="" /><polyline points="155.5,152 155.5,194 186.015625,236" marker-end="url(#tips400)" class="" /><polyline points="118.546875,152 48,194 48,236" marker-end="url(#tips400)" class="" /><polyline points="202,280 202,312 161.703125,344" marker-end="url(#tips400)" class="" /><polyline points="48,280 48,312 98.96875,344" marker-end="url(#tips400)" class="" /><g class=""><rect x="107.5" y="0" width="96" height="44" rx="22"/><text x="155.5" y="22" dy=".33em" class="">Shop</text></g><g class=""><rect x="107.5" y="108" width="96" height="44" rx="3"/><text x="155.5" y="130" dy=".33em" class="">Bus</text></g><g class=""><rect x="154" y="236" width="96" height="44" rx="3"/><text x="202" y="258" dy=".33em" class="">Ledger</text></g><g class=""><rect x="0" y="236" width="96" height="44" rx="3"/><text x="48" y="258" dy=".33em" class="">Search</text></g><g class=""><rect x="86" y="344" width="96" height="44" rx="3"/><text x="134" y="366" dy=".33em" class="">Archive</text></g><rect x="258.5" y="184" width="49" height="20" class="label"/><text x="283" y="194" dy=".33em" class="tag">sales</text><rect x="165.5" y="184" width="63" height="20" class="label"/><text x="197" y="194" dy=".33em" class="tag">refunds</text><rect x="58" y="184" width="49" height="20" class="label"/><text x="82.5" y="194" dy=".33em" class="tag">index</text></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">0 crossings · 5 bends</p><svg role="img" aria-label="Event delivery Rust / Dugong" viewBox="-12 -12 285 412" style="max-width:327.75px"><defs><marker id="tips401" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="87.5,44 87.5,76 87.5,108" marker-end="url(#tips401)" class="" /><polyline points="60.34375,152 8.5,194 34.421875,236" marker-end="url(#tips401)" class="" /><polyline points="87.5,152 87.5,194 61.578125,236" marker-end="url(#tips401)" class="" /><polyline points="126.859375,152 202,194 202,236" marker-end="url(#tips401)" class="" /><polyline points="48,280 48,312 88.296875,344" marker-end="url(#tips401)" class="" /><polyline points="202,280 202,312 151.03125,344" marker-end="url(#tips401)" class="" /><g class=""><rect x="39.5" y="0" width="96" height="44" rx="22"/><text x="87.5" y="22" dy=".33em" class="">Shop</text></g><g class=""><rect x="39.5" y="108" width="96" height="44" rx="3"/><text x="87.5" y="130" dy=".33em" class="">Bus</text></g><g class=""><rect x="0" y="236" width="96" height="44" rx="3"/><text x="48" y="258" dy=".33em" class="">Ledger</text></g><g class=""><rect x="154" y="236" width="96" height="44" rx="3"/><text x="202" y="258" dy=".33em" class="">Search</text></g><g class=""><rect x="68" y="344" width="96" height="44" rx="3"/><text x="116" y="366" dy=".33em" class="">Archive</text></g><rect x="18.5" y="184" width="49" height="20" class="label"/><text x="43" y="194" dy=".33em" class="tag">sales</text><rect x="97.5" y="184" width="63" height="20" class="label"/><text x="129" y="194" dy=".33em" class="tag">refunds</text><rect x="212" y="184" width="49" height="20" class="label"/><text x="236.5" y="194" dy=".33em" class="tag">index</text></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">0 crossings · 5 bends</p><svg role="img" aria-label="Event delivery Rust / mermaid-dagre" viewBox="-12 -12 285 412" style="max-width:327.75px"><defs><marker id="tips402" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="87.5,44 87.5,76 87.5,108" marker-end="url(#tips402)" class="" /><polyline points="60.34375,152 8.5,194 34.421875,236" marker-end="url(#tips402)" class="" /><polyline points="87.5,152 87.5,194 61.578125,236" marker-end="url(#tips402)" class="" /><polyline points="126.859375,152 202,194 202,236" marker-end="url(#tips402)" class="" /><polyline points="48,280 48,312 88.296875,344" marker-end="url(#tips402)" class="" /><polyline points="202,280 202,312 151.03125,344" marker-end="url(#tips402)" class="" /><g class=""><rect x="39.5" y="0" width="96" height="44" rx="22"/><text x="87.5" y="22" dy=".33em" class="">Shop</text></g><g class=""><rect x="39.5" y="108" width="96" height="44" rx="3"/><text x="87.5" y="130" dy=".33em" class="">Bus</text></g><g class=""><rect x="0" y="236" width="96" height="44" rx="3"/><text x="48" y="258" dy=".33em" class="">Ledger</text></g><g class=""><rect x="154" y="236" width="96" height="44" rx="3"/><text x="202" y="258" dy=".33em" class="">Search</text></g><g class=""><rect x="68" y="344" width="96" height="44" rx="3"/><text x="116" y="366" dy=".33em" class="">Archive</text></g><rect x="18.5" y="184" width="49" height="20" class="label"/><text x="43" y="194" dy=".33em" class="tag">sales</text><rect x="97.5" y="184" width="63" height="20" class="label"/><text x="129" y="194" dy=".33em" class="tag">refunds</text><rect x="212" y="184" width="49" height="20" class="label"/><text x="236.5" y="194" dy=".33em" class="tag">index</text></svg></figure></div><div class="grid" hidden><figure><h3>TS / Dagre</h3><p class="metric">3 of 3 moved · max 112 px</p><svg role="img" aria-label="Event delivery TS / Dagre" viewBox="-12 -12 361 520" style="max-width:415.15px"><defs><marker id="tips410" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="185,44 185,76 185,108" marker-end="url(#tips410)" class="" /><polyline points="216.96875,152 278,194 278,258 278,312 250.4375,344" marker-end="url(#tips410)" class="" /><polyline points="185,152 185,194 185,236" marker-end="url(#tips410)" class="" /><polyline points="137.90625,152 48,194 48,258 48,312 48,344" marker-end="url(#tips410)" class="" /><polyline points="231.5,388 231.5,420 190.90625,452" marker-end="url(#tips410)" class="" /><polyline points="48,388 48,420 116.140625,452" marker-end="url(#tips410)" class="" /><polyline points="185,280 185,312 212.5625,344" marker-end="url(#tips410)" class="" /><g class=""><rect x="137" y="0" width="96" height="44" rx="22"/><text x="185" y="22" dy=".33em" class="">Shop</text></g><g class=""><rect x="137" y="108" width="96" height="44" rx="3"/><text x="185" y="130" dy=".33em" class="">Bus</text></g><g class=""><rect x="183.5" y="344" width="96" height="44" rx="3"/><text x="231.5" y="366" dy=".33em" class="">Ledger</text></g><g class=""><rect x="0" y="344" width="96" height="44" rx="3"/><text x="48" y="366" dy=".33em" class="">Search</text></g><g class=""><rect x="115" y="452" width="96" height="44" rx="3"/><text x="163" y="474" dy=".33em" class="">Archive</text></g><g class="added"><rect x="137" y="236" width="96" height="44" rx="3"/><text x="185" y="258" dy=".33em" class="">Review</text></g><rect x="288" y="248" width="49" height="20" class="label"/><text x="312.5" y="258" dy=".33em" class="tag">sales</text><rect x="195" y="184" width="63" height="20" class="label"/><text x="226.5" y="194" dy=".33em" class="tag">refunds</text><rect x="58" y="248" width="49" height="20" class="label"/><text x="82.5" y="258" dy=".33em" class="tag">index</text></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">3 of 3 moved · max 115 px</p><svg role="img" aria-label="Event delivery Rust / Dugong" viewBox="-22 -12 334.5 520" style="max-width:384.67499999999995px"><defs><marker id="tips411" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="127,44 127,76 127,108" marker-end="url(#tips411)" class="" /><polyline points="79.90625,152 -10,194 -10,258 -10,312 30.59375,344" marker-end="url(#tips411)" class="" /><polyline points="127,152 127,194 127,236" marker-end="url(#tips411)" class="" /><polyline points="166.359375,152 241.5,194 241.5,258 241.5,312 241.5,344" marker-end="url(#tips411)" class="" /><polyline points="58.5,388 58.5,420 98.796875,452" marker-end="url(#tips411)" class="" /><polyline points="241.5,388 241.5,420 173.359375,452" marker-end="url(#tips411)" class="" /><polyline points="127,280 127,312 86.40625,344" marker-end="url(#tips411)" class="" /><g class=""><rect x="79" y="0" width="96" height="44" rx="22"/><text x="127" y="22" dy=".33em" class="">Shop</text></g><g class=""><rect x="79" y="108" width="96" height="44" rx="3"/><text x="127" y="130" dy=".33em" class="">Bus</text></g><g class=""><rect x="10.5" y="344" width="96" height="44" rx="3"/><text x="58.5" y="366" dy=".33em" class="">Ledger</text></g><g class=""><rect x="193.5" y="344" width="96" height="44" rx="3"/><text x="241.5" y="366" dy=".33em" class="">Search</text></g><g class=""><rect x="78.5" y="452" width="96" height="44" rx="3"/><text x="126.5" y="474" dy=".33em" class="">Archive</text></g><g class="added"><rect x="79" y="236" width="96" height="44" rx="3"/><text x="127" y="258" dy=".33em" class="">Review</text></g><rect x="0" y="248" width="49" height="20" class="label"/><text x="24.5" y="258" dy=".33em" class="tag">sales</text><rect x="137" y="184" width="63" height="20" class="label"/><text x="168.5" y="194" dy=".33em" class="tag">refunds</text><rect x="251.5" y="248" width="49" height="20" class="label"/><text x="276" y="258" dy=".33em" class="tag">index</text></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">3 of 3 moved · max 115 px</p><svg role="img" aria-label="Event delivery Rust / mermaid-dagre" viewBox="-22 -12 334.5 520" style="max-width:384.67499999999995px"><defs><marker id="tips412" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="127,44 127,76 127,108" marker-end="url(#tips412)" class="" /><polyline points="79.90625,152 -10,194 -10,258 -10,312 30.59375,344" marker-end="url(#tips412)" class="" /><polyline points="127,152 127,194 127,236" marker-end="url(#tips412)" class="" /><polyline points="166.359375,152 241.5,194 241.5,258 241.5,312 241.5,344" marker-end="url(#tips412)" class="" /><polyline points="58.5,388 58.5,420 98.796875,452" marker-end="url(#tips412)" class="" /><polyline points="241.5,388 241.5,420 173.359375,452" marker-end="url(#tips412)" class="" /><polyline points="127,280 127,312 86.40625,344" marker-end="url(#tips412)" class="" /><g class=""><rect x="79" y="0" width="96" height="44" rx="22"/><text x="127" y="22" dy=".33em" class="">Shop</text></g><g class=""><rect x="79" y="108" width="96" height="44" rx="3"/><text x="127" y="130" dy=".33em" class="">Bus</text></g><g class=""><rect x="10.5" y="344" width="96" height="44" rx="3"/><text x="58.5" y="366" dy=".33em" class="">Ledger</text></g><g class=""><rect x="193.5" y="344" width="96" height="44" rx="3"/><text x="241.5" y="366" dy=".33em" class="">Search</text></g><g class=""><rect x="78.5" y="452" width="96" height="44" rx="3"/><text x="126.5" y="474" dy=".33em" class="">Archive</text></g><g class="added"><rect x="79" y="236" width="96" height="44" rx="3"/><text x="127" y="258" dy=".33em" class="">Review</text></g><rect x="0" y="248" width="49" height="20" class="label"/><text x="24.5" y="258" dy=".33em" class="tag">sales</text><rect x="137" y="184" width="63" height="20" class="label"/><text x="168.5" y="194" dy=".33em" class="tag">refunds</text><rect x="251.5" y="248" width="49" height="20" class="label"/><text x="276" y="258" dy=".33em" class="tag">index</text></svg></figure></div></section><section id="case-6"><p class="kicker">06 / 06</p><h2>Regional ingest</h2><p class="intro">Both groups keep their own members. Adding a step to Online leaves the disconnected Batch chain in place. The titles here are annotations, not reserved header space.</p><div class="tabs"><button aria-pressed="true">Original</button><button id="edit5" aria-pressed="false">Insert Review</button></div><div class="grid"><figure><h3>TS / Dagre</h3><p class="metric">0 crossings · 0 bends</p><svg role="img" aria-label="Regional ingest TS / Dagre" viewBox="-12 -12 356 348" style="max-width:409.4px"><defs><marker id="tips500" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><rect x="0" y="0" width="156" height="324" class="group" rx="9"/><text x="78" y="16" dy=".33em" class="tag">Online</text><rect x="176" y="0" width="156" height="324" class="group" rx="9"/><text x="254" y="16" dy=".33em" class="tag">Batch</text><polyline points="78,76 78,108 78,140" marker-end="url(#tips500)" class="" /><polyline points="78,184 78,216 78,248" marker-end="url(#tips500)" class="" /><polyline points="254,76 254,108 254,140" marker-end="url(#tips500)" class="" /><polyline points="254,184 254,216 254,248" marker-end="url(#tips500)" class="" /><g class=""><rect x="30" y="32" width="96" height="44" rx="3"/><text x="78" y="54" dy=".33em" class="">API</text></g><g class=""><rect x="30" y="140" width="96" height="44" rx="3"/><text x="78" y="162" dy=".33em" class="">Queue</text></g><g class=""><rect x="30" y="248" width="96" height="44" rx="3"/><text x="78" y="270" dy=".33em" class="">Writer</text></g><g class=""><rect x="206" y="32" width="96" height="44" rx="3"/><text x="254" y="54" dy=".33em" class="">Sync</text></g><g class=""><rect x="206" y="140" width="96" height="44" rx="3"/><text x="254" y="162" dy=".33em" class="">Blob</text></g><g class=""><rect x="206" y="248" width="96" height="44" rx="3"/><text x="254" y="270" dy=".33em" class="">Audit</text></g></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">0 crossings · 0 bends</p><svg role="img" aria-label="Regional ingest Rust / Dugong" viewBox="-12 -12 356 348" style="max-width:409.4px"><defs><marker id="tips501" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><rect x="0" y="0" width="156" height="324" class="group" rx="9"/><text x="78" y="16" dy=".33em" class="tag">Online</text><rect x="176" y="0" width="156" height="324" class="group" rx="9"/><text x="254" y="16" dy=".33em" class="tag">Batch</text><polyline points="78,76 78,108 78,140" marker-end="url(#tips501)" class="" /><polyline points="78,184 78,216 78,248" marker-end="url(#tips501)" class="" /><polyline points="254,76 254,108 254,140" marker-end="url(#tips501)" class="" /><polyline points="254,184 254,216 254,248" marker-end="url(#tips501)" class="" /><g class=""><rect x="30" y="32" width="96" height="44" rx="3"/><text x="78" y="54" dy=".33em" class="">API</text></g><g class=""><rect x="30" y="140" width="96" height="44" rx="3"/><text x="78" y="162" dy=".33em" class="">Queue</text></g><g class=""><rect x="30" y="248" width="96" height="44" rx="3"/><text x="78" y="270" dy=".33em" class="">Writer</text></g><g class=""><rect x="206" y="32" width="96" height="44" rx="3"/><text x="254" y="54" dy=".33em" class="">Sync</text></g><g class=""><rect x="206" y="140" width="96" height="44" rx="3"/><text x="254" y="162" dy=".33em" class="">Blob</text></g><g class=""><rect x="206" y="248" width="96" height="44" rx="3"/><text x="254" y="270" dy=".33em" class="">Audit</text></g></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">0 crossings · 0 bends</p><svg role="img" aria-label="Regional ingest Rust / mermaid-dagre" viewBox="-12 -12 356 348" style="max-width:409.4px"><defs><marker id="tips502" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><rect x="0" y="0" width="156" height="324" class="group" rx="9"/><text x="78" y="16" dy=".33em" class="tag">Online</text><rect x="176" y="0" width="156" height="324" class="group" rx="9"/><text x="254" y="16" dy=".33em" class="tag">Batch</text><polyline points="78,76 78,108 78,140" marker-end="url(#tips502)" class="" /><polyline points="78,184 78,216 78,248" marker-end="url(#tips502)" class="" /><polyline points="254,76 254,108 254,140" marker-end="url(#tips502)" class="" /><polyline points="254,184 254,216 254,248" marker-end="url(#tips502)" class="" /><g class=""><rect x="30" y="32" width="96" height="44" rx="3"/><text x="78" y="54" dy=".33em" class="">API</text></g><g class=""><rect x="30" y="140" width="96" height="44" rx="3"/><text x="78" y="162" dy=".33em" class="">Queue</text></g><g class=""><rect x="30" y="248" width="96" height="44" rx="3"/><text x="78" y="270" dy=".33em" class="">Writer</text></g><g class=""><rect x="206" y="32" width="96" height="44" rx="3"/><text x="254" y="54" dy=".33em" class="">Sync</text></g><g class=""><rect x="206" y="140" width="96" height="44" rx="3"/><text x="254" y="162" dy=".33em" class="">Blob</text></g><g class=""><rect x="206" y="248" width="96" height="44" rx="3"/><text x="254" y="270" dy=".33em" class="">Audit</text></g></svg></figure></div><div class="grid" hidden><figure><h3>TS / Dagre</h3><p class="metric">0 of 4 moved · max 0 px</p><svg role="img" aria-label="Regional ingest TS / Dagre" viewBox="-12 -12 356 488" style="max-width:409.4px"><defs><marker id="tips510" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><rect x="0" y="0" width="156" height="464" class="group" rx="9"/><text x="78" y="16" dy=".33em" class="tag">Online</text><rect x="176" y="0" width="156" height="324" class="group" rx="9"/><text x="254" y="16" dy=".33em" class="tag">Batch</text><polyline points="78,76 78,108 78,140" marker-end="url(#tips510)" class="" /><polyline points="78,184 78,216 78,248" marker-end="url(#tips510)" class="" /><polyline points="254,76 254,108 254,140" marker-end="url(#tips510)" class="" /><polyline points="254,184 254,216 254,248" marker-end="url(#tips510)" class="" /><polyline points="78,292 78,324 78,356 78,388" marker-end="url(#tips510)" class="" /><g class=""><rect x="30" y="32" width="96" height="44" rx="3"/><text x="78" y="54" dy=".33em" class="">API</text></g><g class=""><rect x="30" y="140" width="96" height="44" rx="3"/><text x="78" y="162" dy=".33em" class="">Queue</text></g><g class=""><rect x="30" y="388" width="96" height="44" rx="3"/><text x="78" y="410" dy=".33em" class="">Writer</text></g><g class=""><rect x="206" y="32" width="96" height="44" rx="3"/><text x="254" y="54" dy=".33em" class="">Sync</text></g><g class=""><rect x="206" y="140" width="96" height="44" rx="3"/><text x="254" y="162" dy=".33em" class="">Blob</text></g><g class=""><rect x="206" y="248" width="96" height="44" rx="3"/><text x="254" y="270" dy=".33em" class="">Audit</text></g><g class="added"><rect x="30" y="248" width="96" height="44" rx="3"/><text x="78" y="270" dy=".33em" class="">Review</text></g></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">0 of 4 moved · max 0 px</p><svg role="img" aria-label="Regional ingest Rust / Dugong" viewBox="-12 -12 356 488" style="max-width:409.4px"><defs><marker id="tips511" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><rect x="0" y="0" width="156" height="464" class="group" rx="9"/><text x="78" y="16" dy=".33em" class="tag">Online</text><rect x="176" y="0" width="156" height="324" class="group" rx="9"/><text x="254" y="16" dy=".33em" class="tag">Batch</text><polyline points="78,76 78,108 78,140" marker-end="url(#tips511)" class="" /><polyline points="78,184 78,216 78,248" marker-end="url(#tips511)" class="" /><polyline points="254,76 254,108 254,140" marker-end="url(#tips511)" class="" /><polyline points="254,184 254,216 254,248" marker-end="url(#tips511)" class="" /><polyline points="78,292 78,324 78,356 78,388" marker-end="url(#tips511)" class="" /><g class=""><rect x="30" y="32" width="96" height="44" rx="3"/><text x="78" y="54" dy=".33em" class="">API</text></g><g class=""><rect x="30" y="140" width="96" height="44" rx="3"/><text x="78" y="162" dy=".33em" class="">Queue</text></g><g class=""><rect x="30" y="388" width="96" height="44" rx="3"/><text x="78" y="410" dy=".33em" class="">Writer</text></g><g class=""><rect x="206" y="32" width="96" height="44" rx="3"/><text x="254" y="54" dy=".33em" class="">Sync</text></g><g class=""><rect x="206" y="140" width="96" height="44" rx="3"/><text x="254" y="162" dy=".33em" class="">Blob</text></g><g class=""><rect x="206" y="248" width="96" height="44" rx="3"/><text x="254" y="270" dy=".33em" class="">Audit</text></g><g class="added"><rect x="30" y="248" width="96" height="44" rx="3"/><text x="78" y="270" dy=".33em" class="">Review</text></g></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">0 of 4 moved · max 0 px</p><svg role="img" aria-label="Regional ingest Rust / mermaid-dagre" viewBox="-12 -12 356 488" style="max-width:409.4px"><defs><marker id="tips512" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><rect x="0" y="0" width="156" height="464" class="group" rx="9"/><text x="78" y="16" dy=".33em" class="tag">Online</text><rect x="176" y="0" width="156" height="324" class="group" rx="9"/><text x="254" y="16" dy=".33em" class="tag">Batch</text><polyline points="78,76 78,108 78,140" marker-end="url(#tips512)" class="" /><polyline points="78,184 78,216 78,248" marker-end="url(#tips512)" class="" /><polyline points="254,76 254,108 254,140" marker-end="url(#tips512)" class="" /><polyline points="254,184 254,216 254,248" marker-end="url(#tips512)" class="" /><polyline points="78,292 78,324 78,356 78,388" marker-end="url(#tips512)" class="" /><g class=""><rect x="30" y="32" width="96" height="44" rx="3"/><text x="78" y="54" dy=".33em" class="">API</text></g><g class=""><rect x="30" y="140" width="96" height="44" rx="3"/><text x="78" y="162" dy=".33em" class="">Queue</text></g><g class=""><rect x="30" y="388" width="96" height="44" rx="3"/><text x="78" y="410" dy=".33em" class="">Writer</text></g><g class=""><rect x="206" y="32" width="96" height="44" rx="3"/><text x="254" y="54" dy=".33em" class="">Sync</text></g><g class=""><rect x="206" y="140" width="96" height="44" rx="3"/><text x="254" y="162" dy=".33em" class="">Blob</text></g><g class=""><rect x="206" y="248" width="96" height="44" rx="3"/><text x="254" y="270" dy=".33em" class="">Audit</text></g><g class="added"><rect x="30" y="248" width="96" height="44" rx="3"/><text x="78" y="270" dy=".33em" class="">Review</text></g></svg></figure></div></section>
+<section id="risks"><h2>Where the layout breaks</h2><p class="intro">This crop shows a right-to-left polling loop. Dagre 3.1.5 draws the waiting path below Poll without touching it. Both ports connect it. These are raw placement paths, not corrected curves.</p><div class="grid"><figure><h3>TS / Dagre</h3><p class="metric">Detached loop</p><svg role="img" aria-label="Fulfillment polling TS / Dagre" viewBox="503 12 236 185" style="max-width:310px"><defs><marker id="tips700" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="675,153 627,131 579,109 627,131" marker-end="url(#tips700)" class="fail" /><g class=""><rect x="579" y="42" width="96" height="44" rx="3"/><text x="627" y="64" dy=".33em" class="">Poll</text></g><rect x="595.5" y="157.5" width="63" height="20" class="label"/><text x="627" y="167.5" dy=".33em" class="tag">waiting</text></svg></figure><figure><h3>Rust / Dugong</h3><p class="metric">Both ends attached</p><svg role="img" aria-label="Fulfillment polling Rust / Dugong" viewBox="503 12 236 185" style="max-width:310px"><defs><marker id="tips701" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="647.3125,86 675,116 675,123.5 627,131 579,123.5 579,116 606.6875,86" marker-end="url(#tips701)" class="fail" /><g class=""><rect x="579" y="42" width="96" height="44" rx="3"/><text x="627" y="64" dy=".33em" class="">Poll</text></g><rect x="595.5" y="157.5" width="63" height="20" class="label"/><text x="627" y="167.5" dy=".33em" class="tag">waiting</text></svg></figure><figure><h3>Rust / mermaid-dagre</h3><p class="metric">Both ends attached</p><svg role="img" aria-label="Fulfillment polling Rust / mermaid-dagre" viewBox="503 12 236 185" style="max-width:310px"><defs><marker id="tips702" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--muted-1)"/></marker></defs><polyline points="647.3125,86 675,116 675,123.5 627,131 579,123.5 579,116 606.6875,86" marker-end="url(#tips702)" class="fail" /><g class=""><rect x="579" y="42" width="96" height="44" rx="3"/><text x="627" y="64" dy=".33em" class="">Poll</text></g><rect x="595.5" y="157.5" width="63" height="20" class="label"/><text x="627" y="167.5" dy=".33em" class="tag">waiting</text></svg></figure></div>
+<h2>Dense graphs expose a shared problem</h2><p class="intro">Each pair below reads 50 nodes / 100 nodes. ELK’s test-only orthogonal routes crossed 98 / 277 times and entered no unrelated boxes. All three candidates miss the per-case cap of one extra crossing on both graphs.</p>
+<div class="table"><table><thead><tr><th>Placement</th><th>50 p95</th><th>100 p95</th><th>Crossings</th><th>Route–box hits</th></tr></thead><tbody><tr><td>TS / Dagre</td><td>7.53 ms</td><td>23.16 ms</td><td>112 / 298</td><td>18 / 60</td></tr><tr><td>Rust / Dugong</td><td>0.59 ms</td><td>1.32 ms</td><td>116 / 292</td><td>21 / 63</td></tr><tr><td>Rust / mermaid-dagre</td><td>5.84 ms</td><td>13.77 ms</td><td>116 / 292</td><td>21 / 63</td></tr></tbody></table></div>
+<p class="note">On the larger graph all 98 unrelated nodes moved after the split. Removing median translation still leaves 98 moving with Dugong and 96 with Dagre. Stable order and obstacle-aware routing need separate tests.</p></section>
+<footer>Source for every figure: CHIS-118 fixed M0 corpus, 16 December 2026 UTC. Dagre 3.1.5, Dugong 0.12.4, mermaid-dagre 0.1.5. Node 24.24 on Apple M4, 35 warm samples per fixture. Supplied text boxes, 1/64 px normalization. Arrowheads and group captions are display annotations. No browser text measurement, no final router.</footer></main>
+<script>document.querySelectorAll('.tabs').forEach(bar=>{const btns=bar.querySelectorAll('button'),panels=bar.parentElement.querySelectorAll('.grid');btns.forEach((b,i)=>b.onclick=()=>btns.forEach((v,j)=>{v.setAttribute('aria-pressed',String(i===j));panels[j].hidden=i!==j}))})</script></body></html>

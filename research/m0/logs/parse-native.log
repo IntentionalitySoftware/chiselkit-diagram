@@ -1,0 +1,20 @@
+   Compiling probe v0.0.0 (SCRATCH)
+    Finished `release` profile [optimized] target(s) in 0.58s
+        0.59 real         0.87 user         0.11 sys
+           156172288  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               47613  page reclaims
+                 210  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   5  signals received
+                  75  voluntary context switches
+                1312  involuntary context switches
+           384232860  instructions retired
+           134228982  cycles elapsed
+            17728280  peak memory footprint

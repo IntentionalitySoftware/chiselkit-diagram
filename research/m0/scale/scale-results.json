@@ -1,0 +1,1486 @@
+{
+  "node": "v24.24.0",
+  "sizes": [
+    {
+      "k": "dagre.mjs",
+      "bytes": 50386,
+      "gzip": 17371,
+      "sha256": "d8699296aa10d554ac30c72233a688857215a5b7703867be6a77af16bfed887e"
+    },
+    {
+      "k": "du.wasm",
+      "bytes": 641777,
+      "gzip": 222791,
+      "sha256": "0f92a8f3e2772797242d4f213faa7d3a6528299c7f5ba10d778117780dba5751"
+    },
+    {
+      "k": "md.wasm",
+      "bytes": 558389,
+      "gzip": 172756,
+      "sha256": "5c40d43eec9f2307d0635dc1cd6c90ab6ec2d146e04c55a513765179510a7dfa"
+    },
+    {
+      "k": "mini.mjs",
+      "bytes": 1270,
+      "gzip": 736,
+      "sha256": "ce2f78438c2a07b8bd67620cad88a3cd2b58de7b163233c37416d1963b3588e0"
+    },
+    {
+      "k": "parse.wasm",
+      "bytes": 1128601,
+      "gzip": 403570,
+      "sha256": "8220da8e748b294424918a008e09a9a9053dc274e04ad767439ea8958161718d"
+    }
+  ],
+  "runs": [
+    {
+      "kind": "mesh",
+      "n": 1000,
+      "key": "dagre",
+      "free": 61,
+      "wallSeconds": 9.792587374977302,
+      "peakRss": 302841856,
+      "status": "CPU cap",
+      "stable": true,
+      "medianMs": 2596.2156875,
+      "events": [
+        {
+          "nodes": 1000,
+          "edges": 1800,
+          "labels": 180,
+          "sha256": "dab234c8e2a01d9e3aa95978a1824af224984869b8b62c678d1192bd969e6e94",
+          "inputBytes": 196144
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 2386.33225,
+          "heapUsed": 92846808,
+          "peakRss": 216743936,
+          "wasmBytes": 0,
+          "sha256": "a5fd35d04313929ed50fe2f996e00c6b77d3776430be1fc75f4b7fe30ff71daf",
+          "sceneBytes": 127382,
+          "points": 5400
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 2379.651958,
+          "heapUsed": 66379224,
+          "peakRss": 302841856,
+          "wasmBytes": 0,
+          "sha256": "a5fd35d04313929ed50fe2f996e00c6b77d3776430be1fc75f4b7fe30ff71daf",
+          "sceneBytes": 127382,
+          "points": 5400
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 2812.7794169999997,
+          "heapUsed": 134000248,
+          "peakRss": 302841856,
+          "wasmBytes": 0,
+          "sha256": "a5fd35d04313929ed50fe2f996e00c6b77d3776430be1fc75f4b7fe30ff71daf",
+          "sceneBytes": 127382,
+          "points": 5400
+        },
+        {
+          "begin": 3
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "mesh",
+      "n": 1000,
+      "key": "du",
+      "free": 60,
+      "wallSeconds": 0.47017679101554677,
+      "peakRss": 117915648,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 53.27479199999999,
+      "events": [
+        {
+          "nodes": 1000,
+          "edges": 1800,
+          "labels": 180,
+          "sha256": "dab234c8e2a01d9e3aa95978a1824af224984869b8b62c678d1192bd969e6e94",
+          "inputBytes": 196144
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 72.878542,
+          "heapUsed": 11690440,
+          "peakRss": 109428736,
+          "wasmBytes": 7471104,
+          "sha256": "02fbe459df971780f5a3602e48b8d964eb85a72287d60b70c8c44ec2602d4fe7",
+          "sceneBytes": 125390,
+          "points": 5400
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 54.152417000000014,
+          "heapUsed": 13188576,
+          "peakRss": 111083520,
+          "wasmBytes": 7471104,
+          "sha256": "02fbe459df971780f5a3602e48b8d964eb85a72287d60b70c8c44ec2602d4fe7",
+          "sceneBytes": 125390,
+          "points": 5400
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 53.27479199999999,
+          "heapUsed": 12424240,
+          "peakRss": 113360896,
+          "wasmBytes": 7471104,
+          "sha256": "02fbe459df971780f5a3602e48b8d964eb85a72287d60b70c8c44ec2602d4fe7",
+          "sceneBytes": 125390,
+          "points": 5400
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 53.788625000000025,
+          "heapUsed": 12903592,
+          "peakRss": 113606656,
+          "wasmBytes": 7471104,
+          "sha256": "02fbe459df971780f5a3602e48b8d964eb85a72287d60b70c8c44ec2602d4fe7",
+          "sceneBytes": 125390,
+          "points": 5400
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 52.63270899999998,
+          "heapUsed": 15617776,
+          "peakRss": 115343360,
+          "wasmBytes": 7471104,
+          "sha256": "02fbe459df971780f5a3602e48b8d964eb85a72287d60b70c8c44ec2602d4fe7",
+          "sceneBytes": 125390,
+          "points": 5400
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 52.30991599999999,
+          "heapUsed": 15069616,
+          "peakRss": 117915648,
+          "wasmBytes": 7471104,
+          "sha256": "02fbe459df971780f5a3602e48b8d964eb85a72287d60b70c8c44ec2602d4fe7",
+          "sceneBytes": 125390,
+          "points": 5400
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "mesh",
+      "n": 1000,
+      "key": "md",
+      "free": 58,
+      "wallSeconds": 6.72472070902586,
+      "peakRss": 152289280,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 1074.6768339999999,
+      "events": [
+        {
+          "nodes": 1000,
+          "edges": 1800,
+          "labels": 180,
+          "sha256": "dab234c8e2a01d9e3aa95978a1824af224984869b8b62c678d1192bd969e6e94",
+          "inputBytes": 196144
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 1182.107375,
+          "heapUsed": 11748024,
+          "peakRss": 143556608,
+          "wasmBytes": 32899072,
+          "sha256": "8edce4bb2011d4f3eeb27aebd4e3ef4211721d8ea264fc980758e6706da1482f",
+          "sceneBytes": 125814,
+          "points": 5400
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 1103.5960830000001,
+          "heapUsed": 12664768,
+          "peakRss": 145817600,
+          "wasmBytes": 33030144,
+          "sha256": "8edce4bb2011d4f3eeb27aebd4e3ef4211721d8ea264fc980758e6706da1482f",
+          "sceneBytes": 125814,
+          "points": 5400
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 1079.005459,
+          "heapUsed": 15367456,
+          "peakRss": 149225472,
+          "wasmBytes": 33030144,
+          "sha256": "8edce4bb2011d4f3eeb27aebd4e3ef4211721d8ea264fc980758e6706da1482f",
+          "sceneBytes": 125814,
+          "points": 5400
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 1069.6934170000004,
+          "heapUsed": 14846312,
+          "peakRss": 151846912,
+          "wasmBytes": 33030144,
+          "sha256": "8edce4bb2011d4f3eeb27aebd4e3ef4211721d8ea264fc980758e6706da1482f",
+          "sceneBytes": 125814,
+          "points": 5400
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 1065.7787079999998,
+          "heapUsed": 13727536,
+          "peakRss": 152289280,
+          "wasmBytes": 33030144,
+          "sha256": "8edce4bb2011d4f3eeb27aebd4e3ef4211721d8ea264fc980758e6706da1482f",
+          "sceneBytes": 125814,
+          "points": 5400
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 1074.6768339999999,
+          "heapUsed": 12760984,
+          "peakRss": 152289280,
+          "wasmBytes": 33030144,
+          "sha256": "8edce4bb2011d4f3eeb27aebd4e3ef4211721d8ea264fc980758e6706da1482f",
+          "sceneBytes": 125814,
+          "points": 5400
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "mesh",
+      "n": 250,
+      "key": "dagre",
+      "free": 61,
+      "wallSeconds": 1.0055181659990922,
+      "peakRss": 251838464,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 146.92679199999998,
+      "events": [
+        {
+          "nodes": 250,
+          "edges": 450,
+          "labels": 45,
+          "sha256": "09b4861ffa44579e2845075d27f6048109c8cf1d5f23daf28f74b718880cdf13",
+          "inputBytes": 48284
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 167.885542,
+          "heapUsed": 27104224,
+          "peakRss": 124125184,
+          "wasmBytes": 0,
+          "sha256": "a09873c5a8d3480fe23f2daec94dee2a0aed65be3c3def61148ee60339a7d359",
+          "sceneBytes": 29528,
+          "points": 1350
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 149.014916,
+          "heapUsed": 12567368,
+          "peakRss": 145555456,
+          "wasmBytes": 0,
+          "sha256": "a09873c5a8d3480fe23f2daec94dee2a0aed65be3c3def61148ee60339a7d359",
+          "sceneBytes": 29528,
+          "points": 1350
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 144.93608299999994,
+          "heapUsed": 23400032,
+          "peakRss": 177143808,
+          "wasmBytes": 0,
+          "sha256": "a09873c5a8d3480fe23f2daec94dee2a0aed65be3c3def61148ee60339a7d359",
+          "sceneBytes": 29528,
+          "points": 1350
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 138.959834,
+          "heapUsed": 33127552,
+          "peakRss": 177258496,
+          "wasmBytes": 0,
+          "sha256": "a09873c5a8d3480fe23f2daec94dee2a0aed65be3c3def61148ee60339a7d359",
+          "sceneBytes": 29528,
+          "points": 1350
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 147.17949999999996,
+          "heapUsed": 40172064,
+          "peakRss": 183222272,
+          "wasmBytes": 0,
+          "sha256": "a09873c5a8d3480fe23f2daec94dee2a0aed65be3c3def61148ee60339a7d359",
+          "sceneBytes": 29528,
+          "points": 1350
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 146.92679199999998,
+          "heapUsed": 78495304,
+          "peakRss": 251838464,
+          "wasmBytes": 0,
+          "sha256": "a09873c5a8d3480fe23f2daec94dee2a0aed65be3c3def61148ee60339a7d359",
+          "sceneBytes": 29528,
+          "points": 1350
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "mesh",
+      "n": 250,
+      "key": "du",
+      "free": 61,
+      "wallSeconds": 0.19618404196808115,
+      "peakRss": 103251968,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 6.217500000000001,
+      "events": [
+        {
+          "nodes": 250,
+          "edges": 450,
+          "labels": 45,
+          "sha256": "09b4861ffa44579e2845075d27f6048109c8cf1d5f23daf28f74b718880cdf13",
+          "inputBytes": 48284
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 18.94729199999999,
+          "heapUsed": 9894032,
+          "peakRss": 96174080,
+          "wasmBytes": 2752512,
+          "sha256": "c880762a57481693b2793fabd57572c79be32ef24fa32e3b61749b89d7510364",
+          "sceneBytes": 29127,
+          "points": 1350
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 6.931125000000009,
+          "heapUsed": 10646672,
+          "peakRss": 98861056,
+          "wasmBytes": 2752512,
+          "sha256": "c880762a57481693b2793fabd57572c79be32ef24fa32e3b61749b89d7510364",
+          "sceneBytes": 29127,
+          "points": 1350
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 7.225291999999996,
+          "heapUsed": 11289024,
+          "peakRss": 99680256,
+          "wasmBytes": 2752512,
+          "sha256": "c880762a57481693b2793fabd57572c79be32ef24fa32e3b61749b89d7510364",
+          "sceneBytes": 29127,
+          "points": 1350
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 6.217500000000001,
+          "heapUsed": 10407016,
+          "peakRss": 102203392,
+          "wasmBytes": 2752512,
+          "sha256": "c880762a57481693b2793fabd57572c79be32ef24fa32e3b61749b89d7510364",
+          "sceneBytes": 29127,
+          "points": 1350
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 5.9744579999999985,
+          "heapUsed": 11081848,
+          "peakRss": 102891520,
+          "wasmBytes": 2752512,
+          "sha256": "c880762a57481693b2793fabd57572c79be32ef24fa32e3b61749b89d7510364",
+          "sceneBytes": 29127,
+          "points": 1350
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 6.036500000000004,
+          "heapUsed": 10110768,
+          "peakRss": 103251968,
+          "wasmBytes": 2752512,
+          "sha256": "c880762a57481693b2793fabd57572c79be32ef24fa32e3b61749b89d7510364",
+          "sceneBytes": 29127,
+          "points": 1350
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "mesh",
+      "n": 250,
+      "key": "md",
+      "free": 62,
+      "wallSeconds": 0.5269293330493383,
+      "peakRss": 118702080,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 69.66449999999998,
+      "events": [
+        {
+          "nodes": 250,
+          "edges": 450,
+          "labels": 45,
+          "sha256": "09b4861ffa44579e2845075d27f6048109c8cf1d5f23daf28f74b718880cdf13",
+          "inputBytes": 48284
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 91.032375,
+          "heapUsed": 10597568,
+          "peakRss": 110444544,
+          "wasmBytes": 9043968,
+          "sha256": "08beaaa927aa51a61f225e930aded5b874b195038acc53fd1a94e74512bd474c",
+          "sceneBytes": 29580,
+          "points": 1350
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 72.37733399999999,
+          "heapUsed": 10663704,
+          "peakRss": 114081792,
+          "wasmBytes": 9043968,
+          "sha256": "08beaaa927aa51a61f225e930aded5b874b195038acc53fd1a94e74512bd474c",
+          "sceneBytes": 29580,
+          "points": 1350
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 70.819792,
+          "heapUsed": 11323016,
+          "peakRss": 115703808,
+          "wasmBytes": 9109504,
+          "sha256": "08beaaa927aa51a61f225e930aded5b874b195038acc53fd1a94e74512bd474c",
+          "sceneBytes": 29580,
+          "points": 1350
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 69.66449999999998,
+          "heapUsed": 10474592,
+          "peakRss": 117473280,
+          "wasmBytes": 9109504,
+          "sha256": "08beaaa927aa51a61f225e930aded5b874b195038acc53fd1a94e74512bd474c",
+          "sceneBytes": 29580,
+          "points": 1350
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 69.034333,
+          "heapUsed": 11191088,
+          "peakRss": 118128640,
+          "wasmBytes": 9109504,
+          "sha256": "08beaaa927aa51a61f225e930aded5b874b195038acc53fd1a94e74512bd474c",
+          "sceneBytes": 29580,
+          "points": 1350
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 69.10629200000005,
+          "heapUsed": 10140664,
+          "peakRss": 118702080,
+          "wasmBytes": 9109504,
+          "sha256": "08beaaa927aa51a61f225e930aded5b874b195038acc53fd1a94e74512bd474c",
+          "sceneBytes": 29580,
+          "points": 1350
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "mesh",
+      "n": 500,
+      "key": "dagre",
+      "free": 61,
+      "wallSeconds": 3.6100931250257418,
+      "peakRss": 277413888,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 572.5312909999998,
+      "events": [
+        {
+          "nodes": 500,
+          "edges": 900,
+          "labels": 90,
+          "sha256": "c507bb1aabf9315778b4faa50b1a7df333ce21c78d9dc23f111d978a77b0b797",
+          "inputBytes": 97304
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 621.57075,
+          "heapUsed": 20110632,
+          "peakRss": 147800064,
+          "wasmBytes": 0,
+          "sha256": "5882cda41f1a754ac9f4bb8f9583b1ce28688d62cbbfa07752b9faf7f0681cc6",
+          "sceneBytes": 61617,
+          "points": 2700
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 575.811834,
+          "heapUsed": 34203256,
+          "peakRss": 179929088,
+          "wasmBytes": 0,
+          "sha256": "5882cda41f1a754ac9f4bb8f9583b1ce28688d62cbbfa07752b9faf7f0681cc6",
+          "sceneBytes": 61617,
+          "points": 2700
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 565.2455,
+          "heapUsed": 61669952,
+          "peakRss": 259964928,
+          "wasmBytes": 0,
+          "sha256": "5882cda41f1a754ac9f4bb8f9583b1ce28688d62cbbfa07752b9faf7f0681cc6",
+          "sceneBytes": 61617,
+          "points": 2700
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 559.328166,
+          "heapUsed": 118880040,
+          "peakRss": 271646720,
+          "wasmBytes": 0,
+          "sha256": "5882cda41f1a754ac9f4bb8f9583b1ce28688d62cbbfa07752b9faf7f0681cc6",
+          "sceneBytes": 61617,
+          "points": 2700
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 602.1645829999998,
+          "heapUsed": 66769472,
+          "peakRss": 277413888,
+          "wasmBytes": 0,
+          "sha256": "5882cda41f1a754ac9f4bb8f9583b1ce28688d62cbbfa07752b9faf7f0681cc6",
+          "sceneBytes": 61617,
+          "points": 2700
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 572.5312909999998,
+          "heapUsed": 54754864,
+          "peakRss": 277413888,
+          "wasmBytes": 0,
+          "sha256": "5882cda41f1a754ac9f4bb8f9583b1ce28688d62cbbfa07752b9faf7f0681cc6",
+          "sceneBytes": 61617,
+          "points": 2700
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "mesh",
+      "n": 500,
+      "key": "du",
+      "free": 61,
+      "wallSeconds": 0.20676087500760332,
+      "peakRss": 105955328,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 17.201082999999997,
+      "events": [
+        {
+          "nodes": 500,
+          "edges": 900,
+          "labels": 90,
+          "sha256": "c507bb1aabf9315778b4faa50b1a7df333ce21c78d9dc23f111d978a77b0b797",
+          "inputBytes": 97304
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 29.965083,
+          "heapUsed": 10577736,
+          "peakRss": 98435072,
+          "wasmBytes": 4325376,
+          "sha256": "6bdeb8d08b410461238c02cc1a58bffacaff7552887c100582da671b80ddb467",
+          "sceneBytes": 61609,
+          "points": 2700
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 18.183624999999992,
+          "heapUsed": 10815592,
+          "peakRss": 100532224,
+          "wasmBytes": 4325376,
+          "sha256": "6bdeb8d08b410461238c02cc1a58bffacaff7552887c100582da671b80ddb467",
+          "sceneBytes": 61609,
+          "points": 2700
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 17.296667,
+          "heapUsed": 10836888,
+          "peakRss": 103907328,
+          "wasmBytes": 4325376,
+          "sha256": "6bdeb8d08b410461238c02cc1a58bffacaff7552887c100582da671b80ddb467",
+          "sceneBytes": 61609,
+          "points": 2700
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 17.201082999999997,
+          "heapUsed": 11007920,
+          "peakRss": 103989248,
+          "wasmBytes": 4325376,
+          "sha256": "6bdeb8d08b410461238c02cc1a58bffacaff7552887c100582da671b80ddb467",
+          "sceneBytes": 61609,
+          "points": 2700
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 16.006875000000008,
+          "heapUsed": 12377168,
+          "peakRss": 104710144,
+          "wasmBytes": 4325376,
+          "sha256": "6bdeb8d08b410461238c02cc1a58bffacaff7552887c100582da671b80ddb467",
+          "sceneBytes": 61609,
+          "points": 2700
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 15.910540999999995,
+          "heapUsed": 13788912,
+          "peakRss": 105955328,
+          "wasmBytes": 4325376,
+          "sha256": "6bdeb8d08b410461238c02cc1a58bffacaff7552887c100582da671b80ddb467",
+          "sceneBytes": 61609,
+          "points": 2700
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "mesh",
+      "n": 500,
+      "key": "md",
+      "free": 60,
+      "wallSeconds": 1.6735680419951677,
+      "peakRss": 130482176,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 251.35287500000004,
+      "events": [
+        {
+          "nodes": 500,
+          "edges": 900,
+          "labels": 90,
+          "sha256": "c507bb1aabf9315778b4faa50b1a7df333ce21c78d9dc23f111d978a77b0b797",
+          "inputBytes": 97304
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 285.38416700000005,
+          "heapUsed": 11407784,
+          "peakRss": 123437056,
+          "wasmBytes": 16973824,
+          "sha256": "80853128aa4ac536feaa8c9e8033855b50c7fe44271480ecb22f0b8f7b946c4a",
+          "sceneBytes": 62082,
+          "points": 2700
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 252.87929100000002,
+          "heapUsed": 10981176,
+          "peakRss": 126550016,
+          "wasmBytes": 17104896,
+          "sha256": "80853128aa4ac536feaa8c9e8033855b50c7fe44271480ecb22f0b8f7b946c4a",
+          "sceneBytes": 62082,
+          "points": 2700
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 263.771125,
+          "heapUsed": 10526432,
+          "peakRss": 128319488,
+          "wasmBytes": 17104896,
+          "sha256": "80853128aa4ac536feaa8c9e8033855b50c7fe44271480ecb22f0b8f7b946c4a",
+          "sceneBytes": 62082,
+          "points": 2700
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 251.35287500000004,
+          "heapUsed": 11933592,
+          "peakRss": 128663552,
+          "wasmBytes": 17104896,
+          "sha256": "80853128aa4ac536feaa8c9e8033855b50c7fe44271480ecb22f0b8f7b946c4a",
+          "sceneBytes": 62082,
+          "points": 2700
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 247.4921670000001,
+          "heapUsed": 11779096,
+          "peakRss": 129187840,
+          "wasmBytes": 17104896,
+          "sha256": "80853128aa4ac536feaa8c9e8033855b50c7fe44271480ecb22f0b8f7b946c4a",
+          "sceneBytes": 62082,
+          "points": 2700
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 247.71683299999995,
+          "heapUsed": 13154112,
+          "peakRss": 130482176,
+          "wasmBytes": 17104896,
+          "sha256": "80853128aa4ac536feaa8c9e8033855b50c7fe44271480ecb22f0b8f7b946c4a",
+          "sceneBytes": 62082,
+          "points": 2700
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "mixed",
+      "n": 500,
+      "key": "dagre",
+      "free": 59,
+      "wallSeconds": 5.668494499986991,
+      "peakRss": 361332736,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 918.7289170000001,
+      "events": [
+        {
+          "nodes": 500,
+          "edges": 980,
+          "labels": 170,
+          "sha256": "eaaeb6e22746186a22d95a1c4c607fe59fee8fa155441092b938911e1c6adb07",
+          "inputBytes": 103282
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 951.1274999999999,
+          "heapUsed": 116065256,
+          "peakRss": 241778688,
+          "wasmBytes": 0,
+          "sha256": "ed92baa56af66f0a2c5ac0bec13326f017df258aeb6ec6078955f5f3f57e1757",
+          "sceneBytes": 101382,
+          "points": 5156
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 946.923416,
+          "heapUsed": 108161504,
+          "peakRss": 310132736,
+          "wasmBytes": 0,
+          "sha256": "ed92baa56af66f0a2c5ac0bec13326f017df258aeb6ec6078955f5f3f57e1757",
+          "sceneBytes": 101382,
+          "points": 5156
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 918.7289170000001,
+          "heapUsed": 136204752,
+          "peakRss": 317407232,
+          "wasmBytes": 0,
+          "sha256": "ed92baa56af66f0a2c5ac0bec13326f017df258aeb6ec6078955f5f3f57e1757",
+          "sceneBytes": 101382,
+          "points": 5156
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 883.0140839999999,
+          "heapUsed": 71061720,
+          "peakRss": 355958784,
+          "wasmBytes": 0,
+          "sha256": "ed92baa56af66f0a2c5ac0bec13326f017df258aeb6ec6078955f5f3f57e1757",
+          "sceneBytes": 101382,
+          "points": 5156
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 951.36825,
+          "heapUsed": 84766320,
+          "peakRss": 357629952,
+          "wasmBytes": 0,
+          "sha256": "ed92baa56af66f0a2c5ac0bec13326f017df258aeb6ec6078955f5f3f57e1757",
+          "sceneBytes": 101382,
+          "points": 5156
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 874.7112910000005,
+          "heapUsed": 173654352,
+          "peakRss": 361332736,
+          "wasmBytes": 0,
+          "sha256": "ed92baa56af66f0a2c5ac0bec13326f017df258aeb6ec6078955f5f3f57e1757",
+          "sceneBytes": 101382,
+          "points": 5156
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "mixed",
+      "n": 500,
+      "key": "du",
+      "free": 59,
+      "wallSeconds": 0.3378156250109896,
+      "peakRss": 111853568,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 29.043667,
+      "events": [
+        {
+          "nodes": 500,
+          "edges": 980,
+          "labels": 170,
+          "sha256": "eaaeb6e22746186a22d95a1c4c607fe59fee8fa155441092b938911e1c6adb07",
+          "inputBytes": 103282
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 46.321709,
+          "heapUsed": 11723208,
+          "peakRss": 106266624,
+          "wasmBytes": 6619136,
+          "sha256": "769a9dbfc5e964a97a534ed2cfb17cbbc07041dbc849f5897801759c63bcd088",
+          "sceneBytes": 100970,
+          "points": 5156
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 29.945999999999998,
+          "heapUsed": 11419872,
+          "peakRss": 108314624,
+          "wasmBytes": 6619136,
+          "sha256": "769a9dbfc5e964a97a534ed2cfb17cbbc07041dbc849f5897801759c63bcd088",
+          "sceneBytes": 100970,
+          "points": 5156
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 43.768833,
+          "heapUsed": 13650928,
+          "peakRss": 110641152,
+          "wasmBytes": 6619136,
+          "sha256": "769a9dbfc5e964a97a534ed2cfb17cbbc07041dbc849f5897801759c63bcd088",
+          "sceneBytes": 100970,
+          "points": 5156
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 29.043667,
+          "heapUsed": 11086224,
+          "peakRss": 110985216,
+          "wasmBytes": 6619136,
+          "sha256": "769a9dbfc5e964a97a534ed2cfb17cbbc07041dbc849f5897801759c63bcd088",
+          "sceneBytes": 100970,
+          "points": 5156
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 27.245959,
+          "heapUsed": 13320896,
+          "peakRss": 110985216,
+          "wasmBytes": 6619136,
+          "sha256": "769a9dbfc5e964a97a534ed2cfb17cbbc07041dbc849f5897801759c63bcd088",
+          "sceneBytes": 100970,
+          "points": 5156
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 27.78916700000002,
+          "heapUsed": 12010984,
+          "peakRss": 111853568,
+          "wasmBytes": 6619136,
+          "sha256": "769a9dbfc5e964a97a534ed2cfb17cbbc07041dbc849f5897801759c63bcd088",
+          "sceneBytes": 100970,
+          "points": 5156
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "mixed",
+      "n": 500,
+      "key": "md",
+      "free": 59,
+      "wallSeconds": 3.1232259160024114,
+      "peakRss": 159252480,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 488.90416700000014,
+      "events": [
+        {
+          "nodes": 500,
+          "edges": 980,
+          "labels": 170,
+          "sha256": "eaaeb6e22746186a22d95a1c4c607fe59fee8fa155441092b938911e1c6adb07",
+          "inputBytes": 103282
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 530.130917,
+          "heapUsed": 11041792,
+          "peakRss": 150224896,
+          "wasmBytes": 41811968,
+          "sha256": "944969dec6912416782bb74e9dbdf037f95fbe98685a61cee0fec2f80875cef7",
+          "sceneBytes": 101771,
+          "points": 5156
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 487.1158750000001,
+          "heapUsed": 11571696,
+          "peakRss": 153780224,
+          "wasmBytes": 41811968,
+          "sha256": "944969dec6912416782bb74e9dbdf037f95fbe98685a61cee0fec2f80875cef7",
+          "sceneBytes": 101771,
+          "points": 5156
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 477.252708,
+          "heapUsed": 13816416,
+          "peakRss": 155254784,
+          "wasmBytes": 41811968,
+          "sha256": "944969dec6912416782bb74e9dbdf037f95fbe98685a61cee0fec2f80875cef7",
+          "sceneBytes": 101771,
+          "points": 5156
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 491.77212499999973,
+          "heapUsed": 12959336,
+          "peakRss": 157843456,
+          "wasmBytes": 41811968,
+          "sha256": "944969dec6912416782bb74e9dbdf037f95fbe98685a61cee0fec2f80875cef7",
+          "sceneBytes": 101771,
+          "points": 5156
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 488.90416700000014,
+          "heapUsed": 15134344,
+          "peakRss": 159236096,
+          "wasmBytes": 41811968,
+          "sha256": "944969dec6912416782bb74e9dbdf037f95fbe98685a61cee0fec2f80875cef7",
+          "sceneBytes": 101771,
+          "points": 5156
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 495.40879099999984,
+          "heapUsed": 13928808,
+          "peakRss": 159252480,
+          "wasmBytes": 41811968,
+          "sha256": "944969dec6912416782bb74e9dbdf037f95fbe98685a61cee0fec2f80875cef7",
+          "sceneBytes": 101771,
+          "points": 5156
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "tree",
+      "n": 2500,
+      "key": "dagre",
+      "free": 59,
+      "wallSeconds": 1.5300137919839472,
+      "peakRss": 365674496,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 226.9910000000001,
+      "events": [
+        {
+          "nodes": 2500,
+          "edges": 2499,
+          "labels": 250,
+          "sha256": "bf7a2728fb9ce267303a554c0f970b58631aa1370358cda1eab197c186e177f0",
+          "inputBytes": 364097
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 291.02579099999997,
+          "heapUsed": 104282376,
+          "peakRss": 291241984,
+          "wasmBytes": 0,
+          "sha256": "e4d01a08b6c180c1ba9f976d906a652aeb830c77e4a70bf0930693725f9388ce",
+          "sceneBytes": 192150,
+          "points": 7497
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 229.402,
+          "heapUsed": 166864952,
+          "peakRss": 357728256,
+          "wasmBytes": 0,
+          "sha256": "e4d01a08b6c180c1ba9f976d906a652aeb830c77e4a70bf0930693725f9388ce",
+          "sceneBytes": 192150,
+          "points": 7497
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 226.9910000000001,
+          "heapUsed": 101962488,
+          "peakRss": 363085824,
+          "wasmBytes": 0,
+          "sha256": "e4d01a08b6c180c1ba9f976d906a652aeb830c77e4a70bf0930693725f9388ce",
+          "sceneBytes": 192150,
+          "points": 7497
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 216.27033299999994,
+          "heapUsed": 89484672,
+          "peakRss": 363085824,
+          "wasmBytes": 0,
+          "sha256": "e4d01a08b6c180c1ba9f976d906a652aeb830c77e4a70bf0930693725f9388ce",
+          "sceneBytes": 192150,
+          "points": 7497
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 225.02916699999992,
+          "heapUsed": 125934344,
+          "peakRss": 365674496,
+          "wasmBytes": 0,
+          "sha256": "e4d01a08b6c180c1ba9f976d906a652aeb830c77e4a70bf0930693725f9388ce",
+          "sceneBytes": 192150,
+          "points": 7497
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 234.13699999999994,
+          "heapUsed": 126579544,
+          "peakRss": 365674496,
+          "wasmBytes": 0,
+          "sha256": "e4d01a08b6c180c1ba9f976d906a652aeb830c77e4a70bf0930693725f9388ce",
+          "sceneBytes": 192150,
+          "points": 7497
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "tree",
+      "n": 2500,
+      "key": "du",
+      "free": 59,
+      "wallSeconds": 0.20389141701161861,
+      "peakRss": 128892928,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 14.74045799999999,
+      "events": [
+        {
+          "nodes": 2500,
+          "edges": 2499,
+          "labels": 250,
+          "sha256": "bf7a2728fb9ce267303a554c0f970b58631aa1370358cda1eab197c186e177f0",
+          "inputBytes": 364097
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 32.803708,
+          "heapUsed": 12495000,
+          "peakRss": 116031488,
+          "wasmBytes": 12320768,
+          "sha256": "01241bdf9db53ad29322d82f5a3b57c0b8113c1121d8c71944957dd0b307a9da",
+          "sceneBytes": 193668,
+          "points": 7497
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 16.222375,
+          "heapUsed": 11992384,
+          "peakRss": 119930880,
+          "wasmBytes": 12320768,
+          "sha256": "01241bdf9db53ad29322d82f5a3b57c0b8113c1121d8c71944957dd0b307a9da",
+          "sceneBytes": 193668,
+          "points": 7497
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 15.448249999999987,
+          "heapUsed": 15862424,
+          "peakRss": 121602048,
+          "wasmBytes": 12320768,
+          "sha256": "01241bdf9db53ad29322d82f5a3b57c0b8113c1121d8c71944957dd0b307a9da",
+          "sceneBytes": 193668,
+          "points": 7497
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 14.74045799999999,
+          "heapUsed": 16602816,
+          "peakRss": 125173760,
+          "wasmBytes": 12320768,
+          "sha256": "01241bdf9db53ad29322d82f5a3b57c0b8113c1121d8c71944957dd0b307a9da",
+          "sceneBytes": 193668,
+          "points": 7497
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 14.502832999999981,
+          "heapUsed": 20436312,
+          "peakRss": 128860160,
+          "wasmBytes": 12320768,
+          "sha256": "01241bdf9db53ad29322d82f5a3b57c0b8113c1121d8c71944957dd0b307a9da",
+          "sceneBytes": 193668,
+          "points": 7497
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 13.863042000000007,
+          "heapUsed": 15365184,
+          "peakRss": 128892928,
+          "wasmBytes": 12320768,
+          "sha256": "01241bdf9db53ad29322d82f5a3b57c0b8113c1121d8c71944957dd0b307a9da",
+          "sceneBytes": 193668,
+          "points": 7497
+        }
+      ],
+      "error": ""
+    },
+    {
+      "kind": "tree",
+      "n": 2500,
+      "key": "md",
+      "free": 59,
+      "wallSeconds": 2.25777766702231,
+      "peakRss": 179650560,
+      "status": "ok",
+      "stable": true,
+      "medianMs": 342.00250000000005,
+      "events": [
+        {
+          "nodes": 2500,
+          "edges": 2499,
+          "labels": 250,
+          "sha256": "bf7a2728fb9ce267303a554c0f970b58631aa1370358cda1eab197c186e177f0",
+          "inputBytes": 364097
+        },
+        {
+          "begin": 0
+        },
+        {
+          "i": 0,
+          "ms": 409.46025000000003,
+          "heapUsed": 11664048,
+          "peakRss": 166576128,
+          "wasmBytes": 54657024,
+          "sha256": "6b665e5a75ee6700e6866a22c8dfc39ff8a16f935536b61c046b4ad1c7b252d0",
+          "sceneBytes": 192213,
+          "points": 7497
+        },
+        {
+          "begin": 1
+        },
+        {
+          "i": 1,
+          "ms": 341.52862500000003,
+          "heapUsed": 15349616,
+          "peakRss": 170819584,
+          "wasmBytes": 54657024,
+          "sha256": "6b665e5a75ee6700e6866a22c8dfc39ff8a16f935536b61c046b4ad1c7b252d0",
+          "sceneBytes": 192213,
+          "points": 7497
+        },
+        {
+          "begin": 2
+        },
+        {
+          "i": 2,
+          "ms": 342.00250000000005,
+          "heapUsed": 16357448,
+          "peakRss": 173375488,
+          "wasmBytes": 54657024,
+          "sha256": "6b665e5a75ee6700e6866a22c8dfc39ff8a16f935536b61c046b4ad1c7b252d0",
+          "sceneBytes": 192213,
+          "points": 7497
+        },
+        {
+          "begin": 3
+        },
+        {
+          "i": 3,
+          "ms": 337.15658299999996,
+          "heapUsed": 16730368,
+          "peakRss": 175439872,
+          "wasmBytes": 54657024,
+          "sha256": "6b665e5a75ee6700e6866a22c8dfc39ff8a16f935536b61c046b4ad1c7b252d0",
+          "sceneBytes": 192213,
+          "points": 7497
+        },
+        {
+          "begin": 4
+        },
+        {
+          "i": 4,
+          "ms": 345.1050829999999,
+          "heapUsed": 20552616,
+          "peakRss": 178913280,
+          "wasmBytes": 54657024,
+          "sha256": "6b665e5a75ee6700e6866a22c8dfc39ff8a16f935536b61c046b4ad1c7b252d0",
+          "sceneBytes": 192213,
+          "points": 7497
+        },
+        {
+          "begin": 5
+        },
+        {
+          "i": 5,
+          "ms": 344.6596669999999,
+          "heapUsed": 16692328,
+          "peakRss": 179650560,
+          "wasmBytes": 54788096,
+          "sha256": "6b665e5a75ee6700e6866a22c8dfc39ff8a16f935536b61c046b4ad1c7b252d0",
+          "sceneBytes": 192213,
+          "points": 7497
+        }
+      ],
+      "error": ""
+    }
+  ]
+}

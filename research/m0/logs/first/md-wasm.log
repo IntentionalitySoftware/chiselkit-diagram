@@ -1,0 +1,42 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling wasm-bindgen-shared v0.2.130
+   Compiling quote v1.0.47
+   Compiling rustversion v1.0.23
+   Compiling syn v3.0.10
+   Compiling bumpalo v3.20.4
+   Compiling wasm-bindgen v0.2.130
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling wasm-bindgen-macro-support v0.2.130
+   Compiling getrandom v0.4.4
+   Compiling cfg-if v1.0.5
+   Compiling zerocopy v0.8.66
+   Compiling serde v1.0.230
+   Compiling ahash v0.8.17
+   Compiling wasm-bindgen-macro v0.2.130
+   Compiling serde_derive v1.0.230
+   Compiling hashbrown v0.17.2
+   Compiling once_cell v1.21.4
+   Compiling indexmap v2.15.0
+   Compiling serde_json v1.0.157
+   Compiling mermaid-dagre v0.1.5
+   Compiling probe v0.0.0 (SCRATCH)
+    Finished `release` profile [optimized] target(s) in 8.57s
+        8.58 real        14.30 user         1.02 sys
+           437731328  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              544079  page reclaims
+                1207  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  46  signals received
+                 284  voluntary context switches
+                7031  involuntary context switches
+           833411242  instructions retired
+           369793120  cycles elapsed
+            17367760  peak memory footprint

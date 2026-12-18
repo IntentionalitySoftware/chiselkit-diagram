@@ -1,0 +1,30 @@
+   Compiling zmij v1.0.23
+   Compiling equivalent v1.0.3
+   Compiling serde_core v1.0.230
+   Compiling hashbrown v0.17.2
+   Compiling rustc-hash v2.1.5
+   Compiling serde_json v1.0.157
+   Compiling dugong-graphlib v0.12.4
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling dugong v0.12.4
+   Compiling probe v0.0.0 (SCRATCH)
+    Finished `release` profile [optimized] target(s) in 7.34s
+        7.36 real        11.67 user         0.51 sys
+           307560448  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              271380  page reclaims
+                 877  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  28  signals received
+                 191  voluntary context switches
+                3587  involuntary context switches
+           476321385  instructions retired
+           216713021  cycles elapsed
+            15385368  peak memory footprint

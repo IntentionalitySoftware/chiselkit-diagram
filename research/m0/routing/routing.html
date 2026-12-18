@@ -1,0 +1,1023 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Routing the same placements</title><style>
+/* capy:page:start */
+/* Standalone page base stylesheet (inlined by scripts/inline.mjs).
+   Colors resolve from the viewer's theme variables first, then default light/dark tokens via light-dark(). */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: var(--capy-bg, light-dark(#ffffff, #09090a));
+  --panel: var(--capy-panel, light-dark(#f6f6f8, #121213));
+  --card: var(--capy-card, light-dark(#ffffff, #18181a));
+  --card-hover: var(--capy-card-hover, light-dark(#f4f4f6, #1f1f20));
+  --popover: var(--capy-popover, light-dark(#ffffff, #222223));
+  --secondary: var(--capy-secondary, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08)));
+  --section: var(--capy-section, light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04)));
+  --popover-hover: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.065));
+  --input: var(--capy-input, var(--card));
+  --button: var(--capy-button, light-dark(#ffffff, rgba(255, 255, 255, 0.07)));
+  --button-hover: var(--capy-button-hover, light-dark(#f4f4f6, rgba(255, 255, 255, 0.1)));
+  --fill-strong: light-dark(#e1e1e3, #353537);
+  --overlay: light-dark(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65));
+
+  --text: var(--capy-text, light-dark(#18181b, #ebebec));
+  --muted-1: var(--capy-muted-foreground-1, light-dark(#626268, #a3a3a6));
+  --muted-2: var(--capy-muted-foreground-2, light-dark(#76767c, #8e8e93));
+  --muted-3: var(--capy-muted-foreground-3, light-dark(#a4a4a8, #5d5d60));
+  --icon-muted: var(--capy-icon-muted, light-dark(#8d8d91, #5f5f62));
+
+  --border-1: var(--capy-border-1, light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.09)));
+  --border-2: var(--capy-border-2, light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.14)));
+  --border-3: var(--capy-border-3, light-dark(rgba(0, 0, 0, 0.19), rgba(255, 255, 255, 0.2)));
+
+  --primary: var(--capy-primary, light-dark(#3b5de8, #456af6));
+  --primary-ink: var(--capy-primary-ink, light-dark(#3550d6, #7699fb));
+  --primary-text: var(--capy-primary-text, #ffffff);
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+  --ring: var(--primary);
+  --destructive: var(--capy-destructive, light-dark(#c7332f, #e5534b));
+  --success: var(--capy-success, light-dark(#1f9d3a, #3fb950));
+  --warning: var(--capy-warning-fg, light-dark(#946900, #e8c547));
+  --warning-fg: var(--warning);
+  --destructive-soft: color-mix(in srgb, var(--destructive) 18%, transparent);
+  --info: var(--capy-info, light-dark(#0b7fe0, #4aa3f5));
+
+  --chart-1: var(--capy-chart-1, var(--primary));
+  --chart-2: var(--capy-chart-2, light-dark(#c9c9cf, #5a5a64));
+  --chart-grid: var(--border-1);
+
+  --sh-plate: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3));
+  --sh-card:
+    0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.07)),
+    0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.3));
+  --sh-overlay:
+    0 0 0 0.5px var(--border-2), 0 8px 24px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5));
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-card: 10px;
+  --radius-panel: 10px;
+
+  --font-sans:
+    Inter, "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+    sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 450;
+  font-feature-settings: "cv01", "cv05", "cv08", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 560;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+a {
+  color: var(--primary-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+strong,
+b {
+  font-weight: 560;
+}
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--muted-1);
+}
+
+/* Charts drawn by chart.js; sit directly on the page canvas. */
+.chart {
+  padding: 8px 0 4px;
+}
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 18px;
+}
+.chart-head h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.chart-head p {
+  font-size: 13.5px;
+  color: var(--muted-2);
+}
+.chart .plot {
+  font-size: 12px;
+}
+.chart svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart .grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.chart .zero {
+  stroke: var(--border-2);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.chart .axis {
+  fill: var(--muted-2);
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+}
+.chart .legend {
+  fill: var(--muted-1);
+  font-family: var(--font-sans);
+  font-size: 1em;
+}
+.chart .bar {
+  fill: var(--chart-2);
+}
+.chart .bar.hot {
+  fill: var(--chart-1);
+}
+.chart .line {
+  fill: none;
+  stroke: var(--chart-1);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart .line.muted {
+  stroke: var(--chart-2);
+}
+.chart .area {
+  fill: color-mix(in srgb, var(--chart-1) 10%, transparent);
+}
+.chart .dot {
+  fill: var(--chart-1);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.chart .label {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.chart .label.muted {
+  fill: light-dark(#525259, #c4c4ca);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Capy page stylesheet: documents, reports, dashboards, comparisons. Goes under style.css in the same <style>. */
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 40px 96px;
+}
+.page.wide {
+  max-width: 1200px;
+}
+.prose,
+.doc-head,
+.page > p,
+.page > ul,
+.page > ol,
+section > p,
+section > ul,
+section > ol,
+section > h2,
+section > h3,
+section > .intro {
+  max-width: 680px;
+}
+
+.doc-head {
+  margin: 0 0 48px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-1);
+}
+.doc-head:has(+ .contents),
+.doc-head:has(+ .stats),
+.doc-head:has(+ section > .stats:first-child) {
+  margin-bottom: 28px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.kicker {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--muted-1);
+}
+.title {
+  font-size: 38px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+}
+.lede {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted-1);
+}
+.lede strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.byline {
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--muted-2);
+}
+
+section {
+  margin-top: 56px;
+  scroll-margin-top: 28px;
+}
+.doc-head + section,
+.contents + section {
+  margin-top: 0;
+}
+section > h2,
+.h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+}
+section > h2 + *,
+.h2 + * {
+  margin-top: 14px;
+}
+.intro,
+section > .lede {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  margin: 32px 0 0;
+  scroll-margin-top: 28px;
+}
+h3 + * {
+  margin-top: 8px;
+}
+section > p + p,
+.prose > p + p,
+section > :is(ul, ol, pre, blockquote) + p {
+  margin-top: 16px;
+}
+section ul,
+section ol,
+.prose ul,
+.prose ol {
+  margin: 16px 0 0;
+  padding-left: 1.3em;
+}
+section li + li,
+.prose li + li {
+  margin-top: 8px;
+}
+li::marker {
+  color: var(--muted-3);
+}
+section > * + .block,
+.block + * {
+  margin-top: 32px;
+}
+.block {
+  margin-top: 32px;
+}
+
+:not(pre) > code {
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--secondary);
+  font-size: 0.86em;
+}
+pre {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+  background: var(--panel);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+blockquote {
+  margin: 24px 0 0;
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--border-2);
+  color: var(--muted-1);
+  font-size: 17px;
+}
+hr {
+  margin: 44px 0;
+  border: 0;
+  border-top: 1px solid var(--border-1);
+}
+
+.contents {
+  max-width: 680px;
+  margin: 0 0 48px;
+  padding: 4px 0;
+  border-top: 1px solid var(--border-1);
+  border-bottom: 1px solid var(--border-1);
+}
+.doc-head + .contents {
+  margin-top: 0;
+}
+.contents ol {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0;
+  columns: 2;
+  column-gap: 48px;
+  counter-reset: c;
+}
+.contents li {
+  break-inside: avoid;
+  counter-increment: c;
+}
+.contents a {
+  display: flex;
+  gap: 14px;
+  padding: 5px 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted-1);
+  text-decoration: none;
+}
+.contents a::before {
+  content: counter(c, decimal-leading-zero);
+  flex: none;
+  color: var(--muted-3);
+  font-variant-numeric: tabular-nums;
+}
+.contents a:hover {
+  color: var(--text);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 28px 44px;
+}
+.cols.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cols.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cols.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.col {
+  min-width: 0;
+}
+.col > h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.col > p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.col > * + * {
+  margin-top: 6px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-1);
+  background: var(--panel);
+}
+.card > h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.card > p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.card > * + * {
+  margin-top: 6px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+.cards.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.note {
+  max-width: 680px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.note > strong:first-child {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-weight: 560;
+}
+.note[data-kind="warning"] > strong:first-child {
+  color: var(--warning);
+}
+.note[data-kind="danger"] > strong:first-child {
+  color: var(--destructive);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px 32px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border-1);
+  border-bottom: 1px solid var(--border-1);
+}
+.stat {
+  min-width: 0;
+}
+.stat .label {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--muted-1);
+}
+.stat .value {
+  margin-top: 8px;
+  font-size: 36px;
+  line-height: 1.05;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.stat .value small,
+.stat .value .unit {
+  margin-left: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--muted-1);
+}
+.stat .delta {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.good,
+.up,
+.compare td.good,
+.compare td.up {
+  color: var(--success);
+}
+.bad,
+.down,
+.compare td.bad,
+.compare td.down {
+  color: var(--destructive);
+}
+
+.table {
+  overflow-x: auto;
+}
+.table.card {
+  padding: 8px 20px 4px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+}
+th {
+  padding: 12px 16px 10px 0;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted-1);
+  border-bottom: 1px solid var(--border-2);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 16px 13px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-1);
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+td .sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted-2);
+}
+td.lead {
+  font-weight: 500;
+}
+.caption,
+figcaption {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted-2);
+}
+
+.compare th.pick,
+.compare td.pick {
+  color: var(--text);
+}
+.compare th.pick {
+  color: var(--primary-ink);
+}
+.compare td {
+  color: var(--muted-1);
+}
+.compare td.lead {
+  color: var(--text);
+}
+
+figure {
+  margin: 0;
+}
+.diagram {
+  padding: 8px 0;
+  overflow-x: auto;
+}
+.diagram .node {
+  fill: var(--panel);
+  stroke: var(--border-3);
+  stroke-width: 1;
+}
+.diagram .node.hot {
+  stroke: var(--primary);
+}
+.diagram .node.warn {
+  stroke: var(--warning);
+}
+.diagram .node.danger {
+  stroke: var(--destructive);
+}
+.diagram .edge {
+  fill: none;
+  stroke: var(--muted-3);
+  stroke-width: 1.25;
+}
+.diagram .edge.hot {
+  stroke: var(--primary);
+}
+.diagram .edge.warn {
+  stroke: var(--warning);
+}
+.diagram .edge.danger {
+  stroke: var(--destructive);
+}
+.diagram .arrow {
+  fill: var(--muted-3);
+}
+.diagram .arrow.hot {
+  fill: var(--primary);
+}
+.diagram .arrow.warn {
+  fill: var(--warning);
+}
+.diagram .arrow.danger {
+  fill: var(--destructive);
+}
+.diagram .t {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+.diagram .s {
+  fill: var(--muted-1);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.shot img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+}
+.shot-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.shot-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+dialog.lightbox {
+  max-width: min(94vw, 1320px);
+  max-height: 92vh;
+  padding: 12px;
+  border: 1px solid var(--border-2);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--sh-overlay);
+}
+dialog.lightbox::backdrop {
+  background: var(--overlay);
+}
+dialog.lightbox img {
+  max-height: 82vh;
+  width: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+.on-dark {
+  display: none;
+}
+:root[data-theme="dark"] .on-light {
+  display: none;
+}
+:root[data-theme="dark"] .on-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .on-light {
+    display: none;
+  }
+  :root:not([data-theme]) .on-dark {
+    display: block;
+  }
+}
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+  background: var(--section);
+}
+.tabs button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-1);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast),
+    background var(--duration-fast);
+}
+.tabs button:hover {
+  color: var(--text);
+}
+.tabs button[aria-selected="true"],
+.tabs button[aria-pressed="true"],
+.tabs button.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--sh-plate);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.timeline li {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-1);
+}
+.timeline li:last-child {
+  border-bottom: 1px solid var(--border-1);
+}
+.timeline .when {
+  font-size: 14px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.timeline .what {
+  font-weight: 560;
+}
+.timeline .detail {
+  grid-column: 2;
+  font-size: 15px;
+  color: var(--muted-1);
+}
+.timeline li[data-state="current"] .when {
+  color: var(--primary-ink);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--muted-1);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: 2px;
+}
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--badge-dot, var(--muted-3));
+}
+.badge[data-color="accent"] {
+  --badge-dot: var(--primary);
+}
+.badge[data-color="success"] {
+  --badge-dot: var(--success);
+}
+.badge[data-color="warning"] {
+  --badge-dot: var(--warning);
+}
+.badge[data-color="danger"] {
+  --badge-dot: var(--destructive);
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  box-shadow:
+    0 0 0 0.5px var(--border-2),
+    0 1px 0 var(--border-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.footnotes {
+  max-width: 680px;
+  margin-top: 56px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+.page > footer {
+  max-width: 680px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-1);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+.footnotes ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.footnotes li + li {
+  margin-top: 6px;
+}
+sup {
+  line-height: 0;
+  font-size: 11px;
+}
+sup a {
+  text-decoration: none;
+  padding: 0 1px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .cols.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 40px 20px 80px;
+  }
+  .doc-head {
+    margin-bottom: 40px;
+  }
+  .title {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    font-size: 17px;
+  }
+  section {
+    margin-top: 48px;
+  }
+  section > h2,
+  .h2 {
+    font-size: 22px;
+  }
+  .contents {
+    display: none;
+  }
+  .split,
+  .shot-pair,
+  .cols.two,
+  .cols.three,
+  .cols.four,
+  .cards.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    padding: 18px 0;
+  }
+  .stat .value {
+    font-size: 28px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .table.card {
+    padding: 4px 16px;
+  }
+  .timeline li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timeline .detail {
+    grid-column: 1;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+  .stats,
+  .chart,
+  .diagram,
+  .note,
+  .card,
+  pre {
+    break-inside: avoid;
+  }
+  section > h2,
+  h3 {
+    break-after: avoid;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555;
+  }
+  @page {
+    margin: 0.75in;
+  }
+}
+/* capy:page:end */
+.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.panel[hidden]{display:none}.panel figure{min-width:0;margin:0;text-align:center}.panel h3{font-size:15px;margin:0 0 14px}.panel.widepair,.panel[hidden]+.panel:not([hidden]){grid-template-columns:minmax(0,1fr)}.detail{grid-column:1/-1;text-align:center;font-size:14px;color:var(--muted-1)}.panel .diagram{overflow-x:auto;padding:0}.panel svg{display:block;height:auto;margin:auto}.panel text{text-anchor:middle;font:13px Menlo,monospace;fill:var(--text)}.panel .tag{font:11px Menlo,monospace;fill:var(--primary-ink)}.panel polyline,.panel .group{stroke:var(--muted-1);stroke-width:1.7;fill:none}.panel .group{stroke-dasharray:6 4}.panel g rect,.panel polygon{stroke:var(--primary-ink);fill:var(--bg);stroke-width:1.4}.panel .added rect{stroke-width:3;fill:var(--primary-soft)}.panel .label{fill:var(--bg)}.panel .fail,.panel .badlabel{stroke:var(--bad,light-dark(#b72626,#ff8a80));stroke-width:2.5}.panel .badlabel{fill:var(--primary-soft);stroke-width:1}.page section{margin-top:42px}.kicker+h2{margin-top:5px}.intro{max-width:80ch} @media(max-width:840px){.panel{grid-template-columns:minmax(0,1fr)}} </style></head><body>
+<main class="page wide"><header class="doc-head"><p class="kicker">ChiselKit Diagram / Local feasibility</p><h1 class="title">Clearer paths, but not collision-free yet</h1><p class="lede"><strong>21 of 30</strong> originals passed the geometry and per-case crossing checks. Four were rejected and five more had too many crossings. Only 19 passed both before and after a one-edge edit.</p><p class="byline">Dugong placement against a bounded orthogonal routing experiment. Scroll wide diagrams at full scale. Insert Review shows the edited proposal alone.</p></header><section id="approval"><p class="kicker">01 / 08</p><h2>Expense approval</h2><p class="intro">A reserved exit leaves room for both branch labels. The raw paths stop on the decision’s rectangular bounds, not its actual sides.</p><div class="tabs"><button aria-pressed="true">Compare original</button><button id="edit0" aria-pressed="false">Insert Review</button></div><div class="panel" ><figure><h3>Dugong placement</h3><div class="diagram"><svg role="img" aria-label="Expense approval Dugong placement" viewBox="-12 -12 256 448" style="width:256px;max-width:none"><defs><marker id="tipb0" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tipb0)" class="" /><polyline points="82.828125,188 48,230 48,272" marker-end="url(#tipb0)" class="" /><polyline points="149.171875,188 184,230 184,272" marker-end="url(#tipb0)" class="" /><polyline points="48,316 48,348 88.296875,380" marker-end="url(#tipb0)" class="" /><polyline points="184,316 184,348 143.703125,380" marker-end="url(#tipb0)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="10"/><text x="116" y="22" dy=".33em" class="">Submit</text></g><g class=""><polygon points="116,108 204,148 116,188 28,148"/><text x="116" y="148" dy=".33em" class="">In policy</text></g><g class=""><rect x="0" y="272" width="96" height="44" rx="3"/><text x="48" y="294" dy=".33em" class="">Approve</text></g><g class=""><rect x="136" y="272" width="96" height="44" rx="3"/><text x="184" y="294" dy=".33em" class="">Revise</text></g><g class=""><rect x="68" y="380" width="96" height="44" rx="10"/><text x="116" y="402" dy=".33em" class="">Notify</text></g><rect x="58" y="220" width="35" height="20" class="label"/><text x="75.5" y="230" dy=".33em" class="tag">yes</text><rect x="194" y="220" width="28" height="20" class="label"/><text x="208" y="230" dy=".33em" class="tag">no</text></svg></div></figure><figure><h3>Geometry accepted · 0 crossings</h3><div class="diagram"><svg role="img" aria-label="Expense approval Geometry accepted · 0 crossings" viewBox="-12 -12 256 448" style="width:256px;max-width:none"><defs><marker id="tipr0" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,108" marker-end="url(#tipr0)" class="" /><polyline points="106,183.453125 106,227.734375 48,227.734375 48,272" marker-end="url(#tipr0)" class="" /><polyline points="126,183.453125 126,227.734375 184,227.734375 184,272" marker-end="url(#tipr0)" class="" /><polyline points="48,316 48,348 106,348 106,380" marker-end="url(#tipr0)" class="" /><polyline points="184,316 184,348 126,348 126,380" marker-end="url(#tipr0)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="10"/><text x="116" y="22" dy=".33em" class="">Submit</text></g><g class=""><polygon points="116,108 204,148 116,188 28,148"/><text x="116" y="148" dy=".33em" class="">In policy</text></g><g class=""><rect x="0" y="272" width="96" height="44" rx="3"/><text x="48" y="294" dy=".33em" class="">Approve</text></g><g class=""><rect x="136" y="272" width="96" height="44" rx="3"/><text x="184" y="294" dy=".33em" class="">Revise</text></g><g class=""><rect x="68" y="380" width="96" height="44" rx="10"/><text x="116" y="402" dy=".33em" class="">Notify</text></g><rect x="59.5" y="202.734375" width="35" height="20" class="label"/><text x="77" y="212.734375" dy=".33em" class="tag">yes</text><rect x="141" y="202.734375" width="28" height="20" class="label"/><text x="155" y="212.734375" dy=".33em" class="tag">no</text></svg></div></figure><p class="detail">ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div><div class="panel" hidden><figure><h3>Geometry accepted · 0 crossings</h3><div class="diagram"><svg role="img" aria-label="Expense approval Geometry accepted · 0 crossings" viewBox="-12 -12 256 556" style="width:256px;max-width:none"><defs><marker id="tipa0" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,108" marker-end="url(#tipa0)" class="" /><polyline points="106,183.453125 106,281.734375 48,281.734375 48,380" marker-end="url(#tipa0)" class="" /><polyline points="126,183.453125 126,227.734375 184,227.734375 184,272" marker-end="url(#tipa0)" class="" /><polyline points="48,424 48,456 106,456 106,488" marker-end="url(#tipa0)" class="" /><polyline points="184,424 184,456 126,456 126,488" marker-end="url(#tipa0)" class="" /><polyline points="184,316 184,380" marker-end="url(#tipa0)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="10"/><text x="116" y="22" dy=".33em" class="">Submit</text></g><g class=""><polygon points="116,108 204,148 116,188 28,148"/><text x="116" y="148" dy=".33em" class="">In policy</text></g><g class=""><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Approve</text></g><g class=""><rect x="136" y="380" width="96" height="44" rx="3"/><text x="184" y="402" dy=".33em" class="">Revise</text></g><g class=""><rect x="68" y="488" width="96" height="44" rx="10"/><text x="116" y="510" dy=".33em" class="">Notify</text></g><g class="added"><rect x="136" y="272" width="96" height="44" rx="3"/><text x="184" y="294" dy=".33em" class="">Review</text></g><rect x="59.5" y="256.734375" width="35" height="20" class="label"/><text x="77" y="266.734375" dy=".33em" class="tag">yes</text><rect x="141" y="202.734375" width="28" height="20" class="label"/><text x="155" y="212.734375" dy=".33em" class="tag">no</text></svg></div></figure><p class="detail">2 of 3 unrelated boxes moved, maximum 108 px. ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div></section><section id="retry"><p class="kicker">02 / 08</p><h2>Checkout retry</h2><p class="intro">Both paths retain the retry loop on the left. The proposal makes its return to Pay perpendicular and keeps the label outside the lane.</p><div class="tabs"><button aria-pressed="true">Compare original</button><button id="edit1" aria-pressed="false">Insert Review</button></div><div class="panel" ><figure><h3>Dugong placement</h3><div class="diagram"><svg role="img" aria-label="Checkout retry Dugong placement" viewBox="-12 -12 315.5 556" style="width:315.5px;max-width:none"><defs><marker id="tipb1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,76 116,108" marker-end="url(#tipb1)" class="" /><polyline points="147.578125,152 193.5,184 193.5,216" marker-end="url(#tipb1)" class="" /><polyline points="160.328125,296 125.5,338 74.640625,380" marker-end="url(#tipb1)" class="" /><polyline points="44.5625,380 38,338 38,256 38,184 84.21875,152" marker-end="url(#tipb1)" class="" /><polyline points="217.890625,296 243.5,338 243.5,380" marker-end="url(#tipb1)" class="" /><polyline points="243.5,424 243.5,456 243.5,488" marker-end="url(#tipb1)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="10"/><text x="116" y="22" dy=".33em" class="">Cart</text></g><g class=""><rect x="68" y="108" width="96" height="44" rx="3"/><text x="116" y="130" dy=".33em" class="">Pay</text></g><g class=""><polygon points="193.5,216 259.5,256 193.5,296 127.5,256"/><text x="193.5" y="256" dy=".33em" class="">Paid</text></g><g class=""><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Retry</text></g><g class=""><rect x="195.5" y="380" width="96" height="44" rx="3"/><text x="243.5" y="402" dy=".33em" class="">Ship</text></g><g class=""><rect x="195.5" y="488" width="96" height="44" rx="10"/><text x="243.5" y="510" dy=".33em" class="">Receipt</text></g><rect x="135.5" y="328" width="70" height="20" class="label"/><text x="170.5" y="338" dy=".33em" class="tag">declined</text><rect x="48" y="246" width="49" height="20" class="label"/><text x="72.5" y="256" dy=".33em" class="tag">again</text><rect x="253.5" y="328" width="35" height="20" class="label"/><text x="271" y="338" dy=".33em" class="tag">yes</text></svg></div></figure><figure><h3>Geometry accepted · 0 crossings</h3><div class="diagram"><svg role="img" aria-label="Checkout retry Geometry accepted · 0 crossings" viewBox="-12 -12 315.5 556" style="width:315.5px;max-width:none"><defs><marker id="tipr1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,108" marker-end="url(#tipr1)" class="" /><polyline points="126,152 126,184 193.5,184 193.5,216" marker-end="url(#tipr1)" class="" /><polyline points="183.5,289.9375 183.5,334.96875 58,334.96875 58,380" marker-end="url(#tipr1)" class="" /><polyline points="38,380 38,266 106,266 106,152" marker-end="url(#tipr1)" class="" /><polyline points="203.5,289.9375 203.5,334.96875 243.5,334.96875 243.5,380" marker-end="url(#tipr1)" class="" /><polyline points="243.5,424 243.5,488" marker-end="url(#tipr1)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="10"/><text x="116" y="22" dy=".33em" class="">Cart</text></g><g class=""><rect x="68" y="108" width="96" height="44" rx="3"/><text x="116" y="130" dy=".33em" class="">Pay</text></g><g class=""><polygon points="193.5,216 259.5,256 193.5,296 127.5,256"/><text x="193.5" y="256" dy=".33em" class="">Paid</text></g><g class=""><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Retry</text></g><g class=""><rect x="195.5" y="380" width="96" height="44" rx="3"/><text x="243.5" y="402" dy=".33em" class="">Ship</text></g><g class=""><rect x="195.5" y="488" width="96" height="44" rx="10"/><text x="243.5" y="510" dy=".33em" class="">Receipt</text></g><rect x="85.75" y="309.96875" width="70" height="20" class="label"/><text x="120.75" y="319.96875" dy=".33em" class="tag">declined</text><rect x="47.5" y="241" width="49" height="20" class="label"/><text x="72" y="251" dy=".33em" class="tag">again</text><rect x="253.5" y="328" width="35" height="20" class="label"/><text x="271" y="338" dy=".33em" class="tag">yes</text></svg></div></figure><p class="detail">ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div><div class="panel" hidden><figure><h3>Geometry accepted · 1 crossings</h3><div class="diagram"><svg role="img" aria-label="Checkout retry Geometry accepted · 1 crossings" viewBox="-12 -12 304 556" style="width:304px;max-width:none"><defs><marker id="tipa1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="116,44 116,108" marker-end="url(#tipa1)" class="" /><polyline points="126,152 126,184 164,184 164,216" marker-end="url(#tipa1)" class="" /><polyline points="154,289.9375 154,318.96875 96,318.96875 96,380" marker-end="url(#tipa1)" class="" /><polyline points="58,488 58,474 8.5,474 8.5,166 106,166 106,152" marker-end="url(#tipa1)" class="" /><polyline points="174,289.9375 174,318.96875 232,318.96875 232,380" marker-end="url(#tipa1)" class="" /><polyline points="232,424 232,488" marker-end="url(#tipa1)" class="" /><polyline points="96,424 96,456 38,456 38,488" marker-end="url(#tipa1)" class="" /><g class=""><rect x="68" y="0" width="96" height="44" rx="10"/><text x="116" y="22" dy=".33em" class="">Cart</text></g><g class=""><rect x="68" y="108" width="96" height="44" rx="3"/><text x="116" y="130" dy=".33em" class="">Pay</text></g><g class=""><polygon points="164,216 230,256 164,296 98,256"/><text x="164" y="256" dy=".33em" class="">Paid</text></g><g class=""><rect x="0" y="488" width="96" height="44" rx="3"/><text x="48" y="510" dy=".33em" class="">Retry</text></g><g class=""><rect x="184" y="380" width="96" height="44" rx="3"/><text x="232" y="402" dy=".33em" class="">Ship</text></g><g class=""><rect x="184" y="488" width="96" height="44" rx="10"/><text x="232" y="510" dy=".33em" class="">Receipt</text></g><g class="added"><rect x="48" y="380" width="96" height="44" rx="3"/><text x="96" y="402" dy=".33em" class="">Review</text></g><rect x="106" y="328" width="70" height="20" class="label"/><text x="141" y="338" dy=".33em" class="tag">declined</text><rect x="32.75" y="171" width="49" height="20" class="label"/><text x="57.25" y="181" dy=".33em" class="tag">again</text><rect x="185.5" y="323.96875" width="35" height="20" class="label"/><text x="203" y="333.96875" dy=".33em" class="tag">yes</text></svg></div></figure><p class="detail">2 of 4 unrelated boxes moved, maximum 12 px. ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div></section><section id="channels"><p class="kicker">03 / 08</p><h2>Event delivery</h2><p class="intro">Two messages reach Ledger without sharing a segment. Assigning distinct ports before choosing label slots matters here.</p><div class="tabs"><button aria-pressed="true">Compare original</button><button id="edit4" aria-pressed="false">Insert Review</button></div><div class="panel" ><figure><h3>Dugong placement</h3><div class="diagram"><svg role="img" aria-label="Event delivery Dugong placement" viewBox="-12 -12 285 412" style="width:285px;max-width:none"><defs><marker id="tipb4" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="87.5,44 87.5,76 87.5,108" marker-end="url(#tipb4)" class="" /><polyline points="60.34375,152 8.5,194 34.421875,236" marker-end="url(#tipb4)" class="" /><polyline points="87.5,152 87.5,194 61.578125,236" marker-end="url(#tipb4)" class="" /><polyline points="126.859375,152 202,194 202,236" marker-end="url(#tipb4)" class="" /><polyline points="48,280 48,312 88.296875,344" marker-end="url(#tipb4)" class="" /><polyline points="202,280 202,312 151.03125,344" marker-end="url(#tipb4)" class="" /><g class=""><rect x="39.5" y="0" width="96" height="44" rx="10"/><text x="87.5" y="22" dy=".33em" class="">Shop</text></g><g class=""><rect x="39.5" y="108" width="96" height="44" rx="3"/><text x="87.5" y="130" dy=".33em" class="">Bus</text></g><g class=""><rect x="0" y="236" width="96" height="44" rx="3"/><text x="48" y="258" dy=".33em" class="">Ledger</text></g><g class=""><rect x="154" y="236" width="96" height="44" rx="3"/><text x="202" y="258" dy=".33em" class="">Search</text></g><g class=""><rect x="68" y="344" width="96" height="44" rx="3"/><text x="116" y="366" dy=".33em" class="">Archive</text></g><rect x="18.5" y="184" width="49" height="20" class="label"/><text x="43" y="194" dy=".33em" class="tag">sales</text><rect x="97.5" y="184" width="63" height="20" class="label"/><text x="129" y="194" dy=".33em" class="tag">refunds</text><rect x="212" y="184" width="49" height="20" class="label"/><text x="236.5" y="194" dy=".33em" class="tag">index</text></svg></div></figure><figure><h3>Geometry accepted · 0 crossings</h3><div class="diagram"><svg role="img" aria-label="Event delivery Geometry accepted · 0 crossings" viewBox="-14.25 -12 287.25 412" style="width:287.25px;max-width:none"><defs><marker id="tipr4" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="87.5,44 87.5,108" marker-end="url(#tipr4)" class="" /><polyline points="67.5,152 67.5,166 52.75,166 52.75,222 38,222 38,236" marker-end="url(#tipr4)" class="" /><polyline points="87.5,152 87.5,194 58,194 58,236" marker-end="url(#tipr4)" class="" /><polyline points="107.5,152 107.5,178 202,178 202,236" marker-end="url(#tipr4)" class="" /><polyline points="48,280 48,312 106,312 106,344" marker-end="url(#tipr4)" class="" /><polyline points="202,280 202,312 126,312 126,344" marker-end="url(#tipr4)" class="" /><g class=""><rect x="39.5" y="0" width="96" height="44" rx="10"/><text x="87.5" y="22" dy=".33em" class="">Shop</text></g><g class=""><rect x="39.5" y="108" width="96" height="44" rx="3"/><text x="87.5" y="130" dy=".33em" class="">Bus</text></g><g class=""><rect x="0" y="236" width="96" height="44" rx="3"/><text x="48" y="258" dy=".33em" class="">Ledger</text></g><g class=""><rect x="154" y="236" width="96" height="44" rx="3"/><text x="202" y="258" dy=".33em" class="">Search</text></g><g class=""><rect x="68" y="344" width="96" height="44" rx="3"/><text x="116" y="366" dy=".33em" class="">Archive</text></g><rect x="-2.25" y="184" width="49" height="20" class="label"/><text x="22.25" y="194" dy=".33em" class="tag">sales</text><rect x="97.5" y="184" width="63" height="20" class="label"/><text x="129" y="194" dy=".33em" class="tag">refunds</text><rect x="212" y="184" width="49" height="20" class="label"/><text x="236.5" y="194" dy=".33em" class="tag">index</text></svg></div></figure><p class="detail">ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div><div class="panel" hidden><figure><h3>Geometry accepted · 0 crossings</h3><div class="diagram"><svg role="img" aria-label="Event delivery Geometry accepted · 0 crossings" viewBox="-1.5 -12 321 520" style="width:321px;max-width:none"><defs><marker id="tipa4" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="127,44 127,108" marker-end="url(#tipa4)" class="" /><polyline points="107,152 107,224 48.5,224 48.5,344" marker-end="url(#tipa4)" class="" /><polyline points="127,152 127,236" marker-end="url(#tipa4)" class="" /><polyline points="147,152 147,166 307.5,166 307.5,330 241.5,330 241.5,344" marker-end="url(#tipa4)" class="" /><polyline points="58.5,388 58.5,420 116.5,420 116.5,452" marker-end="url(#tipa4)" class="" /><polyline points="241.5,388 241.5,420 136.5,420 136.5,452" marker-end="url(#tipa4)" class="" /><polyline points="127,280 127,312 68.5,312 68.5,344" marker-end="url(#tipa4)" class="" /><g class=""><rect x="79" y="0" width="96" height="44" rx="10"/><text x="127" y="22" dy=".33em" class="">Shop</text></g><g class=""><rect x="79" y="108" width="96" height="44" rx="3"/><text x="127" y="130" dy=".33em" class="">Bus</text></g><g class=""><rect x="10.5" y="344" width="96" height="44" rx="3"/><text x="58.5" y="366" dy=".33em" class="">Ledger</text></g><g class=""><rect x="193.5" y="344" width="96" height="44" rx="3"/><text x="241.5" y="366" dy=".33em" class="">Search</text></g><g class=""><rect x="78.5" y="452" width="96" height="44" rx="3"/><text x="126.5" y="474" dy=".33em" class="">Archive</text></g><g class="added"><rect x="79" y="236" width="96" height="44" rx="3"/><text x="127" y="258" dy=".33em" class="">Review</text></g><rect x="53.25" y="199" width="49" height="20" class="label"/><text x="77.75" y="209" dy=".33em" class="tag">sales</text><rect x="133" y="184" width="63" height="20" class="label"/><text x="164.5" y="194" dy=".33em" class="tag">refunds</text><rect x="250" y="305" width="49" height="20" class="label"/><text x="274.5" y="315" dy=".33em" class="tag">index</text></svg></div></figure><p class="detail">3 of 3 unrelated boxes moved, maximum 115 px. ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div></section><section id="regions"><p class="kicker">04 / 08</p><h2>Regional ingest</h2><p class="intro">The Batch chain stays in place. Insert Review to see a local change inside Online, with no movement in the other group.</p><div class="tabs"><button aria-pressed="true">Compare original</button><button id="edit5" aria-pressed="false">Insert Review</button></div><div class="panel" ><figure><h3>Dugong placement</h3><div class="diagram"><svg role="img" aria-label="Regional ingest Dugong placement" viewBox="-12 -12 356 348" style="width:356px;max-width:none"><defs><marker id="tipb5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><rect x="0" y="0" width="156" height="324" class="group" rx="9"/><text x="78" y="12" dy=".33em" class="tag">Online</text><rect x="176" y="0" width="156" height="324" class="group" rx="9"/><text x="254" y="12" dy=".33em" class="tag">Batch</text><polyline points="78,76 78,108 78,140" marker-end="url(#tipb5)" class="" /><polyline points="78,184 78,216 78,248" marker-end="url(#tipb5)" class="" /><polyline points="254,76 254,108 254,140" marker-end="url(#tipb5)" class="" /><polyline points="254,184 254,216 254,248" marker-end="url(#tipb5)" class="" /><g class=""><rect x="30" y="32" width="96" height="44" rx="3"/><text x="78" y="54" dy=".33em" class="">API</text></g><g class=""><rect x="30" y="140" width="96" height="44" rx="3"/><text x="78" y="162" dy=".33em" class="">Queue</text></g><g class=""><rect x="30" y="248" width="96" height="44" rx="3"/><text x="78" y="270" dy=".33em" class="">Writer</text></g><g class=""><rect x="206" y="32" width="96" height="44" rx="3"/><text x="254" y="54" dy=".33em" class="">Sync</text></g><g class=""><rect x="206" y="140" width="96" height="44" rx="3"/><text x="254" y="162" dy=".33em" class="">Blob</text></g><g class=""><rect x="206" y="248" width="96" height="44" rx="3"/><text x="254" y="270" dy=".33em" class="">Audit</text></g></svg></div></figure><figure><h3>Geometry accepted · 0 crossings</h3><div class="diagram"><svg role="img" aria-label="Regional ingest Geometry accepted · 0 crossings" viewBox="-12 -12 356 348" style="width:356px;max-width:none"><defs><marker id="tipr5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><rect x="0" y="0" width="156" height="324" class="group" rx="9"/><text x="78" y="12" dy=".33em" class="tag">Online</text><rect x="176" y="0" width="156" height="324" class="group" rx="9"/><text x="254" y="12" dy=".33em" class="tag">Batch</text><polyline points="78,76 78,140" marker-end="url(#tipr5)" class="" /><polyline points="78,184 78,248" marker-end="url(#tipr5)" class="" /><polyline points="254,76 254,140" marker-end="url(#tipr5)" class="" /><polyline points="254,184 254,248" marker-end="url(#tipr5)" class="" /><g class=""><rect x="30" y="32" width="96" height="44" rx="3"/><text x="78" y="54" dy=".33em" class="">API</text></g><g class=""><rect x="30" y="140" width="96" height="44" rx="3"/><text x="78" y="162" dy=".33em" class="">Queue</text></g><g class=""><rect x="30" y="248" width="96" height="44" rx="3"/><text x="78" y="270" dy=".33em" class="">Writer</text></g><g class=""><rect x="206" y="32" width="96" height="44" rx="3"/><text x="254" y="54" dy=".33em" class="">Sync</text></g><g class=""><rect x="206" y="140" width="96" height="44" rx="3"/><text x="254" y="162" dy=".33em" class="">Blob</text></g><g class=""><rect x="206" y="248" width="96" height="44" rx="3"/><text x="254" y="270" dy=".33em" class="">Audit</text></g></svg></div></figure><p class="detail">ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div><div class="panel" hidden><figure><h3>Geometry accepted · 0 crossings</h3><div class="diagram"><svg role="img" aria-label="Regional ingest Geometry accepted · 0 crossings" viewBox="-12 -12 356 488" style="width:356px;max-width:none"><defs><marker id="tipa5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><rect x="0" y="0" width="156" height="464" class="group" rx="9"/><text x="78" y="12" dy=".33em" class="tag">Online</text><rect x="176" y="0" width="156" height="324" class="group" rx="9"/><text x="254" y="12" dy=".33em" class="tag">Batch</text><polyline points="78,76 78,140" marker-end="url(#tipa5)" class="" /><polyline points="78,184 78,248" marker-end="url(#tipa5)" class="" /><polyline points="254,76 254,140" marker-end="url(#tipa5)" class="" /><polyline points="254,184 254,248" marker-end="url(#tipa5)" class="" /><polyline points="78,292 78,388" marker-end="url(#tipa5)" class="" /><g class=""><rect x="30" y="32" width="96" height="44" rx="3"/><text x="78" y="54" dy=".33em" class="">API</text></g><g class=""><rect x="30" y="140" width="96" height="44" rx="3"/><text x="78" y="162" dy=".33em" class="">Queue</text></g><g class=""><rect x="30" y="388" width="96" height="44" rx="3"/><text x="78" y="410" dy=".33em" class="">Writer</text></g><g class=""><rect x="206" y="32" width="96" height="44" rx="3"/><text x="254" y="54" dy=".33em" class="">Sync</text></g><g class=""><rect x="206" y="140" width="96" height="44" rx="3"/><text x="254" y="162" dy=".33em" class="">Blob</text></g><g class=""><rect x="206" y="248" width="96" height="44" rx="3"/><text x="254" y="270" dy=".33em" class="">Audit</text></g><g class="added"><rect x="30" y="248" width="96" height="44" rx="3"/><text x="78" y="270" dy=".33em" class="">Review</text></g></svg></div></figure><p class="detail">0 of 4 unrelated boxes moved, maximum 0 px. ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div></section><section id="poll"><p class="kicker">05 / 08</p><h2>Fulfillment polling</h2><p class="intro">The loop still connects after routing. The return crosses one neighboring line, so this is not a planar drawing.</p><div class="tabs"><button aria-pressed="true">Compare original</button><button id="edit7" aria-pressed="false">Insert Review</button></div><div class="panel widepair" ><figure><h3>Dugong placement</h3><div class="diagram"><svg role="img" aria-label="Fulfillment polling Dugong placement" viewBox="-12 -12 859 201.5" style="width:859px;max-width:none"><defs><marker id="tipb7" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="739,64 707,64 675,64" marker-end="url(#tipb7)" class="" /><polyline points="647.3125,86 675,116 675,123.5 627,131 579,123.5 579,116 606.6875,86" marker-end="url(#tipb7)" class="" /><polyline points="579,64 547,64 515,64" marker-end="url(#tipb7)" class="" /><polyline points="383,42.59375 319.5,22 256,22" marker-end="url(#tipb7)" class="" /><polyline points="383,85.40625 319.5,106 256,106" marker-end="url(#tipb7)" class="" /><polyline points="160,22 128,22 96,22" marker-end="url(#tipb7)" class="" /><g class=""><rect x="739" y="42" width="96" height="44" rx="3"/><text x="787" y="64" dy=".33em" class="">Timer</text></g><g class=""><rect x="579" y="42" width="96" height="44" rx="3"/><text x="627" y="64" dy=".33em" class="">Poll</text></g><g class=""><polygon points="449,24 515,64 449,104 383,64"/><text x="449" y="64" dy=".33em" class="">Ready</text></g><g class=""><rect x="160" y="0" width="96" height="44" rx="3"/><text x="208" y="22" dy=".33em" class="">Pack</text></g><g class=""><rect x="0" y="0" width="96" height="44" rx="3"/><text x="48" y="22" dy=".33em" class="">Deliver</text></g><g class=""><rect x="160" y="84" width="96" height="44" rx="3"/><text x="208" y="106" dy=".33em" class="">Alarm</text></g><rect x="595.5" y="157.5" width="63" height="20" class="label"/><text x="627" y="167.5" dy=".33em" class="tag">waiting</text><rect x="302" y="32" width="35" height="20" class="label"/><text x="319.5" y="42" dy=".33em" class="tag">yes</text><rect x="288" y="116" width="63" height="20" class="label"/><text x="319.5" y="126" dy=".33em" class="tag">timeout</text></svg></div></figure><figure><h3>Geometry accepted · 1 crossings</h3><div class="diagram"><svg role="img" aria-label="Fulfillment polling Geometry accepted · 1 crossings" viewBox="-12 -12 859 160" style="width:859px;max-width:none"><defs><marker id="tipr7" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="739,64 707,64 707,54 675,54" marker-end="url(#tipr7)" class="" /><polyline points="675,74 689,74 689,104 565,104 565,54 579,54" marker-end="url(#tipr7)" class="" /><polyline points="579,74 547,74 547,64 515,64" marker-end="url(#tipr7)" class="" /><polyline points="399.5,54 327.75,54 327.75,22 256,22" marker-end="url(#tipr7)" class="" /><polyline points="399.5,74 327.75,74 327.75,106 256,106" marker-end="url(#tipr7)" class="" /><polyline points="160,22 96,22" marker-end="url(#tipr7)" class="" /><g class=""><rect x="739" y="42" width="96" height="44" rx="3"/><text x="787" y="64" dy=".33em" class="">Timer</text></g><g class=""><rect x="579" y="42" width="96" height="44" rx="3"/><text x="627" y="64" dy=".33em" class="">Poll</text></g><g class=""><polygon points="449,24 515,64 449,104 383,64"/><text x="449" y="64" dy=".33em" class="">Ready</text></g><g class=""><rect x="160" y="0" width="96" height="44" rx="3"/><text x="208" y="22" dy=".33em" class="">Pack</text></g><g class=""><rect x="0" y="0" width="96" height="44" rx="3"/><text x="48" y="22" dy=".33em" class="">Deliver</text></g><g class=""><rect x="160" y="84" width="96" height="44" rx="3"/><text x="208" y="106" dy=".33em" class="">Alarm</text></g><rect x="595.5" y="110" width="63" height="20" class="label"/><text x="627" y="120" dy=".33em" class="tag">waiting</text><rect x="287.75" y="28" width="35" height="20" class="label"/><text x="305.25" y="38" dy=".33em" class="tag">yes</text><rect x="288" y="116" width="63" height="20" class="label"/><text x="319.5" y="126" dy=".33em" class="tag">timeout</text></svg></div></figure><p class="detail">ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div><div class="panel widepair" hidden><figure><h3>Geometry accepted · 1 crossings</h3><div class="diagram"><svg role="img" aria-label="Fulfillment polling Geometry accepted · 1 crossings" viewBox="-12 -12 1019 154" style="width:1019px;max-width:none"><defs><marker id="tipa7" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="899,64 867,64 867,54 835,54" marker-end="url(#tipa7)" class="" /><polyline points="835,74 849,74 849,104 725,104 725,54 739,54" marker-end="url(#tipa7)" class="" /><polyline points="739,74 707,74 707,64 675,64" marker-end="url(#tipa7)" class="" /><polyline points="559.5,74 487.75,74 487.75,106 416,106" marker-end="url(#tipa7)" class="" /><polyline points="559.5,54 511.75,54 511.75,22 416,22" marker-end="url(#tipa7)" class="" /><polyline points="160,106 96,106" marker-end="url(#tipa7)" class="" /><polyline points="320,106 256,106" marker-end="url(#tipa7)" class="" /><g class=""><rect x="899" y="42" width="96" height="44" rx="3"/><text x="947" y="64" dy=".33em" class="">Timer</text></g><g class=""><rect x="739" y="42" width="96" height="44" rx="3"/><text x="787" y="64" dy=".33em" class="">Poll</text></g><g class=""><polygon points="609,24 675,64 609,104 543,64"/><text x="609" y="64" dy=".33em" class="">Ready</text></g><g class=""><rect x="160" y="84" width="96" height="44" rx="3"/><text x="208" y="106" dy=".33em" class="">Pack</text></g><g class=""><rect x="0" y="84" width="96" height="44" rx="3"/><text x="48" y="106" dy=".33em" class="">Deliver</text></g><g class=""><rect x="320" y="0" width="96" height="44" rx="3"/><text x="368" y="22" dy=".33em" class="">Alarm</text></g><g class="added"><rect x="320" y="84" width="96" height="44" rx="3"/><text x="368" y="106" dy=".33em" class="">Review</text></g><rect x="755.5" y="110" width="63" height="20" class="label"/><text x="787" y="120" dy=".33em" class="tag">waiting</text><rect x="447.75" y="80" width="35" height="20" class="label"/><text x="465.25" y="90" dy=".33em" class="tag">yes</text><rect x="443.75" y="28" width="63" height="20" class="label"/><text x="475.25" y="38" dy=".33em" class="tag">timeout</text></svg></div></figure><p class="detail">4 of 4 unrelated boxes moved, maximum 181 px. ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div></section><section id="support"><p class="kicker">06 / 08</p><h2>Support escalation</h2><p class="intro">The long service-unavailable label lands across its own path. This trace is rejected, never accepted as a clean edit. Splitting the branch changes the available space.</p><div class="tabs"><button aria-pressed="true">Compare original</button><button id="edit6" aria-pressed="false">Insert Review</button></div><div class="panel widepair" ><figure><h3>Dugong placement</h3><div class="diagram"><svg role="img" aria-label="Support escalation Dugong placement" viewBox="-12 -12 1591 160" style="width:1591px;max-width:none"><defs><marker id="tipb6" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="192,64 224,64 256,64" marker-end="url(#tipb6)" class="" /><polyline points="536,64 568,64 600,64" marker-end="url(#tipb6)" class="" /><polyline points="732,47.84375 837.5,22 951,22" marker-end="url(#tipb6)" class="" /><polyline points="732,80.15625 837.5,106 943,106" marker-end="url(#tipb6)" class="" /><polyline points="1183,22 1223,22 1274.421875,42" marker-end="url(#tipb6)" class="" /><polyline points="1191,106 1223,106 1274.421875,86" marker-end="url(#tipb6)" class="" /><polyline points="1407,64 1439,64 1471,64" marker-end="url(#tipb6)" class="" /><g class=""><rect x="0" y="42" width="192" height="44" rx="10"/><text x="96" y="64" dy=".33em" class="">Open support request</text></g><g class=""><rect x="256" y="42" width="280" height="44" rx="3"/><text x="396" y="64" dy=".33em" class="">Verify subscription entitlement</text></g><g class=""><polygon points="666,24 732,64 666,104 600,64"/><text x="666" y="64" dy=".33em" class="">Urgent</text></g><g class=""><rect x="951" y="0" width="232" height="44" rx="3"/><text x="1067" y="22" dy=".33em" class="">Route to on call engineer</text></g><g class=""><rect x="943" y="84" width="248" height="44" rx="3"/><text x="1067" y="106" dy=".33em" class="">Queue for next business day</text></g><g class=""><rect x="1255" y="42" width="152" height="44" rx="3"/><text x="1331" y="64" dy=".33em" class="">Notify customer</text></g><g class=""><rect x="1471" y="42" width="96" height="44" rx="10"/><text x="1519" y="64" dy=".33em" class="">Close</text></g><rect x="764" y="32" width="147" height="20" class="label"/><text x="837.5" y="42" dy=".33em" class="tag">service unavailable</text><rect x="771" y="116" width="133" height="20" class="label"/><text x="837.5" y="126" dy=".33em" class="tag">workaround exists</text></svg></div></figure><figure><h3>Rejected trace · 0 crossings</h3><div class="diagram"><svg role="img" aria-label="Support escalation Rejected trace · 0 crossings" viewBox="-12 -12 1591 160" style="width:1591px;max-width:none"><defs><marker id="tipr6" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="192,64 256,64" marker-end="url(#tipr6)" class="" /><polyline points="536,64 600,64" marker-end="url(#tipr6)" class="" /><polyline points="715.5,54 833.25,54 833.25,22 951,22" marker-end="url(#tipr6)" class="fail" /><polyline points="715.5,74 829.25,74 829.25,106 943,106" marker-end="url(#tipr6)" class="" /><polyline points="1183,22 1219,22 1219,54 1255,54" marker-end="url(#tipr6)" class="" /><polyline points="1191,106 1223,106 1223,74 1255,74" marker-end="url(#tipr6)" class="" /><polyline points="1407,64 1471,64" marker-end="url(#tipr6)" class="" /><g class=""><rect x="0" y="42" width="192" height="44" rx="10"/><text x="96" y="64" dy=".33em" class="">Open support request</text></g><g class=""><rect x="256" y="42" width="280" height="44" rx="3"/><text x="396" y="64" dy=".33em" class="">Verify subscription entitlement</text></g><g class=""><polygon points="666,24 732,64 666,104 600,64"/><text x="666" y="64" dy=".33em" class="">Urgent</text></g><g class=""><rect x="951" y="0" width="232" height="44" rx="3"/><text x="1067" y="22" dy=".33em" class="">Route to on call engineer</text></g><g class=""><rect x="943" y="84" width="248" height="44" rx="3"/><text x="1067" y="106" dy=".33em" class="">Queue for next business day</text></g><g class=""><rect x="1255" y="42" width="152" height="44" rx="3"/><text x="1331" y="64" dy=".33em" class="">Notify customer</text></g><g class=""><rect x="1471" y="42" width="96" height="44" rx="10"/><text x="1519" y="64" dy=".33em" class="">Close</text></g><rect x="764" y="32" width="147" height="20" class="badlabel"/><text x="837.5" y="42" dy=".33em" class="tag">service unavailable</text><rect x="771" y="116" width="133" height="20" class="label"/><text x="837.5" y="126" dy=".33em" class="tag">workaround exists</text></svg></div></figure><p class="detail">ELK reference: 0 crossings. 0 shared route pairs. 1 route–label hits.</p></div><div class="panel widepair" hidden><figure><h3>Geometry accepted · 0 crossings</h3><div class="diagram"><svg role="img" aria-label="Support escalation Geometry accepted · 0 crossings" viewBox="-12 -12 1788 160" style="width:1788px;max-width:none"><defs><marker id="tipa6" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="192,64 256,64" marker-end="url(#tipa6)" class="" /><polyline points="536,64 600,64" marker-end="url(#tipa6)" class="" /><polyline points="715.5,54 931.75,54 931.75,22 1148,22" marker-end="url(#tipa6)" class="" /><polyline points="715.5,74 835,74 835,106 954.5,106" marker-end="url(#tipa6)" class="" /><polyline points="1380,22 1416,22 1416,54 1452,54" marker-end="url(#tipa6)" class="" /><polyline points="1388,106 1420,106 1420,74 1452,74" marker-end="url(#tipa6)" class="" /><polyline points="1604,64 1668,64" marker-end="url(#tipa6)" class="" /><polyline points="1050.5,106 1140,106" marker-end="url(#tipa6)" class="" /><g class=""><rect x="0" y="42" width="192" height="44" rx="10"/><text x="96" y="64" dy=".33em" class="">Open support request</text></g><g class=""><rect x="256" y="42" width="280" height="44" rx="3"/><text x="396" y="64" dy=".33em" class="">Verify subscription entitlement</text></g><g class=""><polygon points="666,24 732,64 666,104 600,64"/><text x="666" y="64" dy=".33em" class="">Urgent</text></g><g class=""><rect x="1148" y="0" width="232" height="44" rx="3"/><text x="1264" y="22" dy=".33em" class="">Route to on call engineer</text></g><g class=""><rect x="1140" y="84" width="248" height="44" rx="3"/><text x="1264" y="106" dy=".33em" class="">Queue for next business day</text></g><g class=""><rect x="1452" y="42" width="152" height="44" rx="3"/><text x="1528" y="64" dy=".33em" class="">Notify customer</text></g><g class=""><rect x="1668" y="42" width="96" height="44" rx="10"/><text x="1716" y="64" dy=".33em" class="">Close</text></g><g class="added"><rect x="954.5" y="84" width="96" height="44" rx="3"/><text x="1002.5" y="106" dy=".33em" class="">Review</text></g><rect x="779.75" y="28" width="147" height="20" class="label"/><text x="853.25" y="38" dy=".33em" class="tag">service unavailable</text><rect x="764" y="116" width="133" height="20" class="label"/><text x="830.5" y="126" dy=".33em" class="tag">workaround exists</text></svg></div></figure><p class="detail">3 of 5 unrelated boxes moved, maximum 197 px. ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div></section><section id="incident"><p class="kicker">07 / 08</p><h2>Incident response</h2><p class="intro">Clear boxes are not enough. Two crossings against ELK’s zero fail the per-case cap. This graph would get past the geometry check but fails corpus review.</p><div class="tabs"><button aria-pressed="true">Compare original</button><button id="edit9" aria-pressed="false">Insert Review</button></div><div class="panel" ><figure><h3>Dugong placement</h3><div class="diagram"><svg role="img" aria-label="Incident response Dugong placement" viewBox="-12 -12 431 1064" style="width:431px;max-width:none"><defs><marker id="tipb9" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="194,44 194,76 194,108" marker-end="url(#tipb9)" class="" /><polyline points="146.734375,152 78,184 78,216" marker-end="url(#tipb9)" class="" /><polyline points="63.359375,296 48,338 48,380" marker-end="url(#tipb9)" class="" /><polyline points="101.421875,296 126,338 126,402 126,456 126,488" marker-end="url(#tipb9)" class="" /><polyline points="96,414.109375 262,456 262,488" marker-end="url(#tipb9)" class="" /><polyline points="48,424 48,456 48,510 48,574 48,656 48,738 48,802 48,856 48,888" marker-end="url(#tipb9)" class="" /><polyline points="126,532 126,574 176.1875,616" marker-end="url(#tipb9)" class="" /><polyline points="252.03125,532 233,574 228.390625,616" marker-end="url(#tipb9)" class="" /><polyline points="48,932 48,964 146,1000.25" marker-end="url(#tipb9)" class="" /><polyline points="224,696 224,738 224,780" marker-end="url(#tipb9)" class="" /><polyline points="261.5625,616 301,574 275.40625,532" marker-end="url(#tipb9)" class="" /><polyline points="207.703125,824 184,856 184,888" marker-end="url(#tipb9)" class="" /><polyline points="259.4375,824 311,856 339.4375,888" marker-end="url(#tipb9)" class="" /><polyline points="359,932 359,964 242,1002.296875" marker-end="url(#tipb9)" class="" /><polyline points="242,144.8125 369,184 369,256 369,338 369,402 369,456 369,510 369,574 369,656 369,738 369,802 369,856 363.078125,888" marker-end="url(#tipb9)" class="" /><g class=""><rect x="146" y="0" width="96" height="44" rx="3"/><text x="194" y="22" dy=".33em" class="">Alert</text></g><g class=""><rect x="146" y="108" width="96" height="44" rx="3"/><text x="194" y="130" dy=".33em" class="">Triage</text></g><g class=""><polygon points="78,216 144,256 78,296 12,256"/><text x="78" y="256" dy=".33em" class="">Impact</text></g><g class=""><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Page</text></g><g class=""><rect x="78" y="488" width="96" height="44" rx="3"/><text x="126" y="510" dy=".33em" class="">Monitor</text></g><g class=""><rect x="214" y="488" width="96" height="44" rx="3"/><text x="262" y="510" dy=".33em" class="">Mitigate</text></g><g class=""><rect x="0" y="888" width="96" height="44" rx="3"/><text x="48" y="910" dy=".33em" class="">Update</text></g><g class=""><polygon points="224,616 290,656 224,696 158,656"/><text x="224" y="656" dy=".33em" class="">Stable</text></g><g class=""><rect x="176" y="780" width="96" height="44" rx="3"/><text x="224" y="802" dy=".33em" class="">Review</text></g><g class=""><rect x="136" y="888" width="96" height="44" rx="3"/><text x="184" y="910" dy=".33em" class="">Close</text></g><g class=""><rect x="311" y="888" width="96" height="44" rx="3"/><text x="359" y="910" dy=".33em" class="">Ticket</text></g><g class=""><rect x="146" y="996" width="96" height="44" rx="3"/><text x="194" y="1018" dy=".33em" class="">Notify</text></g><rect x="58" y="328" width="42" height="20" class="label"/><text x="79" y="338" dy=".33em" class="tag">high</text><rect x="136" y="392" width="35" height="20" class="label"/><text x="153.5" y="402" dy=".33em" class="tag">low</text><rect x="234" y="728" width="35" height="20" class="label"/><text x="251.5" y="738" dy=".33em" class="tag">yes</text><rect x="311" y="564" width="28" height="20" class="label"/><text x="325" y="574" dy=".33em" class="tag">no</text></svg></div></figure><figure><h3>Crossing gate failed · 2 crossings</h3><div class="diagram"><svg role="img" aria-label="Incident response Crossing gate failed · 2 crossings" viewBox="-12 -12 449 1064" style="width:449px;max-width:none"><defs><marker id="tipr9" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="194,44 194,108" marker-end="url(#tipr9)" class="" /><polyline points="184,152 184,184 78,184 78,216" marker-end="url(#tipr9)" class="" /><polyline points="68,289.9375 68,318.96875 48,318.96875 48,380" marker-end="url(#tipr9)" class="" /><polyline points="88,289.9375 88,303.9375 107,303.9375 107,474 126,474 126,488" marker-end="url(#tipr9)" class="" /><polyline points="58,424 58,456 262,456 262,488" marker-end="url(#tipr9)" class="" /><polyline points="38,424 38,656 48,656 48,888" marker-end="url(#tipr9)" class="" /><polyline points="126,532 126,580.0625 204,580.0625 204,628.125" marker-end="url(#tipr9)" class="" /><polyline points="252,532 252,574 224,574 224,616" marker-end="url(#tipr9)" class="" /><polyline points="48,932 48,964 184,964 184,996" marker-end="url(#tipr9)" class="" /><polyline points="224,696 224,780" marker-end="url(#tipr9)" class="" /><polyline points="244,628.125 244,604.0625 272,604.0625 272,532" marker-end="url(#tipr9)" class="" /><polyline points="214,824 214,856 184,856 184,888" marker-end="url(#tipr9)" class="" /><polyline points="234,824 234,856 369,856 369,888" marker-end="url(#tipr9)" class="" /><polyline points="359,932 359,964 204,964 204,996" marker-end="url(#tipr9)" class="" /><polyline points="204,152 204,166 425,166 425,874 349,874 349,888" marker-end="url(#tipr9)" class="" /><g class=""><rect x="146" y="0" width="96" height="44" rx="3"/><text x="194" y="22" dy=".33em" class="">Alert</text></g><g class=""><rect x="146" y="108" width="96" height="44" rx="3"/><text x="194" y="130" dy=".33em" class="">Triage</text></g><g class=""><polygon points="78,216 144,256 78,296 12,256"/><text x="78" y="256" dy=".33em" class="">Impact</text></g><g class=""><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Page</text></g><g class=""><rect x="78" y="488" width="96" height="44" rx="3"/><text x="126" y="510" dy=".33em" class="">Monitor</text></g><g class=""><rect x="214" y="488" width="96" height="44" rx="3"/><text x="262" y="510" dy=".33em" class="">Mitigate</text></g><g class=""><rect x="0" y="888" width="96" height="44" rx="3"/><text x="48" y="910" dy=".33em" class="">Update</text></g><g class=""><polygon points="224,616 290,656 224,696 158,656"/><text x="224" y="656" dy=".33em" class="">Stable</text></g><g class=""><rect x="176" y="780" width="96" height="44" rx="3"/><text x="224" y="802" dy=".33em" class="">Review</text></g><g class=""><rect x="136" y="888" width="96" height="44" rx="3"/><text x="184" y="910" dy=".33em" class="">Close</text></g><g class=""><rect x="311" y="888" width="96" height="44" rx="3"/><text x="359" y="910" dy=".33em" class="">Ticket</text></g><g class=""><rect x="146" y="996" width="96" height="44" rx="3"/><text x="194" y="1018" dy=".33em" class="">Notify</text></g><rect x="58" y="328" width="42" height="20" class="label"/><text x="79" y="338" dy=".33em" class="tag">high</text><rect x="113" y="378.96875" width="35" height="20" class="label"/><text x="130.5" y="388.96875" dy=".33em" class="tag">low</text><rect x="230" y="728" width="35" height="20" class="label"/><text x="247.5" y="738" dy=".33em" class="tag">yes</text><rect x="278" y="558.03125" width="28" height="20" class="label"/><text x="292" y="568.03125" dy=".33em" class="tag">no</text></svg></div></figure><p class="detail">ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div><div class="panel" hidden><figure><h3>Crossing gate failed · 2 crossings</h3><div class="diagram"><svg role="img" aria-label="Incident response Crossing gate failed · 2 crossings" viewBox="-12 -12 431 1192" style="width:431px;max-width:none"><defs><marker id="tipa9" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="194,44 194,108" marker-end="url(#tipa9)" class="" /><polyline points="184,152 184,184 78,184 78,216" marker-end="url(#tipa9)" class="" /><polyline points="68,289.9375 68,318.96875 48,318.96875 48,380" marker-end="url(#tipa9)" class="" /><polyline points="88,289.9375 88,303.9375 107,303.9375 107,602 126,602 126,616" marker-end="url(#tipa9)" class="" /><polyline points="58,552 58,584 262,584 262,616" marker-end="url(#tipa9)" class="" /><polyline points="38,552 38,784 48,784 48,1016" marker-end="url(#tipa9)" class="" /><polyline points="126,660 126,708.0625 204,708.0625 204,756.125" marker-end="url(#tipa9)" class="" /><polyline points="252,660 252,702 224,702 224,744" marker-end="url(#tipa9)" class="" /><polyline points="48,1060 48,1092 184,1092 184,1124" marker-end="url(#tipa9)" class="" /><polyline points="224,824 224,908" marker-end="url(#tipa9)" class="" /><polyline points="244,756.125 244,732.0625 272,732.0625 272,660" marker-end="url(#tipa9)" class="" /><polyline points="214,952 214,984 184,984 184,1016" marker-end="url(#tipa9)" class="" /><polyline points="234,952 234,984 369,984 369,1016" marker-end="url(#tipa9)" class="" /><polyline points="359,1060 359,1092 204,1092 204,1124" marker-end="url(#tipa9)" class="" /><polyline points="204,152 204,576 349,576 349,1016" marker-end="url(#tipa9)" class="" /><polyline points="48,424 48,508" marker-end="url(#tipa9)" class="" /><g class=""><rect x="146" y="0" width="96" height="44" rx="3"/><text x="194" y="22" dy=".33em" class="">Alert</text></g><g class=""><rect x="146" y="108" width="96" height="44" rx="3"/><text x="194" y="130" dy=".33em" class="">Triage</text></g><g class=""><polygon points="78,216 144,256 78,296 12,256"/><text x="78" y="256" dy=".33em" class="">Impact</text></g><g class=""><rect x="0" y="508" width="96" height="44" rx="3"/><text x="48" y="530" dy=".33em" class="">Page</text></g><g class=""><rect x="78" y="616" width="96" height="44" rx="3"/><text x="126" y="638" dy=".33em" class="">Monitor</text></g><g class=""><rect x="214" y="616" width="96" height="44" rx="3"/><text x="262" y="638" dy=".33em" class="">Mitigate</text></g><g class=""><rect x="0" y="1016" width="96" height="44" rx="3"/><text x="48" y="1038" dy=".33em" class="">Update</text></g><g class=""><polygon points="224,744 290,784 224,824 158,784"/><text x="224" y="784" dy=".33em" class="">Stable</text></g><g class=""><rect x="176" y="908" width="96" height="44" rx="3"/><text x="224" y="930" dy=".33em" class="">Review</text></g><g class=""><rect x="136" y="1016" width="96" height="44" rx="3"/><text x="184" y="1038" dy=".33em" class="">Close</text></g><g class=""><rect x="311" y="1016" width="96" height="44" rx="3"/><text x="359" y="1038" dy=".33em" class="">Ticket</text></g><g class=""><rect x="146" y="1124" width="96" height="44" rx="3"/><text x="194" y="1146" dy=".33em" class="">Notify</text></g><g class="added"><rect x="0" y="380" width="96" height="44" rx="3"/><text x="48" y="402" dy=".33em" class="">Review</text></g><rect x="58" y="328" width="42" height="20" class="label"/><text x="79" y="338" dy=".33em" class="tag">high</text><rect x="113" y="442.96875" width="35" height="20" class="label"/><text x="130.5" y="452.96875" dy=".33em" class="tag">low</text><rect x="230" y="856" width="35" height="20" class="label"/><text x="247.5" y="866" dy=".33em" class="tag">yes</text><rect x="278" y="686.03125" width="28" height="20" class="label"/><text x="292" y="696.03125" dy=".33em" class="tag">no</text></svg></div></figure><p class="detail">8 of 10 unrelated boxes moved, maximum 128 px. ELK reference: 0 crossings. 0 shared route pairs. 0 route–label hits.</p></div></section><section id="mesh50"><p class="kicker">08 / 08</p><h2>50 service endpoints</h2><p class="intro">The 50-node mesh is a rejection, not a fast success. The red fallback marks an unresolved route. Scroll horizontally to inspect the original scale.</p><div class="tabs"><button aria-pressed="true">Compare original</button><button id="edit10" aria-pressed="false">Insert Review</button></div><div class="panel widepair" ><figure><h3>Dugong placement</h3><div class="diagram"><svg role="img" aria-label="50 service endpoints Dugong placement" viewBox="-12 -12 2440 580" style="width:2440px;max-width:none"><defs><marker id="tipb10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="691.375,44 736,86 572,134.59375" marker-end="url(#tipb10)" class="" /><polyline points="644.625,44 600,86 850,139.6875" marker-end="url(#tipb10)" class="" /><polyline points="1000.6875,44 1044,86 946,128.953125" marker-end="url(#tipb10)" class="" /><polyline points="955.3125,44 912,86 1392,144.1875" marker-end="url(#tipb10)" class="" /><polyline points="1439.4375,44 1446,86 1442.0625,128" marker-end="url(#tipb10)" class="" /><polyline points="1413.3125,44 1370,86 1750,142.296875" marker-end="url(#tipb10)" class="" /><polyline points="1795.4375,44 1802,86 1802,128" marker-end="url(#tipb10)" class="" /><polyline points="1768.625,44 1724,86 2052,141.828125" marker-end="url(#tipb10)" class="" /><polyline points="2100,44 2100,86 2100,128" marker-end="url(#tipb10)" class="" /><polyline points="2053.25,44 1964,86 1964,128" marker-end="url(#tipb10)" class="" /><polyline points="1659.375,44 1704,86 1916,138.1875" marker-end="url(#tipb10)" class="" /><polyline points="1623.625,44 1600,86 1600,128" marker-end="url(#tipb10)" class="" /><polyline points="1306.6875,44 1350,86 1552,137.71875" marker-end="url(#tipb10)" class="" /><polyline points="1277.8125,44 1266,86 1259.4375,128" marker-end="url(#tipb10)" class="" /><polyline points="1154.6875,44 1198,86 1236.0625,128" marker-end="url(#tipb10)" class="" /><polyline points="1128.5625,44 1122,86 1089.1875,128" marker-end="url(#tipb10)" class="" /><polyline points="848.6875,44 892,86 1024,132.9375" marker-end="url(#tipb10)" class="" /><polyline points="822.5625,44 816,86 768.75,128" marker-end="url(#tipb10)" class="" /><polyline points="472.125,44 522,86 696,136.15625" marker-end="url(#tipb10)" class="" /><polyline points="444.625,44 442,86 493.1875,128" marker-end="url(#tipb10)" class="" /><polyline points="548.875,172 604,214 512.125,256" marker-end="url(#tipb10)" class="" /><polyline points="507.625,172 484,214 930,270.859375" marker-end="url(#tipb10)" class="" /><polyline points="918.625,172 958,214 364,272.484375" marker-end="url(#tipb10)" class="" /><polyline points="865,172 802,214 1302,271.140625" marker-end="url(#tipb10)" class="" /><polyline points="1445.5,172 1456,214 1042,270.375" marker-end="url(#tipb10)" class="" /><polyline points="1435.875,172 1428,214 1712,267.453125" marker-end="url(#tipb10)" class="" /><polyline points="1805.4375,172 1812,214 1422,269.46875" marker-end="url(#tipb10)" class="" /><polyline points="1766.25,172 1698,214 2194,271.5" marker-end="url(#tipb10)" class="" /><polyline points="2102.0625,172 2106,214 1824,267.390625" marker-end="url(#tipb10)" class="" /><polyline points="2078.6875,172 2038,214 2013.0625,256" marker-end="url(#tipb10)" class="" /><polyline points="1982.5625,172 2018,214 2194,262.546875" marker-end="url(#tipb10)" class="" /><polyline points="1942,172 1900,214 1670,265.46875" marker-end="url(#tipb10)" class="" /><polyline points="1626.8125,172 1678,214 1944,266.875" marker-end="url(#tipb10)" class="" /><polyline points="1580.0625,172 1542,214 1194,269.125" marker-end="url(#tipb10)" class="" /><polyline points="1285.5625,172 1342,214 1558,264.828125" marker-end="url(#tipb10)" class="" /><polyline points="1236.0625,172 1198,214 772,270.5625" marker-end="url(#tipb10)" class="" /><polyline points="1108.4375,172 1178,214 1151.75,256" marker-end="url(#tipb10)" class="" /><polyline points="1048.625,172 1004,214 524,270.890625" marker-end="url(#tipb10)" class="" /><polyline points="744,172 744,214 725.625,256" marker-end="url(#tipb10)" class="" /><polyline points="702.75,172 624,214 364,266.65625" marker-end="url(#tipb10)" class="" /><polyline points="516.25,300 616,342 1104,400.265625" marker-end="url(#tipb10)" class="" /><polyline points="453.6875,300 434,342 698,396.15625" marker-end="url(#tipb10)" class="" /><polyline points="344.4375,300 414,342 248,391.640625" marker-end="url(#tipb10)" class="" /><polyline points="304.5625,300 298,342 948,401.59375" marker-end="url(#tipb10)" class="" /><polyline points="1025.1875,300 1100,342 478,401.421875" marker-end="url(#tipb10)" class="" /><polyline points="986,300 986,342 1522,400.734375" marker-end="url(#tipb10)" class="" /><polyline points="1385.375,300 1430,342 794,401.515625" marker-end="url(#tipb10)" class="" /><polyline points="1338.625,300 1294,342 2320,403.140625" marker-end="url(#tipb10)" class="" /><polyline points="1771.4375,300 1778,342 1044,402.078125" marker-end="url(#tipb10)" class="" /><polyline points="1745.3125,300 1702,342 2100,399.109375" marker-end="url(#tipb10)" class="" /><polyline points="2265.8125,300 2296,342 1618,401.765625" marker-end="url(#tipb10)" class="" /><polyline points="2194,299.859375 2086,342 1862,394.703125" marker-end="url(#tipb10)" class="" /><polyline points="2022.6875,300 2066,342 2320,395.828125" marker-end="url(#tipb10)" class="" /><polyline points="1973.875,300 1924,342 1352,401.046875" marker-end="url(#tipb10)" class="" /><polyline points="1637.375,300 1682,342 2100,399.40625" marker-end="url(#tipb10)" class="" /><polyline points="1558,299.859375 1450,342 1200,395.6875" marker-end="url(#tipb10)" class="" /><polyline points="1171.6875,300 1236,342 1766,400.6875" marker-end="url(#tipb10)" class="" /><polyline points="1131.8125,300 1120,342 248,402.65625" marker-end="url(#tipb10)" class="" /><polyline points="750.375,300 816,342 1256,399.703125" marker-end="url(#tipb10)" class="" /><polyline points="698.125,300 664,342 478,392.875" marker-end="url(#tipb10)" class="" /><polyline points="1154.75,428 1160,470 1334,518.421875" marker-end="url(#tipb10)" class="" /><polyline points="1122.4375,428 1066,470 854,521.390625" marker-end="url(#tipb10)" class="" /><polyline points="248,426.203125 352,470 750,526.609375" marker-end="url(#tipb10)" class="" /><polyline points="152,426.75 52,470 52,512" marker-end="url(#tipb10)" class="" /><polyline points="478,423.65625 604,470 104,527.96875" marker-end="url(#tipb10)" class="" /><polyline points="410.0625,428 372,470 316.875,512" marker-end="url(#tipb10)" class="" /><polyline points="747.375,428 750,470 344,526.25" marker-end="url(#tipb10)" class="" /><polyline points="704.0625,428 624,470 900,523.859375" marker-end="url(#tipb10)" class="" /><polyline points="1013.1875,428 1046,470 984.3125,512" marker-end="url(#tipb10)" class="" /><polyline points="948,419.59375 770,470 1112,525.546875" marker-end="url(#tipb10)" class="" /><polyline points="1583.0625,428 1608,470 1216,526.5" marker-end="url(#tipb10)" class="" /><polyline points="1531.5,428 1458,470 1780,525.109375" marker-end="url(#tipb10)" class="" /><polyline points="2368,428 2368,470 1884,527.796875" marker-end="url(#tipb10)" class="" /><polyline points="2320,421.359375 2168,470 2253.3125,512" marker-end="url(#tipb10)" class="" /><polyline points="2148,428 2148,470 2246.4375,512" marker-end="url(#tipb10)" class="" /><polyline points="2100,418.6875 1906,470 1734,519.140625" marker-end="url(#tipb10)" class="" /><polyline points="1820.875,428 1834,470 1734,512.109375" marker-end="url(#tipb10)" class="" /><polyline points="1797.5,428 1766,470 1590,519.40625" marker-end="url(#tipb10)" class="" /><polyline points="1304,428 1304,470 1486,519.78125" marker-end="url(#tipb10)" class="" /><polyline points="1279.9375,428 1234,470 1336.375,512" marker-end="url(#tipb10)" class="" /><g class=""><rect x="608" y="0" width="120" height="44" rx="3"/><text x="668" y="22" dy=".33em" class="">Shop Client</text></g><g class=""><rect x="922" y="0" width="112" height="44" rx="3"/><text x="978" y="22" dy=".33em" class="">Pay Client</text></g><g class=""><rect x="1380" y="0" width="112" height="44" rx="3"/><text x="1436" y="22" dy=".33em" class="">Tax Client</text></g><g class=""><rect x="1732" y="0" width="120" height="44" rx="3"/><text x="1792" y="22" dy=".33em" class="">Mail Client</text></g><g class=""><rect x="2044" y="0" width="112" height="44" rx="3"/><text x="2100" y="22" dy=".33em" class="">CRM Client</text></g><g class=""><rect x="1580" y="0" width="112" height="44" rx="3"/><text x="1636" y="22" dy=".33em" class="">ERP Client</text></g><g class=""><rect x="1228" y="0" width="112" height="44" rx="3"/><text x="1284" y="22" dy=".33em" class="">Ops Client</text></g><g class=""><rect x="1076" y="0" width="112" height="44" rx="3"/><text x="1132" y="22" dy=".33em" class="">Ads Client</text></g><g class=""><rect x="770" y="0" width="112" height="44" rx="3"/><text x="826" y="22" dy=".33em" class="">Web Client</text></g><g class=""><rect x="390" y="0" width="112" height="44" rx="3"/><text x="446" y="22" dy=".33em" class="">Log Client</text></g><g class=""><rect x="468" y="128" width="104" height="44" rx="3"/><text x="520" y="150" dy=".33em" class="">Shop Edge</text></g><g class=""><rect x="850" y="128" width="96" height="44" rx="3"/><text x="898" y="150" dy=".33em" class="">Pay Edge</text></g><g class=""><rect x="1392" y="128" width="96" height="44" rx="3"/><text x="1440" y="150" dy=".33em" class="">Tax Edge</text></g><g class=""><rect x="1750" y="128" width="104" height="44" rx="3"/><text x="1802" y="150" dy=".33em" class="">Mail Edge</text></g><g class=""><rect x="2052" y="128" width="96" height="44" rx="3"/><text x="2100" y="150" dy=".33em" class="">CRM Edge</text></g><g class=""><rect x="1916" y="128" width="96" height="44" rx="3"/><text x="1964" y="150" dy=".33em" class="">ERP Edge</text></g><g class=""><rect x="1552" y="128" width="96" height="44" rx="3"/><text x="1600" y="150" dy=".33em" class="">Ops Edge</text></g><g class=""><rect x="1208" y="128" width="96" height="44" rx="3"/><text x="1256" y="150" dy=".33em" class="">Ads Edge</text></g><g class=""><rect x="1024" y="128" width="96" height="44" rx="3"/><text x="1072" y="150" dy=".33em" class="">Web Edge</text></g><g class=""><rect x="696" y="128" width="96" height="44" rx="3"/><text x="744" y="150" dy=".33em" class="">Log Edge</text></g><g class=""><rect x="404" y="256" width="120" height="44" rx="3"/><text x="464" y="278" dy=".33em" class="">Shop Router</text></g><g class=""><rect x="252" y="256" width="112" height="44" rx="3"/><text x="308" y="278" dy=".33em" class="">Pay Router</text></g><g class=""><rect x="930" y="256" width="112" height="44" rx="3"/><text x="986" y="278" dy=".33em" class="">Tax Router</text></g><g class=""><rect x="1302" y="256" width="120" height="44" rx="3"/><text x="1362" y="278" dy=".33em" class="">Mail Router</text></g><g class=""><rect x="1712" y="256" width="112" height="44" rx="3"/><text x="1768" y="278" dy=".33em" class="">CRM Router</text></g><g class=""><rect x="2194" y="256" width="112" height="44" rx="3"/><text x="2250" y="278" dy=".33em" class="">ERP Router</text></g><g class=""><rect x="1944" y="256" width="112" height="44" rx="3"/><text x="2000" y="278" dy=".33em" class="">Ops Router</text></g><g class=""><rect x="1558" y="256" width="112" height="44" rx="3"/><text x="1614" y="278" dy=".33em" class="">Ads Router</text></g><g class=""><rect x="1082" y="256" width="112" height="44" rx="3"/><text x="1138" y="278" dy=".33em" class="">Web Router</text></g><g class=""><rect x="660" y="256" width="112" height="44" rx="3"/><text x="716" y="278" dy=".33em" class="">Log Router</text></g><g class=""><rect x="1104" y="384" width="96" height="44" rx="3"/><text x="1152" y="406" dy=".33em" class="">Shop API</text></g><g class=""><rect x="152" y="384" width="96" height="44" rx="3"/><text x="200" y="406" dy=".33em" class="">Pay API</text></g><g class=""><rect x="382" y="384" width="96" height="44" rx="3"/><text x="430" y="406" dy=".33em" class="">Tax API</text></g><g class=""><rect x="698" y="384" width="96" height="44" rx="3"/><text x="746" y="406" dy=".33em" class="">Mail API</text></g><g class=""><rect x="948" y="384" width="96" height="44" rx="3"/><text x="996" y="406" dy=".33em" class="">CRM API</text></g><g class=""><rect x="1522" y="384" width="96" height="44" rx="3"/><text x="1570" y="406" dy=".33em" class="">ERP API</text></g><g class=""><rect x="2320" y="384" width="96" height="44" rx="3"/><text x="2368" y="406" dy=".33em" class="">Ops API</text></g><g class=""><rect x="2100" y="384" width="96" height="44" rx="3"/><text x="2148" y="406" dy=".33em" class="">Ads API</text></g><g class=""><rect x="1766" y="384" width="96" height="44" rx="3"/><text x="1814" y="406" dy=".33em" class="">Web API</text></g><g class=""><rect x="1256" y="384" width="96" height="44" rx="3"/><text x="1304" y="406" dy=".33em" class="">Log API</text></g><g class=""><rect x="1334" y="512" width="112" height="44" rx="3"/><text x="1390" y="534" dy=".33em" class="">Shop Cache</text></g><g class=""><rect x="750" y="512" width="104" height="44" rx="3"/><text x="802" y="534" dy=".33em" class="">Pay Cache</text></g><g class=""><rect x="0" y="512" width="104" height="44" rx="3"/><text x="52" y="534" dy=".33em" class="">Tax Cache</text></g><g class=""><rect x="232" y="512" width="112" height="44" rx="3"/><text x="288" y="534" dy=".33em" class="">Mail Cache</text></g><g class=""><rect x="900" y="512" width="104" height="44" rx="3"/><text x="952" y="534" dy=".33em" class="">CRM Cache</text></g><g class=""><rect x="1112" y="512" width="104" height="44" rx="3"/><text x="1164" y="534" dy=".33em" class="">ERP Cache</text></g><g class=""><rect x="1780" y="512" width="104" height="44" rx="3"/><text x="1832" y="534" dy=".33em" class="">Ops Cache</text></g><g class=""><rect x="2246" y="512" width="104" height="44" rx="3"/><text x="2298" y="534" dy=".33em" class="">Ads Cache</text></g><g class=""><rect x="1630" y="512" width="104" height="44" rx="3"/><text x="1682" y="534" dy=".33em" class="">Web Cache</text></g><g class=""><rect x="1486" y="512" width="104" height="44" rx="3"/><text x="1538" y="534" dy=".33em" class="">Log Cache</text></g><rect x="610" y="76" width="42" height="20" class="label"/><text x="631" y="86" dy=".33em" class="tag">sync</text><rect x="1610" y="76" width="42" height="20" class="label"/><text x="1631" y="86" dy=".33em" class="tag">sync</text><rect x="494" y="204" width="42" height="20" class="label"/><text x="515" y="214" dy=".33em" class="tag">sync</text><rect x="1910" y="204" width="42" height="20" class="label"/><text x="1931" y="214" dy=".33em" class="tag">sync</text><rect x="444" y="332" width="42" height="20" class="label"/><text x="465" y="342" dy=".33em" class="tag">sync</text><rect x="2096" y="332" width="42" height="20" class="label"/><text x="2117" y="342" dy=".33em" class="tag">sync</text><rect x="1076" y="460" width="42" height="20" class="label"/><text x="1097" y="470" dy=".33em" class="tag">sync</text><rect x="1468" y="460" width="42" height="20" class="label"/><text x="1489" y="470" dy=".33em" class="tag">sync</text></svg></div></figure><figure><h3>Rejected trace · 152 crossings</h3><div class="diagram"><svg role="img" aria-label="50 service endpoints Rejected trace · 152 crossings" viewBox="-12 -12 2440 580" style="width:2440px;max-width:none"><defs><marker id="tipr10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="658,44 658,86 530,86 530,128" marker-end="url(#tipr10)" class="" /><polyline points="678,44 678,86 888,86 888,128" marker-end="url(#tipr10)" class="" /><polyline points="968,44 968,86 908,86 908,128" marker-end="url(#tipr10)" class="" /><polyline points="988,44 988,86 1430,86 1430,128" marker-end="url(#tipr10)" class="" /><polyline points="1426,44 1426,78 1450,78 1450,128" marker-end="url(#tipr10)" class="" /><polyline points="1446,44 1446,70 1792,70 1792,128" marker-end="url(#tipr10)" class="" /><polyline points="1782,44 1782,62 1812,62 1812,128" marker-end="url(#tipr10)" class="" /><polyline points="1802,44 1802,58 1946,58 1946,114 2090,114 2090,128" marker-end="url(#tipr10)" class="" /><polyline points="2110,44 2110,128" marker-end="url(#tipr10)" class="" /><polyline points="2090,44 2090,86 1974,86 1974,128" marker-end="url(#tipr10)" class="" /><polyline points="1646,44 1646,86 1954,86 1954,128" marker-end="url(#tipr10)" class="" /><polyline points="1626,44 1626,58 1618,58 1618,114 1610,114 1610,128" marker-end="url(#tipr10)" class="" /><polyline points="1294,44 1294,102 1590,102 1590,128" marker-end="url(#tipr10)" class="" /><polyline points="1274,44 1274,94 1266,94 1266,128" marker-end="url(#tipr10)" class="" /><polyline points="1142,44 1142,94 1246,94 1246,128" marker-end="url(#tipr10)" class="" /><polyline points="1122,44 1122,94 1082,94 1082,128" marker-end="url(#tipr10)" class="" /><polyline points="836,44 836,58 892,58 892,114 1062,114 1062,128" marker-end="url(#tipr10)" class="" /><polyline points="816,44 816,94 754,94 754,128" marker-end="url(#tipr10)" class="" /><polyline points="456,44 456,94 734,94 734,128" marker-end="url(#tipr10)" class="" /><polyline points="436,44 436,102 510,102 510,128" marker-end="url(#tipr10)" class="" /><polyline points="510,172 510,214 454,214 454,256" marker-end="url(#tipr10)" class="" /><polyline points="530,172 530,230 976,230 976,256" marker-end="url(#tipr10)" class="" /><polyline points="888,172 888,198 318,198 318,256" marker-end="url(#tipr10)" class="" /><polyline points="908,172 908,214 1352,214 1352,256" marker-end="url(#tipr10)" class="" /><polyline points="1430,172 1430,222 996,222 996,256" marker-end="url(#tipr10)" class="" /><polyline points="1450,172 1450,214 1758,214 1758,256" marker-end="url(#tipr10)" class="" /><polyline points="1792,172 1792,230 1372,230 1372,256" marker-end="url(#tipr10)" class="" /><polyline points="1812,172 1812,214 2240,214 2240,256" marker-end="url(#tipr10)" class="" /><polyline points="2090,172 2090,238 1778,238 1778,256" marker-end="url(#tipr10)" class="" /><polyline points="2110,172 2110,186 2166,186 2166,242 2010,242 2010,256" marker-end="url(#tipr10)" class="" /><polyline points="1974,172 1974,206 2260,206 2260,256" marker-end="url(#tipr10)" class="" /><polyline points="1954,172 1954,186 1540,186 1540,242 1624,242 1624,256" marker-end="url(#tipr10)" class="" /><polyline points="1610,172 1610,222 1990,222 1990,256" marker-end="url(#tipr10)" class="" /><polyline points="1590,172 1590,206 1148,206 1148,256" marker-end="url(#tipr10)" class="" /><polyline points="1266,172 1266,198 1604,198 1604,256" marker-end="url(#tipr10)" class="" /><polyline points="1246,172 1246,186 986,186 986,242 726,242 726,256" marker-end="url(#tipr10)" class="" /><polyline points="1082,172 1082,206 1128,206 1128,256" marker-end="url(#tipr10)" class="" /><polyline points="1062,172 1062,238 474,238 474,256" marker-end="url(#tipr10)" class="" /><polyline points="754,172 754,190 706,190 706,256" marker-end="url(#tipr10)" class="" /><polyline points="734,172 734,186 234,186 234,242 298,242 298,256" marker-end="url(#tipr10)" class="" /><polyline points="474,300 474,342 1142,342 1142,384" marker-end="url(#tipr10)" class="" /><polyline points="454,300 454,350 736,350 736,384" marker-end="url(#tipr10)" class="" /><polyline points="298,300 298,342 190,342 190,384" marker-end="url(#tipr10)" class="" /><polyline points="318,300 318,334 986,334 986,384" marker-end="url(#tipr10)" class="" /><polyline points="976,300 976,326 440,326 440,384" marker-end="url(#tipr10)" class="" /><polyline points="996,300 996,334 1560,334 1560,384" marker-end="url(#tipr10)" class="" /><polyline points="1352,300 1352,350 756,350 756,384" marker-end="url(#tipr10)" class="" /><polyline points="1372,300 1372,326 2358,326 2358,384" marker-end="url(#tipr10)" class="" /><polyline points="1758,300 1758,358 1006,358 1006,384" marker-end="url(#tipr10)" class="" /><polyline points="1778,300 1778,342 2158,342 2158,384" marker-end="url(#tipr10)" class="" /><polyline points="2240,300 2240,366 1580,366 1580,384" marker-end="url(#tipr10)" class="" /><polyline points="2260,300 2260,314 2324,314 2324,370 1824,370 1824,384" marker-end="url(#tipr10)" class="" /><polyline points="2010,300 2010,318 2378,318 2378,384" marker-end="url(#tipr10)" class="" /><polyline points="1990,300 1990,318 1314,318 1314,384" marker-end="url(#tipr10)" class="" /><polyline points="1624,300 1624,350 2138,350 2138,384" marker-end="url(#tipr10)" class="" /><polyline points="1604,300 1604,314 1450,314 1450,370 1162,370 1162,384" marker-end="url(#tipr10)" class="" /><polyline points="1148,300 1148,342 1804,342 1804,384" marker-end="url(#tipr10)" class="fail" /><polyline points="1128,300 1128,318 210,318 210,384" marker-end="url(#tipr10)" class="" /><polyline points="726,300 726,366 1294,366 1294,384" marker-end="url(#tipr10)" class="" /><polyline points="706,300 706,314 364,314 364,370 420,370 420,384" marker-end="url(#tipr10)" class="" /><polyline points="1162,428 1162,470 1380,470 1380,512" marker-end="url(#tipr10)" class="" /><polyline points="1142,428 1142,486 812,486 812,512" marker-end="url(#tipr10)" class="" /><polyline points="210,428 210,470 792,470 792,512" marker-end="url(#tipr10)" class="" /><polyline points="190,428 190,470 42,470 42,512" marker-end="url(#tipr10)" class="" /><polyline points="420,428 420,478 62,478 62,512" marker-end="url(#tipr10)" class="" /><polyline points="440,428 440,486 278,486 278,512" marker-end="url(#tipr10)" class="" /><polyline points="736,428 736,494 298,494 298,512" marker-end="url(#tipr10)" class="" /><polyline points="756,428 756,462 942,462 942,512" marker-end="url(#tipr10)" class="" /><polyline points="986,428 986,442 1046,442 1046,498 962,498 962,512" marker-end="url(#tipr10)" class="" /><polyline points="1006,428 1006,470 1154,470 1154,512" marker-end="url(#tipr10)" class="" /><polyline points="1560,428 1560,478 1174,478 1174,512" marker-end="url(#tipr10)" class="" /><polyline points="1580,428 1580,470 1822,470 1822,512" marker-end="url(#tipr10)" class="" /><polyline points="2358,428 2358,470 1842,470 1842,512" marker-end="url(#tipr10)" class="" /><polyline points="2378,428 2378,478 2308,478 2308,512" marker-end="url(#tipr10)" class="" /><polyline points="2158,428 2158,478 2288,478 2288,512" marker-end="url(#tipr10)" class="" /><polyline points="2138,428 2138,478 1692,478 1692,512" marker-end="url(#tipr10)" class="" /><polyline points="1824,428 1824,442 1612,442 1612,498 1672,498 1672,512" marker-end="url(#tipr10)" class="" /><polyline points="1804,428 1804,486 1548,486 1548,512" marker-end="url(#tipr10)" class="" /><polyline points="1314,428 1314,462 1528,462 1528,512" marker-end="url(#tipr10)" class="" /><polyline points="1294,428 1294,486 1400,486 1400,512" marker-end="url(#tipr10)" class="" /><g class=""><rect x="608" y="0" width="120" height="44" rx="3"/><text x="668" y="22" dy=".33em" class="">Shop Client</text></g><g class=""><rect x="922" y="0" width="112" height="44" rx="3"/><text x="978" y="22" dy=".33em" class="">Pay Client</text></g><g class=""><rect x="1380" y="0" width="112" height="44" rx="3"/><text x="1436" y="22" dy=".33em" class="">Tax Client</text></g><g class=""><rect x="1732" y="0" width="120" height="44" rx="3"/><text x="1792" y="22" dy=".33em" class="">Mail Client</text></g><g class=""><rect x="2044" y="0" width="112" height="44" rx="3"/><text x="2100" y="22" dy=".33em" class="">CRM Client</text></g><g class=""><rect x="1580" y="0" width="112" height="44" rx="3"/><text x="1636" y="22" dy=".33em" class="">ERP Client</text></g><g class=""><rect x="1228" y="0" width="112" height="44" rx="3"/><text x="1284" y="22" dy=".33em" class="">Ops Client</text></g><g class=""><rect x="1076" y="0" width="112" height="44" rx="3"/><text x="1132" y="22" dy=".33em" class="">Ads Client</text></g><g class=""><rect x="770" y="0" width="112" height="44" rx="3"/><text x="826" y="22" dy=".33em" class="">Web Client</text></g><g class=""><rect x="390" y="0" width="112" height="44" rx="3"/><text x="446" y="22" dy=".33em" class="">Log Client</text></g><g class=""><rect x="468" y="128" width="104" height="44" rx="3"/><text x="520" y="150" dy=".33em" class="">Shop Edge</text></g><g class=""><rect x="850" y="128" width="96" height="44" rx="3"/><text x="898" y="150" dy=".33em" class="">Pay Edge</text></g><g class=""><rect x="1392" y="128" width="96" height="44" rx="3"/><text x="1440" y="150" dy=".33em" class="">Tax Edge</text></g><g class=""><rect x="1750" y="128" width="104" height="44" rx="3"/><text x="1802" y="150" dy=".33em" class="">Mail Edge</text></g><g class=""><rect x="2052" y="128" width="96" height="44" rx="3"/><text x="2100" y="150" dy=".33em" class="">CRM Edge</text></g><g class=""><rect x="1916" y="128" width="96" height="44" rx="3"/><text x="1964" y="150" dy=".33em" class="">ERP Edge</text></g><g class=""><rect x="1552" y="128" width="96" height="44" rx="3"/><text x="1600" y="150" dy=".33em" class="">Ops Edge</text></g><g class=""><rect x="1208" y="128" width="96" height="44" rx="3"/><text x="1256" y="150" dy=".33em" class="">Ads Edge</text></g><g class=""><rect x="1024" y="128" width="96" height="44" rx="3"/><text x="1072" y="150" dy=".33em" class="">Web Edge</text></g><g class=""><rect x="696" y="128" width="96" height="44" rx="3"/><text x="744" y="150" dy=".33em" class="">Log Edge</text></g><g class=""><rect x="404" y="256" width="120" height="44" rx="3"/><text x="464" y="278" dy=".33em" class="">Shop Router</text></g><g class=""><rect x="252" y="256" width="112" height="44" rx="3"/><text x="308" y="278" dy=".33em" class="">Pay Router</text></g><g class=""><rect x="930" y="256" width="112" height="44" rx="3"/><text x="986" y="278" dy=".33em" class="">Tax Router</text></g><g class=""><rect x="1302" y="256" width="120" height="44" rx="3"/><text x="1362" y="278" dy=".33em" class="">Mail Router</text></g><g class=""><rect x="1712" y="256" width="112" height="44" rx="3"/><text x="1768" y="278" dy=".33em" class="">CRM Router</text></g><g class=""><rect x="2194" y="256" width="112" height="44" rx="3"/><text x="2250" y="278" dy=".33em" class="">ERP Router</text></g><g class=""><rect x="1944" y="256" width="112" height="44" rx="3"/><text x="2000" y="278" dy=".33em" class="">Ops Router</text></g><g class=""><rect x="1558" y="256" width="112" height="44" rx="3"/><text x="1614" y="278" dy=".33em" class="">Ads Router</text></g><g class=""><rect x="1082" y="256" width="112" height="44" rx="3"/><text x="1138" y="278" dy=".33em" class="">Web Router</text></g><g class=""><rect x="660" y="256" width="112" height="44" rx="3"/><text x="716" y="278" dy=".33em" class="">Log Router</text></g><g class=""><rect x="1104" y="384" width="96" height="44" rx="3"/><text x="1152" y="406" dy=".33em" class="">Shop API</text></g><g class=""><rect x="152" y="384" width="96" height="44" rx="3"/><text x="200" y="406" dy=".33em" class="">Pay API</text></g><g class=""><rect x="382" y="384" width="96" height="44" rx="3"/><text x="430" y="406" dy=".33em" class="">Tax API</text></g><g class=""><rect x="698" y="384" width="96" height="44" rx="3"/><text x="746" y="406" dy=".33em" class="">Mail API</text></g><g class=""><rect x="948" y="384" width="96" height="44" rx="3"/><text x="996" y="406" dy=".33em" class="">CRM API</text></g><g class=""><rect x="1522" y="384" width="96" height="44" rx="3"/><text x="1570" y="406" dy=".33em" class="">ERP API</text></g><g class=""><rect x="2320" y="384" width="96" height="44" rx="3"/><text x="2368" y="406" dy=".33em" class="">Ops API</text></g><g class=""><rect x="2100" y="384" width="96" height="44" rx="3"/><text x="2148" y="406" dy=".33em" class="">Ads API</text></g><g class=""><rect x="1766" y="384" width="96" height="44" rx="3"/><text x="1814" y="406" dy=".33em" class="">Web API</text></g><g class=""><rect x="1256" y="384" width="96" height="44" rx="3"/><text x="1304" y="406" dy=".33em" class="">Log API</text></g><g class=""><rect x="1334" y="512" width="112" height="44" rx="3"/><text x="1390" y="534" dy=".33em" class="">Shop Cache</text></g><g class=""><rect x="750" y="512" width="104" height="44" rx="3"/><text x="802" y="534" dy=".33em" class="">Pay Cache</text></g><g class=""><rect x="0" y="512" width="104" height="44" rx="3"/><text x="52" y="534" dy=".33em" class="">Tax Cache</text></g><g class=""><rect x="232" y="512" width="112" height="44" rx="3"/><text x="288" y="534" dy=".33em" class="">Mail Cache</text></g><g class=""><rect x="900" y="512" width="104" height="44" rx="3"/><text x="952" y="534" dy=".33em" class="">CRM Cache</text></g><g class=""><rect x="1112" y="512" width="104" height="44" rx="3"/><text x="1164" y="534" dy=".33em" class="">ERP Cache</text></g><g class=""><rect x="1780" y="512" width="104" height="44" rx="3"/><text x="1832" y="534" dy=".33em" class="">Ops Cache</text></g><g class=""><rect x="2246" y="512" width="104" height="44" rx="3"/><text x="2298" y="534" dy=".33em" class="">Ads Cache</text></g><g class=""><rect x="1630" y="512" width="104" height="44" rx="3"/><text x="1682" y="534" dy=".33em" class="">Web Cache</text></g><g class=""><rect x="1486" y="512" width="104" height="44" rx="3"/><text x="1538" y="534" dy=".33em" class="">Log Cache</text></g><rect x="762" y="61" width="42" height="20" class="label"/><text x="783" y="71" dy=".33em" class="tag">sync</text><rect x="1570" y="76" width="42" height="20" class="label"/><text x="1591" y="86" dy=".33em" class="tag">sync</text><rect x="732" y="205" width="42" height="20" class="label"/><text x="753" y="215" dy=".33em" class="tag">sync</text><rect x="1726" y="191" width="42" height="20" class="label"/><text x="1747" y="201" dy=".33em" class="tag">sync</text><rect x="574" y="355" width="42" height="20" class="label"/><text x="595" y="365" dy=".33em" class="tag">sync</text><rect x="2276" y="332" width="42" height="20" class="label"/><text x="2297" y="342" dy=".33em" class="tag">sync</text><rect x="956" y="461" width="42" height="20" class="label"/><text x="977" y="471" dy=".33em" class="tag">sync</text><rect x="1680" y="445" width="42" height="20" class="label"/><text x="1701" y="455" dy=".33em" class="tag">sync</text></svg></div></figure><p class="detail">ELK reference: 98 crossings. 1 shared route pairs. 0 route–label hits.</p></div><div class="panel widepair" hidden><figure><h3>Rejected trace · 168 crossings</h3><div class="diagram"><svg role="img" aria-label="50 service endpoints Rejected trace · 168 crossings" viewBox="-12 -12 3319 688" style="width:3319px;max-width:none"><defs><marker id="tipa10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-1)"/></marker></defs><polyline points="520,152 520,194 1247,194 1247,236" marker-end="url(#tipa10)" class="" /><polyline points="500,152 500,194 278,194 278,236" marker-end="url(#tipa10)" class="" /><polyline points="253,152 253,194 258,194 258,236" marker-end="url(#tipa10)" class="" /><polyline points="273,152 273,202 1025,202 1025,236" marker-end="url(#tipa10)" class="" /><polyline points="1048,44 1048,140 1045,140 1045,236" marker-end="url(#tipa10)" class="" /><polyline points="1068,44 1068,76 1369,76 1369,108" marker-end="url(#tipa10)" class="" /><polyline points="1696,44 1696,76 1389,76 1389,108" marker-end="url(#tipa10)" class="" /><polyline points="1716,44 1716,140 1779,140 1779,236" marker-end="url(#tipa10)" class="" /><polyline points="2209,152 2209,194 1799,194 1799,236" marker-end="url(#tipa10)" class="" /><polyline points="2229,152 2229,194 2369,194 2369,236" marker-end="url(#tipa10)" class="" /><polyline points="2965,152 2965,194 2389,194 2389,236" marker-end="url(#tipa10)" class="" /><polyline points="2985,152 2985,166 2986,166 2986,222 2987,222 2987,236" marker-end="url(#tipa10)" class="" /><polyline points="2533,152 2533,202 2967,202 2967,236" marker-end="url(#tipa10)" class="" /><polyline points="2513,152 2513,166 2341,166 2341,222 2169,222 2169,236" marker-end="url(#tipa10)" class="" /><polyline points="2361,152 2361,202 2149,202 2149,236" marker-end="url(#tipa10)" class="" /><polyline points="2381,152 2381,210 2691,210 2691,236" marker-end="url(#tipa10)" class="" /><polyline points="2077,152 2077,218 2671,218 2671,236" marker-end="url(#tipa10)" class="" /><polyline points="2057,152 2057,186 1407,186 1407,236" marker-end="url(#tipa10)" class="" /><polyline points="1549,152 1549,178 1387,178 1387,236" marker-end="url(#tipa10)" class="" /><polyline points="1529,152 1529,170 1267,170 1267,236" marker-end="url(#tipa10)" class="" /><polyline points="1267,280 1267,322 2020,322 2020,364" marker-end="url(#tipa10)" class="" /><polyline points="1247,280 1247,322 103,322 103,364" marker-end="url(#tipa10)" class="" /><polyline points="278,280 278,330 578,330 578,364" marker-end="url(#tipa10)" class="" /><polyline points="258,280 258,338 297,338 297,364" marker-end="url(#tipa10)" class="" /><polyline points="1025,280 1025,294 19,294 19,350 83,350 83,364" marker-end="url(#tipa10)" class="" /><polyline points="1045,280 1045,330 1712,330 1712,364" marker-end="url(#tipa10)" class="" /><polyline points="1369,152 1369,166 843,166 843,350 317,350 317,364" marker-end="url(#tipa10)" class="" /><polyline points="1389,152 1389,194 1533,194 1533,236" marker-end="url(#tipa10)" class="" /><polyline points="1779,280 1779,330 1732,330 1732,364" marker-end="url(#tipa10)" class="" /><polyline points="1799,280 1799,314 2441,314 2441,364" marker-end="url(#tipa10)" class="" /><polyline points="2369,280 2369,330 1884,330 1884,364" marker-end="url(#tipa10)" class="" /><polyline points="2389,280 2389,306 3136,306 3136,364" marker-end="url(#tipa10)" class="" /><polyline points="2967,280 2967,322 2461,322 2461,364" marker-end="url(#tipa10)" class="" /><polyline points="2987,280 2987,322 2984,322 2984,364" marker-end="url(#tipa10)" class="" /><polyline points="2169,280 2169,338 3116,338 3116,364" marker-end="url(#tipa10)" class="" /><polyline points="2149,280 2149,306 1580,306 1580,364" marker-end="url(#tipa10)" class="" /><polyline points="2691,280 2691,330 2964,330 2964,364" marker-end="url(#tipa10)" class="" /><polyline points="2671,280 2671,346 2040,346 2040,364" marker-end="url(#tipa10)" class="" /><polyline points="1407,280 1407,314 1560,314 1560,364" marker-end="url(#tipa10)" class="" /><polyline points="1387,280 1387,338 598,338 598,364" marker-end="url(#tipa10)" class="" /><polyline points="2040,408 2040,450 3237,450 3237,492" marker-end="url(#tipa10)" class="" /><polyline points="2020,408 2020,450 1100,450 1100,492" marker-end="url(#tipa10)" class="" /><polyline points="598,408 598,442 1881,442 1881,492" marker-end="url(#tipa10)" class="" /><polyline points="578,408 578,458 1352,458 1352,492" marker-end="url(#tipa10)" class="" /><polyline points="83,408 83,450 38,450 38,492" marker-end="url(#tipa10)" class="" /><polyline points="103,408 103,466 1216,466 1216,492" marker-end="url(#tipa10)" class="" /><polyline points="297,408 297,474 1080,474 1080,492" marker-end="url(#tipa10)" class="" /><polyline points="317,408 317,434 1488,434 1488,492" marker-end="url(#tipa10)" class="" /><polyline points="1712,408 1712,426 1372,426 1372,492" marker-end="url(#tipa10)" class="" /><polyline points="1732,408 1732,422 1969,422 1969,478 2323,478 2323,492" marker-end="url(#tipa10)" class="" /><polyline points="1864,408 1864,450 1236,450 1236,492" marker-end="url(#tipa10)" class="fail" /><polyline points="1884,408 1884,442 2467,442 2467,492" marker-end="url(#tipa10)" class="" /><polyline points="2441,408 2441,450 1508,450 1508,492" marker-end="url(#tipa10)" class="fail" /><polyline points="2461,408 2461,434 2623,434 2623,492" marker-end="url(#tipa10)" class="" /><polyline points="3116,408 3116,458 2343,458 2343,492" marker-end="url(#tipa10)" class="" /><polyline points="3136,408 3136,442 3257,442 3257,492" marker-end="url(#tipa10)" class="" /><polyline points="2984,408 2984,442 2487,442 2487,492" marker-end="url(#tipa10)" class="" /><polyline points="2964,408 2964,466 1901,466 1901,492" marker-end="url(#tipa10)" class="" /><polyline points="1580,408 1580,450 2603,450 2603,492" marker-end="url(#tipa10)" class="fail" /><polyline points="1560,408 1560,422 783,422 783,478 58,478 58,492" marker-end="url(#tipa10)" class="" /><polyline points="3237,536 3237,578 2390,578 2390,620" marker-end="url(#tipa10)" class="" /><polyline points="3257,536 3257,586 2538,586 2538,620" marker-end="url(#tipa10)" class="" /><polyline points="1901,536 1901,586 2518,586 2518,620" marker-end="url(#tipa10)" class="" /><polyline points="1881,536 1881,578 1203,578 1203,620" marker-end="url(#tipa10)" class="" /><polyline points="38,536 38,578 1183,578 1183,620" marker-end="url(#tipa10)" class="" /><polyline points="58,536 58,570 1331,570 1331,620" marker-end="url(#tipa10)" class="" /><polyline points="1080,536 1080,562 1351,562 1351,620" marker-end="url(#tipa10)" class="" /><polyline points="1100,536 1100,554 1780,554 1780,620" marker-end="url(#tipa10)" class="" /><polyline points="1372,536 1372,550 1860,550 1860,606 1800,606 1800,620" marker-end="url(#tipa10)" class="" /><polyline points="1352,536 1352,586 1499,586 1499,620" marker-end="url(#tipa10)" class="" /><polyline points="1216,536 1216,550 1347.5,550 1347.5,606 1479,606 1479,620" marker-end="url(#tipa10)" class="" /><polyline points="1236,536 1236,578 1623,578 1623,620" marker-end="url(#tipa10)" class="fail" /><polyline points="1488,536 1488,562 1643,562 1643,620" marker-end="url(#tipa10)" class="" /><polyline points="1508,536 1508,594 1930,594 1930,620" marker-end="url(#tipa10)" class="" /><polyline points="2323,536 2323,578 1950,578 1950,620" marker-end="url(#tipa10)" class="" /><polyline points="2343,536 2343,594 2074,594 2074,620" marker-end="url(#tipa10)" class="" /><polyline points="2467,536 2467,602 2094,602 2094,620" marker-end="url(#tipa10)" class="" /><polyline points="2487,536 2487,550 2352.5,550 2352.5,606 2218,606 2218,620" marker-end="url(#tipa10)" class="" /><polyline points="2603,536 2603,570 2238,570 2238,620" marker-end="url(#tipa10)" class="" /><polyline points="2623,536 2623,562 2370,562 2370,620" marker-end="url(#tipa10)" class="" /><polyline points="1533,280 1533,298 1864,298 1864,364" marker-end="url(#tipa10)" class="" /><g class=""><rect x="450" y="108" width="120" height="44" rx="3"/><text x="510" y="130" dy=".33em" class="">Shop Client</text></g><g class=""><rect x="207" y="108" width="112" height="44" rx="3"/><text x="263" y="130" dy=".33em" class="">Pay Client</text></g><g class=""><rect x="1002" y="0" width="112" height="44" rx="3"/><text x="1058" y="22" dy=".33em" class="">Tax Client</text></g><g class=""><rect x="1646" y="0" width="120" height="44" rx="3"/><text x="1706" y="22" dy=".33em" class="">Mail Client</text></g><g class=""><rect x="2163" y="108" width="112" height="44" rx="3"/><text x="2219" y="130" dy=".33em" class="">CRM Client</text></g><g class=""><rect x="2919" y="108" width="112" height="44" rx="3"/><text x="2975" y="130" dy=".33em" class="">ERP Client</text></g><g class=""><rect x="2467" y="108" width="112" height="44" rx="3"/><text x="2523" y="130" dy=".33em" class="">Ops Client</text></g><g class=""><rect x="2315" y="108" width="112" height="44" rx="3"/><text x="2371" y="130" dy=".33em" class="">Ads Client</text></g><g class=""><rect x="2011" y="108" width="112" height="44" rx="3"/><text x="2067" y="130" dy=".33em" class="">Web Client</text></g><g class=""><rect x="1483" y="108" width="112" height="44" rx="3"/><text x="1539" y="130" dy=".33em" class="">Log Client</text></g><g class=""><rect x="1205" y="236" width="104" height="44" rx="3"/><text x="1257" y="258" dy=".33em" class="">Shop Edge</text></g><g class=""><rect x="220" y="236" width="96" height="44" rx="3"/><text x="268" y="258" dy=".33em" class="">Pay Edge</text></g><g class=""><rect x="987" y="236" width="96" height="44" rx="3"/><text x="1035" y="258" dy=".33em" class="">Tax Edge</text></g><g class=""><rect x="1327" y="108" width="104" height="44" rx="3"/><text x="1379" y="130" dy=".33em" class="">Mail Edge</text></g><g class=""><rect x="1741" y="236" width="96" height="44" rx="3"/><text x="1789" y="258" dy=".33em" class="">CRM Edge</text></g><g class=""><rect x="2331" y="236" width="96" height="44" rx="3"/><text x="2379" y="258" dy=".33em" class="">ERP Edge</text></g><g class=""><rect x="2929" y="236" width="96" height="44" rx="3"/><text x="2977" y="258" dy=".33em" class="">Ops Edge</text></g><g class=""><rect x="2111" y="236" width="96" height="44" rx="3"/><text x="2159" y="258" dy=".33em" class="">Ads Edge</text></g><g class=""><rect x="2633" y="236" width="96" height="44" rx="3"/><text x="2681" y="258" dy=".33em" class="">Web Edge</text></g><g class=""><rect x="1349" y="236" width="96" height="44" rx="3"/><text x="1397" y="258" dy=".33em" class="">Log Edge</text></g><g class=""><rect x="1970" y="364" width="120" height="44" rx="3"/><text x="2030" y="386" dy=".33em" class="">Shop Router</text></g><g class=""><rect x="532" y="364" width="112" height="44" rx="3"/><text x="588" y="386" dy=".33em" class="">Pay Router</text></g><g class=""><rect x="37" y="364" width="112" height="44" rx="3"/><text x="93" y="386" dy=".33em" class="">Tax Router</text></g><g class=""><rect x="247" y="364" width="120" height="44" rx="3"/><text x="307" y="386" dy=".33em" class="">Mail Router</text></g><g class=""><rect x="1666" y="364" width="112" height="44" rx="3"/><text x="1722" y="386" dy=".33em" class="">CRM Router</text></g><g class=""><rect x="1818" y="364" width="112" height="44" rx="3"/><text x="1874" y="386" dy=".33em" class="">ERP Router</text></g><g class=""><rect x="2395" y="364" width="112" height="44" rx="3"/><text x="2451" y="386" dy=".33em" class="">Ops Router</text></g><g class=""><rect x="3070" y="364" width="112" height="44" rx="3"/><text x="3126" y="386" dy=".33em" class="">Ads Router</text></g><g class=""><rect x="2918" y="364" width="112" height="44" rx="3"/><text x="2974" y="386" dy=".33em" class="">Web Router</text></g><g class=""><rect x="1514" y="364" width="112" height="44" rx="3"/><text x="1570" y="386" dy=".33em" class="">Log Router</text></g><g class=""><rect x="3199" y="492" width="96" height="44" rx="3"/><text x="3247" y="514" dy=".33em" class="">Shop API</text></g><g class=""><rect x="1843" y="492" width="96" height="44" rx="3"/><text x="1891" y="514" dy=".33em" class="">Pay API</text></g><g class=""><rect x="0" y="492" width="96" height="44" rx="3"/><text x="48" y="514" dy=".33em" class="">Tax API</text></g><g class=""><rect x="1042" y="492" width="96" height="44" rx="3"/><text x="1090" y="514" dy=".33em" class="">Mail API</text></g><g class=""><rect x="1314" y="492" width="96" height="44" rx="3"/><text x="1362" y="514" dy=".33em" class="">CRM API</text></g><g class=""><rect x="1178" y="492" width="96" height="44" rx="3"/><text x="1226" y="514" dy=".33em" class="">ERP API</text></g><g class=""><rect x="1450" y="492" width="96" height="44" rx="3"/><text x="1498" y="514" dy=".33em" class="">Ops API</text></g><g class=""><rect x="2285" y="492" width="96" height="44" rx="3"/><text x="2333" y="514" dy=".33em" class="">Ads API</text></g><g class=""><rect x="2429" y="492" width="96" height="44" rx="3"/><text x="2477" y="514" dy=".33em" class="">Web API</text></g><g class=""><rect x="2565" y="492" width="96" height="44" rx="3"/><text x="2613" y="514" dy=".33em" class="">Log API</text></g><g class=""><rect x="2324" y="620" width="112" height="44" rx="3"/><text x="2380" y="642" dy=".33em" class="">Shop Cache</text></g><g class=""><rect x="2476" y="620" width="104" height="44" rx="3"/><text x="2528" y="642" dy=".33em" class="">Pay Cache</text></g><g class=""><rect x="1141" y="620" width="104" height="44" rx="3"/><text x="1193" y="642" dy=".33em" class="">Tax Cache</text></g><g class=""><rect x="1285" y="620" width="112" height="44" rx="3"/><text x="1341" y="642" dy=".33em" class="">Mail Cache</text></g><g class=""><rect x="1738" y="620" width="104" height="44" rx="3"/><text x="1790" y="642" dy=".33em" class="">CRM Cache</text></g><g class=""><rect x="1437" y="620" width="104" height="44" rx="3"/><text x="1489" y="642" dy=".33em" class="">ERP Cache</text></g><g class=""><rect x="1581" y="620" width="104" height="44" rx="3"/><text x="1633" y="642" dy=".33em" class="">Ops Cache</text></g><g class=""><rect x="1888" y="620" width="104" height="44" rx="3"/><text x="1940" y="642" dy=".33em" class="">Ads Cache</text></g><g class=""><rect x="2032" y="620" width="104" height="44" rx="3"/><text x="2084" y="642" dy=".33em" class="">Web Cache</text></g><g class=""><rect x="2176" y="620" width="104" height="44" rx="3"/><text x="2228" y="642" dy=".33em" class="">Log Cache</text></g><g class="added"><rect x="1485" y="236" width="96" height="44" rx="3"/><text x="1533" y="258" dy=".33em" class="">Review</text></g><rect x="368" y="169" width="42" height="20" class="label"/><text x="389" y="179" dy=".33em" class="tag">sync</text><rect x="2992" y="184" width="42" height="20" class="label"/><text x="3013" y="194" dy=".33em" class="tag">sync</text><rect x="654" y="297" width="42" height="20" class="label"/><text x="675" y="307" dy=".33em" class="tag">sync</text><rect x="2741.5" y="281" width="42" height="20" class="label"/><text x="2762.5" y="291" dy=".33em" class="tag">sync</text><rect x="1539" y="455" width="42" height="20" class="label"/><text x="1560" y="465" dy=".33em" class="tag">sync</text><rect x="2154.5" y="417" width="42" height="20" class="label"/><text x="2175.5" y="427" dy=".33em" class="tag">sync</text><rect x="2876.5" y="591" width="42" height="20" class="label"/><text x="2897.5" y="601" dy=".33em" class="tag">sync</text><rect x="1591" y="568" width="42" height="20" class="badlabel"/><text x="1612" y="578" dy=".33em" class="tag">sync</text></svg></div></figure><p class="detail">48 of 48 unrelated boxes moved, maximum 2098 px. ELK reference: 103 crossings. 9 shared route pairs. 2 route–label hits.</p></div></section>
+<section id="all"><h2>All 30 diagrams</h2><p class="intro">Crossings read as raw / proposed / ELK. Movement excludes the split edge’s endpoints. A rejected trace is included for diagnosis only. Grouped cases have diagnostic ELK counts.</p><div class="table"><table><thead><tr><th>Graph</th><th>Nodes / edges</th><th>Crossings</th><th>Original</th><th>Split</th><th>Moved</th></tr></thead><tbody><tr><td>Expense approval</td><td>5 / 5</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>2 / 3</td></tr><tr><td>Checkout retry</td><td>6 / 6</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>2 / 4</td></tr><tr><td>Catalog read path</td><td>7 / 8</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>0 / 5</td></tr><tr><td>Release checks</td><td>6 / 7</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>1 / 4</td></tr><tr><td>Event delivery</td><td>5 / 6</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>3 / 3</td></tr><tr><td>Regional ingest</td><td>6 / 4</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>0 / 4</td></tr><tr><td>Support escalation</td><td>7 / 7</td><td>0 / 0 / 0</td><td>Refused</td><td>Pass</td><td>3 / 5</td></tr><tr><td>Fulfillment polling</td><td>6 / 6</td><td>0 / 1 / 0</td><td>Pass</td><td>Pass</td><td>4 / 4</td></tr><tr><td>Order boundaries</td><td>8 / 8</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>6 / 6</td></tr><tr><td>Incident response</td><td>12 / 15</td><td>1 / 2 / 0</td><td>Crossings</td><td>Crossings</td><td>8 / 10</td></tr><tr><td>50 service endpoints</td><td>50 / 80</td><td>116 / 152 / 98</td><td>Refused</td><td>Refused</td><td>48 / 48</td></tr><tr><td>100 service endpoints</td><td>100 / 180</td><td>292 / 356 / 277</td><td>Refused</td><td>Refused</td><td>98 / 98</td></tr><tr><td>Account recovery</td><td>5 / 4</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>2 / 3</td></tr><tr><td>Invoice matching</td><td>6 / 6</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>4 / 4</td></tr><tr><td>Image variants</td><td>6 / 7</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>1 / 4</td></tr><tr><td>Vacation request</td><td>7 / 7</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>2 / 5</td></tr><tr><td>Shipment tracking</td><td>6 / 6</td><td>0 / 1 / 0</td><td>Pass</td><td>Pass</td><td>1 / 4</td></tr><tr><td>On-call dispatch</td><td>7 / 9</td><td>1 / 2 / 0</td><td>Crossings</td><td>Pass</td><td>5 / 5</td></tr><tr><td>Billing events</td><td>6 / 7</td><td>0 / 4 / 0</td><td>Crossings</td><td>Pass</td><td>4 / 4</td></tr><tr><td>Service boundaries</td><td>7 / 7</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>4 / 5</td></tr><tr><td>Backup jobs</td><td>7 / 6</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>1 / 5</td></tr><tr><td>Regional exports</td><td>9 / 6</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>0 / 7</td></tr><tr><td>Mail delivery</td><td>8 / 9</td><td>1 / 1 / 0</td><td>Pass</td><td>Crossings</td><td>6 / 6</td></tr><tr><td>API fanout</td><td>11 / 15</td><td>4 / 4 / 0</td><td>Crossings</td><td>Refused</td><td>7 / 9</td></tr><tr><td>Upload validation</td><td>7 / 7</td><td>0 / 0 / 0</td><td>Refused</td><td>Refused</td><td>3 / 5</td></tr><tr><td>Checkout dependencies</td><td>12 / 15</td><td>1 / 2 / 0</td><td>Crossings</td><td>Crossings</td><td>10 / 10</td></tr><tr><td>Analytics pipelines</td><td>16 / 18</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>14 / 14</td></tr><tr><td>Regional deployment</td><td>25 / 31</td><td>0 / 0 / 0</td><td>Pass</td><td>Crossings</td><td>23 / 23</td></tr><tr><td>Package graph</td><td>36 / 50</td><td>0 / 0 / 0</td><td>Pass</td><td>Pass</td><td>34 / 34</td></tr><tr><td>Tenant data sync</td><td>49 / 66</td><td>0 / 0 / 2</td><td>Pass</td><td>Pass</td><td>47 / 47</td></tr></tbody></table></div></section>
+<footer>Source for all figures: CHIS-118 routing follow-up, 16 Dec 2026 UTC. Dugong 0.12.4, fixed synthetic metrics, 1/64 px, elkjs 0.12.2 reference outputs only. Boxes, label footprints and 10 px arrowheads are geometric checks, not a guarantee of font or raster fidelity.</footer></main>
+<script>document.querySelectorAll('.tabs').forEach(bar=>{const buttons=bar.querySelectorAll('button'),panels=bar.parentElement.querySelectorAll('.panel');buttons.forEach((b,i)=>b.onclick=()=>buttons.forEach((v,j)=>{v.setAttribute('aria-pressed',String(i===j));panels[j].hidden=i!==j}))})</script></body></html>

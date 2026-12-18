@@ -1,0 +1,34 @@
+   Compiling siphasher v1.0.5
+   Compiling memchr v2.8.4
+   Compiling phf_shared v0.13.1
+   Compiling serde_json v1.0.157
+   Compiling thiserror v2.0.21
+   Compiling phf v0.13.1
+   Compiling htmlize v1.1.0
+   Compiling indexmap v2.15.0
+   Compiling serde v1.0.230
+   Compiling merman-model v0.12.4
+   Compiling merman-markup v0.12.4
+   Compiling merman-core-preprocess v0.12.4
+   Compiling merman-core-flow v0.12.4
+   Compiling merman-core v0.12.4
+   Compiling probe v0.0.0 (SCRATCH)
+    Finished `release` profile [optimized] target(s) in 7.77s
+        7.78 real        13.96 user         0.45 sys
+           296992768  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              255272  page reclaims
+                 103  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  31  signals received
+                 156  voluntary context switches
+                1707  involuntary context switches
+           600724625  instructions retired
+           241343606  cycles elapsed
+            17793768  peak memory footprint

@@ -1,0 +1,1531 @@
+{
+  "timing": {
+    "dagre": {
+      "raw": 50386,
+      "gzip": 17371,
+      "cold": 16.073,
+      "load": 0.941,
+      "p50": 6.752,
+      "p95": 7.532,
+      "large": 23.156,
+      "native95": null,
+      "nativeCold": null,
+      "workerdRSS": 70.422,
+      "wasmMiB": 0,
+      "nodeRSS": 251.156,
+      "stable": 12
+    },
+    "du": {
+      "raw": 641777,
+      "gzip": 222791,
+      "cold": 8.883,
+      "load": 1.094,
+      "p50": 0.526,
+      "p95": 0.594,
+      "large": 1.317,
+      "native95": 0.337,
+      "nativeCold": 2.001,
+      "workerdRSS": 67.781,
+      "wasmMiB": 1.6875,
+      "nodeRSS": 100.078,
+      "stable": 12
+    },
+    "md": {
+      "raw": 558389,
+      "gzip": 172756,
+      "cold": 17.166,
+      "load": 0.872,
+      "p50": 5.705,
+      "p95": 5.841,
+      "large": 13.774,
+      "native95": 3.701,
+      "nativeCold": 6.815,
+      "workerdRSS": 79.516,
+      "wasmMiB": 4.4375,
+      "nodeRSS": 110.813,
+      "stable": 12
+    },
+    "mini": {
+      "raw": 1270,
+      "gzip": 736,
+      "cold": 0.71,
+      "load": 0.164,
+      "p50": 0.013,
+      "p95": 0.063,
+      "large": 0.085,
+      "native95": null,
+      "nativeCold": null,
+      "workerdRSS": 38.875,
+      "wasmMiB": 0,
+      "nodeRSS": 84.609,
+      "stable": 12
+    },
+    "parse": {
+      "raw": 1128601,
+      "gzip": 403570,
+      "cold": 9.489,
+      "load": 1.38,
+      "p50": 0.449,
+      "p95": 0.516,
+      "large": 0.934,
+      "native95": 0.335,
+      "nativeCold": 4.613,
+      "workerdRSS": 64.875,
+      "wasmMiB": 2.1875,
+      "nodeRSS": 90.734,
+      "stable": 12
+    }
+  },
+  "geometry": {
+    "dagre": [
+      {
+        "id": "approval",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 4,
+        "length": 424.038,
+        "area": 98368,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 3,
+          "moved": 2,
+          "adjustedMoved": 1,
+          "median": 108,
+          "max": 108,
+          "adjustedMax": 108
+        }
+      },
+      {
+        "id": "retry",
+        "crossings": 0,
+        "bends": 5,
+        "slants": 6,
+        "length": 680.41,
+        "area": 155078,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 2,
+          "adjustedMoved": 2,
+          "median": 0,
+          "max": 11.5,
+          "adjustedMax": 11.5
+        }
+      },
+      {
+        "id": "catalog",
+        "crossings": 0,
+        "bends": 6,
+        "slants": 7,
+        "length": 819.613,
+        "area": 156752,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 5,
+          "moved": 0,
+          "adjustedMoved": 0,
+          "median": 0,
+          "max": 0,
+          "adjustedMax": 0
+        }
+      },
+      {
+        "id": "ci",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 4,
+        "length": 698.727,
+        "area": 135424,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 1,
+          "adjustedMoved": 1,
+          "median": 0,
+          "max": 108,
+          "adjustedMax": 108
+        }
+      },
+      {
+        "id": "channels",
+        "crossings": 0,
+        "bends": 5,
+        "slants": 6,
+        "length": 583.659,
+        "area": 119310,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 1,
+        "shift": {
+          "total": 3,
+          "moved": 3,
+          "adjustedMoved": 2,
+          "median": 108,
+          "max": 111.826,
+          "adjustedMax": 108.001
+        }
+      },
+      {
+        "id": "regions",
+        "crossings": 0,
+        "bends": 0,
+        "slants": 0,
+        "length": 256,
+        "area": 107568,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 0,
+          "adjustedMoved": 0,
+          "median": 0,
+          "max": 0,
+          "adjustedMax": 0
+        }
+      },
+      {
+        "id": "support",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 4,
+        "length": 810.587,
+        "area": 213112,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 1,
+        "shift": {
+          "total": 5,
+          "moved": 3,
+          "adjustedMoved": 2,
+          "median": 197,
+          "max": 197,
+          "adjustedMax": 197
+        }
+      },
+      {
+        "id": "poll",
+        "crossings": 0,
+        "bends": 2,
+        "slants": 5,
+        "length": 610.916,
+        "area": 148212.5,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 1,
+          "containment": 0
+        },
+        "ownLabel": 1,
+        "shift": {
+          "total": 4,
+          "moved": 3,
+          "adjustedMoved": 1,
+          "median": 160,
+          "max": 160,
+          "adjustedMax": 160
+        }
+      },
+      {
+        "id": "zones",
+        "crossings": 0,
+        "bends": 7,
+        "slants": 8,
+        "length": 1119.122,
+        "area": 257466,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 6,
+          "moved": 6,
+          "adjustedMoved": 4,
+          "median": 94,
+          "max": 165.421,
+          "adjustedMax": 168.238
+        }
+      },
+      {
+        "id": "incident",
+        "crossings": 1,
+        "bends": 13,
+        "slants": 16,
+        "length": 2912.63,
+        "area": 454480,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 1,
+        "shift": {
+          "total": 10,
+          "moved": 10,
+          "adjustedMoved": 7,
+          "median": 128.048,
+          "max": 130.614,
+          "adjustedMax": 128
+        }
+      },
+      {
+        "id": "mesh50",
+        "crossings": 112,
+        "bends": 79,
+        "slants": 145,
+        "length": 30860.56,
+        "area": 1365536,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 18,
+          "routeLabel": 4,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 5,
+        "shift": {
+          "total": 48,
+          "moved": 48,
+          "adjustedMoved": 47,
+          "median": 541.872,
+          "max": 1488.922,
+          "adjustedMax": 1368
+        }
+      },
+      {
+        "id": "mesh100",
+        "crossings": 298,
+        "bends": 177,
+        "slants": 334,
+        "length": 80833.812,
+        "area": 3537768,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 60,
+          "routeLabel": 9,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 11,
+        "shift": {
+          "total": 98,
+          "moved": 98,
+          "adjustedMoved": 96,
+          "median": 427.855,
+          "max": 1685.464,
+          "adjustedMax": 1282
+        }
+      }
+    ],
+    "du": [
+      {
+        "id": "approval",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 4,
+        "length": 424.038,
+        "area": 98368,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 3,
+          "moved": 2,
+          "adjustedMoved": 1,
+          "median": 108,
+          "max": 108,
+          "adjustedMax": 108
+        }
+      },
+      {
+        "id": "retry",
+        "crossings": 0,
+        "bends": 5,
+        "slants": 6,
+        "length": 680.41,
+        "area": 155078,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 2,
+          "adjustedMoved": 2,
+          "median": 0,
+          "max": 11.5,
+          "adjustedMax": 11.5
+        }
+      },
+      {
+        "id": "catalog",
+        "crossings": 0,
+        "bends": 6,
+        "slants": 7,
+        "length": 836.863,
+        "area": 155588,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 1,
+        "shift": {
+          "total": 5,
+          "moved": 0,
+          "adjustedMoved": 0,
+          "median": 0,
+          "max": 0,
+          "adjustedMax": 0
+        }
+      },
+      {
+        "id": "ci",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 4,
+        "length": 698.727,
+        "area": 135424,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 1,
+          "adjustedMoved": 1,
+          "median": 0,
+          "max": 108,
+          "adjustedMax": 108
+        }
+      },
+      {
+        "id": "channels",
+        "crossings": 0,
+        "bends": 5,
+        "slants": 6,
+        "length": 575.153,
+        "area": 101268,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 1,
+        "shift": {
+          "total": 3,
+          "moved": 3,
+          "adjustedMoved": 2,
+          "median": 108.509,
+          "max": 114.997,
+          "adjustedMax": 108
+        }
+      },
+      {
+        "id": "regions",
+        "crossings": 0,
+        "bends": 0,
+        "slants": 0,
+        "length": 256,
+        "area": 107568,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 0,
+          "adjustedMoved": 0,
+          "median": 0,
+          "max": 0,
+          "adjustedMax": 0
+        }
+      },
+      {
+        "id": "support",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 4,
+        "length": 810.587,
+        "area": 213112,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 1,
+        "shift": {
+          "total": 5,
+          "moved": 3,
+          "adjustedMoved": 2,
+          "median": 197,
+          "max": 197,
+          "adjustedMax": 197
+        }
+      },
+      {
+        "id": "poll",
+        "crossings": 0,
+        "bends": 7,
+        "slants": 6,
+        "length": 646.325,
+        "area": 148212.5,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 4,
+          "adjustedMoved": 2,
+          "median": 160,
+          "max": 180.71,
+          "adjustedMax": 180.71
+        }
+      },
+      {
+        "id": "zones",
+        "crossings": 0,
+        "bends": 7,
+        "slants": 8,
+        "length": 1119.122,
+        "area": 257466,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 6,
+          "moved": 6,
+          "adjustedMoved": 4,
+          "median": 94,
+          "max": 165.421,
+          "adjustedMax": 168.238
+        }
+      },
+      {
+        "id": "incident",
+        "crossings": 1,
+        "bends": 13,
+        "slants": 16,
+        "length": 2815.376,
+        "area": 423280,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 10,
+          "moved": 8,
+          "adjustedMoved": 2,
+          "median": 128,
+          "max": 128,
+          "adjustedMax": 128
+        }
+      },
+      {
+        "id": "mesh50",
+        "crossings": 116,
+        "bends": 79,
+        "slants": 149,
+        "length": 29175.152,
+        "area": 1343296,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 21,
+          "routeLabel": 1,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 6,
+        "shift": {
+          "total": 48,
+          "moved": 48,
+          "adjustedMoved": 47,
+          "median": 723.111,
+          "max": 2097.782,
+          "adjustedMax": 1644
+        }
+      },
+      {
+        "id": "mesh100",
+        "crossings": 292,
+        "bends": 180,
+        "slants": 338,
+        "length": 77226.142,
+        "area": 3370328,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 63,
+          "routeLabel": 8,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 8,
+        "shift": {
+          "total": 98,
+          "moved": 98,
+          "adjustedMoved": 98,
+          "median": 1000.844,
+          "max": 2867.035,
+          "adjustedMax": 2793
+        }
+      }
+    ],
+    "md": [
+      {
+        "id": "approval",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 4,
+        "length": 424.038,
+        "area": 98368,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 3,
+          "moved": 2,
+          "adjustedMoved": 1,
+          "median": 108,
+          "max": 108,
+          "adjustedMax": 108
+        }
+      },
+      {
+        "id": "retry",
+        "crossings": 0,
+        "bends": 5,
+        "slants": 6,
+        "length": 680.41,
+        "area": 155078,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 2,
+          "adjustedMoved": 2,
+          "median": 0,
+          "max": 11.5,
+          "adjustedMax": 11.5
+        }
+      },
+      {
+        "id": "catalog",
+        "crossings": 0,
+        "bends": 6,
+        "slants": 7,
+        "length": 836.863,
+        "area": 155588,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 1,
+        "shift": {
+          "total": 5,
+          "moved": 0,
+          "adjustedMoved": 0,
+          "median": 0,
+          "max": 0,
+          "adjustedMax": 0
+        }
+      },
+      {
+        "id": "ci",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 4,
+        "length": 698.727,
+        "area": 135424,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 1,
+          "adjustedMoved": 1,
+          "median": 0,
+          "max": 108,
+          "adjustedMax": 108
+        }
+      },
+      {
+        "id": "channels",
+        "crossings": 0,
+        "bends": 5,
+        "slants": 6,
+        "length": 575.153,
+        "area": 101268,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 1,
+        "shift": {
+          "total": 3,
+          "moved": 3,
+          "adjustedMoved": 2,
+          "median": 108.509,
+          "max": 114.997,
+          "adjustedMax": 108
+        }
+      },
+      {
+        "id": "regions",
+        "crossings": 0,
+        "bends": 0,
+        "slants": 0,
+        "length": 256,
+        "area": 107568,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 0,
+          "adjustedMoved": 0,
+          "median": 0,
+          "max": 0,
+          "adjustedMax": 0
+        }
+      },
+      {
+        "id": "support",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 4,
+        "length": 810.587,
+        "area": 213112,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 1,
+        "shift": {
+          "total": 5,
+          "moved": 3,
+          "adjustedMoved": 2,
+          "median": 197,
+          "max": 197,
+          "adjustedMax": 197
+        }
+      },
+      {
+        "id": "poll",
+        "crossings": 0,
+        "bends": 7,
+        "slants": 6,
+        "length": 646.325,
+        "area": 148212.5,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 4,
+          "adjustedMoved": 2,
+          "median": 160,
+          "max": 180.71,
+          "adjustedMax": 180.71
+        }
+      },
+      {
+        "id": "zones",
+        "crossings": 0,
+        "bends": 7,
+        "slants": 8,
+        "length": 1119.122,
+        "area": 257466,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 6,
+          "moved": 6,
+          "adjustedMoved": 4,
+          "median": 94,
+          "max": 165.421,
+          "adjustedMax": 168.238
+        }
+      },
+      {
+        "id": "incident",
+        "crossings": 1,
+        "bends": 13,
+        "slants": 16,
+        "length": 2815.376,
+        "area": 423280,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 10,
+          "moved": 8,
+          "adjustedMoved": 2,
+          "median": 128,
+          "max": 128,
+          "adjustedMax": 128
+        }
+      },
+      {
+        "id": "mesh50",
+        "crossings": 116,
+        "bends": 79,
+        "slants": 149,
+        "length": 29175.152,
+        "area": 1343296,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 21,
+          "routeLabel": 1,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 6,
+        "shift": {
+          "total": 48,
+          "moved": 48,
+          "adjustedMoved": 47,
+          "median": 723.111,
+          "max": 2097.782,
+          "adjustedMax": 1644
+        }
+      },
+      {
+        "id": "mesh100",
+        "crossings": 292,
+        "bends": 180,
+        "slants": 338,
+        "length": 77226.142,
+        "area": 3370328,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 63,
+          "routeLabel": 8,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 8,
+        "shift": {
+          "total": 98,
+          "moved": 98,
+          "adjustedMoved": 98,
+          "median": 1000.844,
+          "max": 2867.035,
+          "adjustedMax": 2793
+        }
+      }
+    ],
+    "elk": [
+      {
+        "id": "approval",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 0,
+        "length": 669.344,
+        "area": 118423.875,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 3,
+          "moved": 2,
+          "adjustedMoved": 1,
+          "median": 108,
+          "max": 108,
+          "adjustedMax": 108
+        }
+      },
+      {
+        "id": "retry",
+        "crossings": 0,
+        "bends": 6,
+        "slants": 0,
+        "length": 954,
+        "area": 138272,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 4,
+          "adjustedMoved": 2,
+          "median": 108,
+          "max": 122.119,
+          "adjustedMax": 57
+        }
+      },
+      {
+        "id": "catalog",
+        "crossings": 0,
+        "bends": 10,
+        "slants": 0,
+        "length": 1334,
+        "area": 146132,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 5,
+          "moved": 5,
+          "adjustedMoved": 4,
+          "median": 93,
+          "max": 152,
+          "adjustedMax": 77
+        }
+      },
+      {
+        "id": "ci",
+        "crossings": 0,
+        "bends": 8,
+        "slants": 0,
+        "length": 1008,
+        "area": 135424,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 3,
+          "adjustedMoved": 3,
+          "median": 77,
+          "max": 108,
+          "adjustedMax": 108
+        }
+      },
+      {
+        "id": "channels",
+        "crossings": 0,
+        "bends": 8,
+        "slants": 0,
+        "length": 940,
+        "area": 110288,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 3,
+          "moved": 3,
+          "adjustedMoved": 2,
+          "median": 110,
+          "max": 154.156,
+          "adjustedMax": 110
+        }
+      },
+      {
+        "id": "regions",
+        "crossings": 0,
+        "bends": 0,
+        "slants": 0,
+        "length": 256,
+        "area": 79520,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 3,
+          "adjustedMoved": 1,
+          "median": 54,
+          "max": 54,
+          "adjustedMax": 54
+        }
+      },
+      {
+        "id": "support",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 0,
+        "length": 1012.656,
+        "area": 218018.828,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 5,
+          "moved": 3,
+          "adjustedMoved": 2,
+          "median": 160,
+          "max": 160,
+          "adjustedMax": 160
+        }
+      },
+      {
+        "id": "poll",
+        "crossings": 0,
+        "bends": 4,
+        "slants": 0,
+        "length": 683.328,
+        "area": 120171.016,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 4,
+          "moved": 4,
+          "adjustedMoved": 2,
+          "median": 160,
+          "max": 180.71,
+          "adjustedMax": 180.71
+        }
+      },
+      {
+        "id": "zones",
+        "crossings": 0,
+        "bends": 6,
+        "slants": 0,
+        "length": 1515.984,
+        "area": 256326,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 6,
+          "moved": 6,
+          "adjustedMoved": 4,
+          "median": 160.582,
+          "max": 232.725,
+          "adjustedMax": 247.672
+        }
+      },
+      {
+        "id": "incident",
+        "crossings": 0,
+        "bends": 16,
+        "slants": 0,
+        "length": 3340,
+        "area": 454328,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 10,
+          "moved": 0,
+          "adjustedMoved": 0,
+          "median": 0,
+          "max": 0,
+          "adjustedMax": 0
+        }
+      },
+      {
+        "id": "mesh50",
+        "crossings": 98,
+        "bends": 120,
+        "slants": 0,
+        "length": 45855.25,
+        "area": 3273161.063,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 48,
+          "moved": 48,
+          "adjustedMoved": 48,
+          "median": 1007.304,
+          "max": 2319.758,
+          "adjustedMax": 2776.288
+        }
+      },
+      {
+        "id": "mesh100",
+        "crossings": 277,
+        "bends": 284,
+        "slants": 0,
+        "length": 129062.047,
+        "area": 15773067.188,
+        "bad": {
+          "missing": 0,
+          "overlap": 0,
+          "labelCollision": 0,
+          "routeBox": 0,
+          "routeLabel": 0,
+          "shared": 0,
+          "detached": 0,
+          "containment": 0
+        },
+        "ownLabel": 0,
+        "shift": {
+          "total": 98,
+          "moved": 98,
+          "adjustedMoved": 98,
+          "median": 870.23,
+          "max": 2400.083,
+          "adjustedMax": 2333.213
+        }
+      }
+    ]
+  },
+  "semantics": [
+    {
+      "id": "approval",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    },
+    {
+      "id": "retry",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    },
+    {
+      "id": "catalog",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    },
+    {
+      "id": "ci",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    },
+    {
+      "id": "channels",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    },
+    {
+      "id": "regions",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    },
+    {
+      "id": "support",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    },
+    {
+      "id": "poll",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    },
+    {
+      "id": "zones",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    },
+    {
+      "id": "incident",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    },
+    {
+      "id": "mesh50",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    },
+    {
+      "id": "mesh100",
+      "upstream": true,
+      "reparse": true,
+      "mini": true,
+      "lean": true
+    }
+  ],
+  "variants": [
+    {
+      "source": "flowchart LR\nA[Client] --> B[Server] --> C[DB]",
+      "upstream": true,
+      "mini": "Unsupported statement at line 2",
+      "lean": true,
+      "replay": true
+    },
+    {
+      "source": "graph TD\nA -->|yes| B",
+      "upstream": true,
+      "mini": "Unsupported statement at line 1",
+      "lean": true,
+      "replay": true
+    },
+    {
+      "source": "flowchart TB\nn0[\"A\"]\nn1[\"B\"]\nn0 -- ready --> n1",
+      "upstream": true,
+      "mini": "Unsupported statement at line 4",
+      "lean": true,
+      "replay": true
+    },
+    {
+      "source": "flowchart LR\nn0[\"Web\"]\nstyle n0 fill:#eee",
+      "upstream": true,
+      "mini": "Unsupported statement at line 3",
+      "lean": true,
+      "replay": true
+    },
+    {
+      "source": "flowchart LR\nn0[\"Web\"]\nclick n0 callback",
+      "upstream": true,
+      "mini": "Unsupported statement at line 3",
+      "lean": "source capability `links` is not compiled into this artifact",
+      "replay": true
+    },
+    {
+      "source": "flowchart LR\nn0[\"<b>Web</b>\"]",
+      "upstream": true,
+      "mini": "Unsupported statement at line 2",
+      "lean": "source capability `rich-html` is not compiled into this artifact",
+      "replay": true
+    },
+    {
+      "source": "flowchart TB\nn0[\"Start\"]\nn0 -->",
+      "upstream": "Error: Parse error on line 4:\n...n0[\"Start\"]n0 -->\n--------------------^\nExpecting 'AMP', 'COLON', 'PIPE', 'TESTSTR', 'DOWN', 'DEFAULT', 'NUM', 'COMMA', 'NODE_STRING', 'BRKT', 'MINUS', 'MULT', 'UNICODE_TEXT', got 'EOF'",
+      "mini": "Unsupported statement at line 3",
+      "lean": "Diagram parse error (flowchart-v2): unexpected end of input; expected node identifier, edge label",
+      "replay": true
+    }
+  ],
+  "controls": {
+    "overlap": true,
+    "missing": true,
+    "label": true,
+    "proper": true,
+    "vertex": true,
+    "touch": true,
+    "shared": true
+  }
+}

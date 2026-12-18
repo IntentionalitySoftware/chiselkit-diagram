@@ -1,0 +1,67 @@
+probe v0.0.0 [parse]
+├── merman-core v0.12.4 [lean-flowchart]
+│   ├── merman-core-flow v0.12.4 [css-styles,lean-flowchart]
+│   │   ├── indexmap v2.15.0 [default,serde,std]
+│   │   │   ├── equivalent v1.0.3 []
+│   │   │   ├── hashbrown v0.17.2 []
+│   │   │   └── serde_core v1.0.230 [result,std]
+│   │   ├── merman-core-preprocess v0.12.4 [default,grid-config,mermaid-unicode]
+│   │   │   ├── merman-model v0.12.4 [diagram-flowchart,html-entities]
+│   │   │   │   ├── htmlize v1.1.0 [_unescape_either,default,entities,unescape]
+│   │   │   │   │   ├── memchr v2.8.4 [alloc,default,std]
+│   │   │   │   │   ├── pastey v0.1.1 (proc-macro) []
+│   │   │   │   │   └── phf v0.13.1 []
+│   │   │   │   │       └── phf_shared v0.13.1 []
+│   │   │   │   │           └── siphasher v1.0.5 [default,std]
+│   │   │   │   │   [build-dependencies]
+│   │   │   │   │   ├── phf v0.13.1 []
+│   │   │   │   │   │   └── phf_shared v0.13.1 [default,std]
+│   │   │   │   │   │       └── siphasher v1.0.5 [default,std]
+│   │   │   │   │   ├── phf_codegen v0.13.1 []
+│   │   │   │   │   │   ├── phf_generator v0.13.1 []
+│   │   │   │   │   │   │   ├── fastrand v2.5.0 []
+│   │   │   │   │   │   │   └── phf_shared v0.13.1 [default,std] (*)
+│   │   │   │   │   │   └── phf_shared v0.13.1 [default,std] (*)
+│   │   │   │   │   └── serde_json v1.0.157 [default,std]
+│   │   │   │   │       ├── itoa v1.0.19 []
+│   │   │   │   │       ├── memchr v2.8.4 [alloc,std]
+│   │   │   │   │       ├── serde_core v1.0.230 [std]
+│   │   │   │   │       └── zmij v1.0.23 []
+│   │   │   │   ├── indexmap v2.15.0 [default,serde,std] (*)
+│   │   │   │   ├── rustc-hash v2.1.5 [default,std]
+│   │   │   │   ├── serde v1.0.230 [default,derive,serde_derive,std]
+│   │   │   │   │   ├── serde_core v1.0.230 [result,std]
+│   │   │   │   │   └── serde_derive v1.0.230 (proc-macro) [default]
+│   │   │   │   │       ├── proc-macro2 v1.0.107 [default,proc-macro]
+│   │   │   │   │       │   └── unicode-ident v1.0.27 []
+│   │   │   │   │       ├── quote v1.0.47 [default,proc-macro]
+│   │   │   │   │       │   └── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │   │   │       └── syn v3.0.10 [clone-impls,default,derive,parsing,printing,proc-macro]
+│   │   │   │   │           ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │   │   │           ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │   │   │           └── unicode-ident v1.0.27 []
+│   │   │   │   ├── serde_json v1.0.157 [default,float_roundtrip,std]
+│   │   │   │   │   ├── itoa v1.0.19 []
+│   │   │   │   │   ├── memchr v2.8.4 [alloc,default,std]
+│   │   │   │   │   ├── serde_core v1.0.230 [result,std]
+│   │   │   │   │   └── zmij v1.0.23 []
+│   │   │   │   └── thiserror v2.0.21 [default,std]
+│   │   │   │       └── thiserror-impl v2.0.21 (proc-macro) []
+│   │   │   │           ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │   │           ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │   │           └── syn v3.0.10 [clone-impls,default,derive,parsing,printing,proc-macro] (*)
+│   │   │   └── serde_json v1.0.157 [default,float_roundtrip,std] (*)
+│   │   ├── merman-markup v0.12.4 [plain-text]
+│   │   │   └── merman-model v0.12.4 [diagram-flowchart,html-entities] (*)
+│   │   ├── merman-model v0.12.4 [diagram-flowchart,html-entities] (*)
+│   │   ├── rustc-hash v2.1.5 [default,std]
+│   │   ├── serde_json v1.0.157 [default,float_roundtrip,std] (*)
+│   │   └── thiserror v2.0.21 [default,std] (*)
+│   ├── merman-core-preprocess v0.12.4 [default,grid-config,mermaid-unicode] (*)
+│   ├── merman-markup v0.12.4 [plain-text] (*)
+│   ├── merman-model v0.12.4 [diagram-flowchart,html-entities] (*)
+│   ├── serde v1.0.230 [default,derive,serde_derive,std] (*)
+│   ├── serde_json v1.0.157 [default,float_roundtrip,std] (*)
+│   └── thiserror v2.0.21 [default,std] (*)
+├── merman-model v0.12.4 [diagram-flowchart,html-entities] (*)
+└── serde_json v1.0.157 [default,float_roundtrip,std] (*)

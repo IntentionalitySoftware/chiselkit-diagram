@@ -1,0 +1,13 @@
+probe v0.0.0 [du]
+├── dugong v0.12.4 []
+│   ├── dugong-graphlib v0.12.4 [default]
+│   │   ├── hashbrown v0.17.2 [equivalent]
+│   │   │   └── equivalent v1.0.3 []
+│   │   └── rustc-hash v2.1.5 [default,std]
+│   └── rustc-hash v2.1.5 [default,std]
+├── dugong-graphlib v0.12.4 [default] (*)
+└── serde_json v1.0.157 [default,std]
+    ├── itoa v1.0.19 []
+    ├── memchr v2.8.4 [alloc,std]
+    ├── serde_core v1.0.230 [std]
+    └── zmij v1.0.23 []

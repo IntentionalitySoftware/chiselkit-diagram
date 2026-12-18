@@ -1,0 +1,21 @@
+workerd/server/server/run.rs:1102: debug: [ TEST ] test
+PROBE{"result":[true,true,true,true,true,true,true,true,true,true,true,true],"repeat":[true,true,true,true,true,true,true,true,true,true]}
+workerd/server/server/run.rs:1109: debug: [ PASS ] test (123.111583ms)
+        0.14 real         0.19 user         0.02 sys
+            73842688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4670  page reclaims
+                  95  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 632  involuntary context switches
+          2867843572  instructions retired
+           848016347  cycles elapsed
+            36897536  peak memory footprint

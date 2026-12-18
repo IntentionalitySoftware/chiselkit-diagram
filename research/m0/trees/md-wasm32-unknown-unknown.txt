@@ -1,0 +1,45 @@
+probe v0.0.0 [md]
+├── mermaid-dagre v0.1.5 []
+│   ├── ahash v0.8.17 [default,getrandom,runtime-rng,std]
+│   │   ├── cfg-if v1.0.5 []
+│   │   ├── getrandom v0.4.4 [wasm_js]
+│   │   │   ├── cfg-if v1.0.5 []
+│   │   │   └── wasm-bindgen v0.2.130 []
+│   │   │       ├── cfg-if v1.0.5 []
+│   │   │       ├── wasm-bindgen-macro v0.2.130 (proc-macro) []
+│   │   │       │   ├── quote v1.0.47 [default,proc-macro]
+│   │   │       │   │   └── proc-macro2 v1.0.107 [default,proc-macro]
+│   │   │       │   │       └── unicode-ident v1.0.27 []
+│   │   │       │   └── wasm-bindgen-macro-support v0.2.130 []
+│   │   │       │       ├── bumpalo v3.20.4 [default]
+│   │   │       │       ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │       │       ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │       │       ├── syn v3.0.10 [clone-impls,default,derive,extra-traits,full,parsing,printing,proc-macro,visit,visit-mut]
+│   │   │       │       │   ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │   │       │       │   ├── quote v1.0.47 [default,proc-macro] (*)
+│   │   │       │       │   └── unicode-ident v1.0.27 []
+│   │   │       │       └── wasm-bindgen-shared v0.2.130 []
+│   │   │       │           └── unicode-ident v1.0.27 []
+│   │   │       └── wasm-bindgen-shared v0.2.130 []
+│   │   │           └── unicode-ident v1.0.27 []
+│   │   │       [build-dependencies]
+│   │   │       └── rustversion v1.0.23 (proc-macro) []
+│   │   ├── once_cell v1.21.4 [alloc,race]
+│   │   └── zerocopy v0.8.66 [simd]
+│   │   [build-dependencies]
+│   │   └── version_check v0.9.5 []
+│   ├── indexmap v2.15.0 [default,std]
+│   │   ├── equivalent v1.0.3 []
+│   │   └── hashbrown v0.17.2 []
+│   ├── serde v1.0.230 [default,derive,serde_derive,std]
+│   │   ├── serde_core v1.0.230 [result,std]
+│   │   └── serde_derive v1.0.230 (proc-macro) [default]
+│   │       ├── proc-macro2 v1.0.107 [default,proc-macro] (*)
+│   │       ├── quote v1.0.47 [default,proc-macro] (*)
+│   │       └── syn v3.0.10 [clone-impls,default,derive,extra-traits,full,parsing,printing,proc-macro,visit,visit-mut] (*)
+│   └── serde_json v1.0.157 [default,std]
+│       ├── itoa v1.0.19 []
+│       ├── memchr v2.8.4 [alloc,std]
+│       ├── serde_core v1.0.230 [result,std]
+│       └── zmij v1.0.23 []
+└── serde_json v1.0.157 [default,std] (*)

@@ -1,0 +1,34 @@
+# M0 follow-up · routing and Cloudflare capacity
+
+**No-go for a collision-free guarantee or published hosted capacity.** One Durable Object per diagram gives separate state and serialization, **not** 128 MB of reserved memory per diagram. Keep the TS host and Rust/Dugong placement hypothesis. Do not start M1 or staging on this evidence. [Visual comparisons](../research/m0/routing/routing.html) · [Per-case results](../research/m0/routing/quality.json) · [Reproduction](../research/m0/routing/README.md)
+
+### Measured locally
+
+Unchanged Rust/Dugong 0.12.4 WASM behind TS; the new bounded router **is a TS feasibility probe**, not a Rust implementation. Ordered side ports, diamond clipping, orthogonal lanes, loop detours, reserved exit space and label slots; independent rectangle, intersection, endpoint and arrow checks. All 12 prior placements matched. Eighteen additional invented service and workflow graphs, all 30 repeated with reversed property order, then split one edge through Review and repeat. All 60 proposals replayed exactly. Eight injected failures detected. No font or pixel-fidelity guarantee.
+
+| Gate | 30 originals | 30 splits |
+|---|---:|---:|
+| Geometry accepted | 26 | 26 |
+| Additional per-case crossing failures | 5 | 4 |
+| Both per-case gates passed | 21 | 22 |
+| Flat crossings: raw / proposal / ELK | 416 / 525 / 377 | 459 / 575 / 396 |
+
+Only **19/30** passed both before and after. All ten simple originals had zero crossings, not all valid geometry. Four grouped cases excluded from aggregate ELK comparison. Proposed totals (including rejected traces) miss ≤110% and several cases miss ELK + 1. Splitting one edge moved 343/388 unrelated boxes, 297 after translation adjustment. Even the passing 49/66 graph moved all 47 unrelated nodes. Placement stability is a separate problem.
+
+Originals, including failed traces: raw → proposed unrelated-box penetrations **85 → 0**, other-label hits **10 → 3**, own-label hits **30 → 2**, detached ends **21 → 0**, arrow warnings **90 → 0**, shared runs **0 → 12**. No sibling overlaps, header or label-box collisions. No failed trace is counted as accepted. First failure in corpus order: the 7-node support escalation’s long label straddled its own route; the upload validator hit the same problem. The two dense meshes had shared channels. Another five originals met geometry checks but not crossing caps, including incident response (2 vs 0). Orthogonal conversion alone made the total crossing problem worse.
+
+**Indicative Node observations, not service SLOs.** Short serial probe on M4, including copies, route, validation when reached and diagnostic JSON. After one discarded call, 25 samples each: 5/5 approval succeeded (median 0.21 ms); 50/80 and 100/180 **refused** (median 8.46 and 37.42 ms; 50/80 p95 15.84 ms). The 8M comparison budget stopped 250/450, 500/900, 1,000/1,800 and tangled 500/980 after 229, 192, 129 and 204 edges, respectively. Three timed attempts each; median rejection times ~30, 74, 102 and 70 ms. Node process-wide cumulative RSS reached 263 MiB, retained WASM 7.1 MiB. Concurrent VM activity was evident by the final run; repeat timings under quiet conditions. Not enough evidence for even a small graph-size-only promise.
+
+### What Cloudflare documents
+
+Checked 16 Dec 2026 UTC. Reconfirmed the ChiselKit Standard: portable TS Brain, separate private Worker script per app, SQLite DO per artifact, typed bounded failures, transaction + sync, measured limits and trap recycling.
+
+- [Workers limits](https://developers.cloudflare.com/workers/platform/limits/#memory): **128 MB per V8 isolate**, including JS and WASM, shared by concurrent invocations. [DO memory](https://developers.cloudflare.com/durable-objects/reference/in-memory-state/) explicitly permits multiple instances in one isolate and shared module globals. A script is code, not a single permanent isolate. [DO metrics](https://developers.cloudflare.com/durable-objects/observability/metrics-and-analytics/) measure sampled isolate memory even filtered by object ID. Keep tenant state on the object, not global; bound shared synchronous scratch and discard trapped instances.
+- [SQLite DO limits](https://developers.cloudflare.com/durable-objects/platform/limits/): 1 GB storage per object Free, 10 GB Paid, 8 MB row/string/BLOB, not heap. Single-threaded object, soft 1,000 requests/s guidance, workload-dependent. Default 30 s active CPU per invocation, configurable up to 5 min; I/O waits excluded. Footnote explicitly resets available CPU on incoming HTTP requests/WebSocket messages; do not assume each internal function or SQL operation grants another budget. RPC/HTTP wall time while connected is distinct from CPU. [Lifecycle](https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/): hibernation/eviction can discard in-memory state; rehydrate from storage.
+- [Private service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/#limits) avoid public endpoints, count against subrequests and the 32 Worker-invocation ceiling, not simultaneous connection limits. [RPC](https://developers.cloudflare.com/workers/runtime-apis/rpc/#limitations) caps serialized messages at 32 MiB. [Worker limits](https://developers.cloudflare.com/workers/platform/limits/) list 50/10,000 Free/Paid subrequests, 10 ms Free Worker HTTP CPU vs Paid default 30 s, 64 MiB **uncompressed** bundle and 1 s global startup. [WASM](https://developers.cloudflare.com/workers/runtime-apis/webassembly/) is single-threaded; the 641,777-byte placement module is only one component.
+
+### Capacity not yet measured
+
+The local workerd harness is **prepared and syntax checked, not executed**. The mini entered elevated pressure (`kern.memorystatus_vm_pressure_level=2` repeatedly, concurrent VM up to ~368% CPU). Per coordination instructions I deferred all further load, including browser QA. HTML statically checked for 24 diagrams and 16 controls. Original placement-only workerd results do not answer this question.
+
+Remaining local tests: caller → private WorkerEntrypoint → SQLite DO with actual routed edits, one busy vs six retained objects, serial and burst, warm and post-restart receipt retry, rehydration and isolation assertions, refused edits leaving no rows, module reuse, JS + WASM growth, process CPU/RSS vs wall time. Embedded fixtures, ASCII state and compact receipts omit Brain, auth, full journal replay, chunking, migration, network and actual production concurrency. Staging is **not** the only gap. Resume only on a clear mini. Then address label reservation and channel conflicts before any approval request for real staging. Stop on pressure, misrouting, invalid accepted geometry, cross-artifact state, refusal writes or unbounded growth. Only staging can establish deployed isolate headroom, eviction and queue behavior under real traffic.

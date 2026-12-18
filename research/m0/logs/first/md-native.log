@@ -1,0 +1,38 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.230
+   Compiling version_check v0.9.5
+   Compiling zerocopy v0.8.66
+   Compiling getrandom v0.4.4
+   Compiling ahash v0.8.17
+   Compiling syn v3.0.10
+   Compiling cfg-if v1.0.5
+   Compiling serde v1.0.230
+   Compiling serde_derive v1.0.230
+   Compiling hashbrown v0.17.2
+   Compiling once_cell v1.21.4
+   Compiling serde_json v1.0.157
+   Compiling indexmap v2.15.0
+   Compiling mermaid-dagre v0.1.5
+   Compiling probe v0.0.0 (SCRATCH)
+    Finished `release` profile [optimized] target(s) in 7.39s
+        7.40 real        11.88 user         0.95 sys
+           448987136  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              501363  page reclaims
+                1458  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  43  signals received
+                 258  voluntary context switches
+                7299  involuntary context switches
+           744272878  instructions retired
+           319046635  cycles elapsed
+            16974544  peak memory footprint
