@@ -89,13 +89,15 @@ Measured on M0's 30 frozen graphs with M0's own scene checker, splitting one edg
 
 | | M0 probe | M1 engine |
 |---|---:|---:|
-| Clean and within the crossing cap, before and after | 19 of 30 | **29 of 30** |
+| Clean and within the crossing cap, before and after | 19 of 30 | **30 of 30** |
 | Unrelated boxes moved | 343 of 388 | **0** |
 | Unrelated lines rerouted | 535 of 578 | **0** |
 
+The M1 engine spaces its first layout more widely than M0 did, to leave room for later steps. At M0's spacing it scored 29 and still moved nothing unrelated.
+
 Across 4,202 attempted edits of twelve kinds and in random sequences, 4,194 applied, none produced a collision, and every one undid exactly. The other eight were refused, all in one diagram whose groups are packed too tightly to grow. Native and WebAssembly responses were byte-identical.
 
-The main limits: 120 nodes and 250 edges, up to about 1.7 seconds for the slowest edits on dense graphs, and crossings that build up over many edits until you ask for a relayout. [Full results and limits](docs/m1-incremental-editing.md).
+The main limits: 120 nodes and 250 edges, about 1.7 seconds for the first layout of a dense graph, and crossings that build up over many edits until you ask for a relayout. [Full results and limits](docs/m1-incremental-editing.md).
 
 ## What M0 found
 

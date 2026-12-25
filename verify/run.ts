@@ -141,11 +141,26 @@ async function adopted() {
   return { ...t, rows }
 }
 
+/** Free space from box a to box b along the reading direction; negative when they overlap in it or b comes first. */
+function ahead(d: string, a: any, b: any) {
+  const [k, size] = d === "TB" || d === "BT" ? ["y", "height"] : ["x", "width"]
+  return (d === "TB" || d === "LR" ? 1 : -1) * (b[k] - a[k]) - (a[size] + b[size]) / 2
+}
+
+/** Splits every edge. On edges that ran forward, also counts where the step landed in reading order. */
 async function everySplit(list: any[]) {
-  const out: Record<string, Tally> = {}
+  const out: Record<string, Tally & { inOrder: number; beside: number; against: number }> = {}
   for (const c of list) {
-    const doc = await create(c), t = (out[c.id] = tally())
-    for (const e of c.edges) await tryEdit(t, c.id, doc, review(e.id))
+    const doc = await create(c), t = (out[c.id] = { ...tally(), inOrder: 0, beside: 0, against: 0 })
+    for (const e of c.edges) {
+      const next = (await tryEdit(t, c.id, doc, review(e.id)))?.document
+      const at = (d: any, id: string) => d.scene.nodes.find((n: any) => n.id === id)
+      if (!next || ahead(c.dir, at(doc, e.a), at(doc, e.b)) < 0) continue
+      const [a, step, b] = [e.a, "review", e.b].map((id) => at(next, id))
+      if (ahead(c.dir, a, step) >= 0 && ahead(c.dir, step, b) >= 0) t.inOrder++
+      else if (ahead(c.dir, step, a) >= 0 || ahead(c.dir, b, step) >= 0) t.against++
+      else t.beside++
+    }
   }
   return out
 }

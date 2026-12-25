@@ -4,7 +4,7 @@
 use crate::board::{Board, Grid, PITCH};
 use crate::check::{self, Violation, crossings};
 use crate::geom::{Frame, PX, Rect, Unit, enters, length};
-use crate::model::{Graph, Route, Scene, metrics};
+use crate::model::{Direction, Graph, Route, Scene, metrics};
 use crate::place::{Placer, Spacing};
 use crate::route::{BEND, CROSSING, Plan, Router, conflict};
 
@@ -438,7 +438,13 @@ pub fn fresh(graph: &Graph, placer: &dyn Placer) -> Result<Scene, Refusal> {
         edges: vec![],
         faults: vec![],
     };
-    for (nodes, ranks) in [(40, 64), (56, 96), (80, 144)] {
+    // Room between ranks for one more box of the usual size, so that a step
+    // inserted later fits in reading order without moving anything.
+    let ranks = match graph.direction {
+        Direction::TopBottom | Direction::BottomTop => 104,
+        Direction::LeftRight | Direction::RightLeft => 144,
+    };
+    for (nodes, ranks) in [(40, ranks), (56, ranks + 32), (80, ranks + 64)] {
         let Some(p) = placer.place(
             graph,
             Spacing {
