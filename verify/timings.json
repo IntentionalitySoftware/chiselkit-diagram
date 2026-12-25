@@ -1,0 +1,599 @@
+{
+ "machine": "AMD EPYC, linux x64, Node v24.22.3",
+ "unit": "ms",
+ "module": {
+  "bytes": 942519,
+  "gzip": 341008,
+  "imports": 0
+ },
+ "rows": [
+  {
+   "id": "approval",
+   "nodes": 5,
+   "edges": 5,
+   "create": {
+    "median": 1.11,
+    "p95": 1.92
+   },
+   "split": {
+    "median": 3.37,
+    "p95": 14.37,
+    "max": 14.37
+   },
+   "removeEdge": {
+    "median": 0.72,
+    "p95": 1.43
+   },
+   "memoryMiB": 2.4
+  },
+  {
+   "id": "retry",
+   "nodes": 6,
+   "edges": 6,
+   "create": {
+    "median": 1.58,
+    "p95": 2.06
+   },
+   "split": {
+    "median": 2.09,
+    "p95": 149.92,
+    "max": 149.92
+   },
+   "removeEdge": {
+    "median": 0.75,
+    "p95": 0.82
+   },
+   "memoryMiB": 2.9
+  },
+  {
+   "id": "catalog",
+   "nodes": 7,
+   "edges": 8,
+   "create": {
+    "median": 1.54,
+    "p95": 1.6
+   },
+   "split": {
+    "median": 2.56,
+    "p95": 85.48,
+    "max": 85.48
+   },
+   "removeEdge": {
+    "median": 0.83,
+    "p95": 0.9
+   },
+   "memoryMiB": 2.5
+  },
+  {
+   "id": "ci",
+   "nodes": 6,
+   "edges": 7,
+   "create": {
+    "median": 1.31,
+    "p95": 1.38
+   },
+   "split": {
+    "median": 2.31,
+    "p95": 19.85,
+    "max": 19.85
+   },
+   "removeEdge": {
+    "median": 0.67,
+    "p95": 0.89
+   },
+   "memoryMiB": 2.3
+  },
+  {
+   "id": "channels",
+   "nodes": 5,
+   "edges": 6,
+   "create": {
+    "median": 1.06,
+    "p95": 1.12
+   },
+   "split": {
+    "median": 2.01,
+    "p95": 59.42,
+    "max": 59.42
+   },
+   "removeEdge": {
+    "median": 0.66,
+    "p95": 0.72
+   },
+   "memoryMiB": 2.5
+  },
+  {
+   "id": "regions",
+   "nodes": 6,
+   "edges": 4,
+   "create": {
+    "median": 0.81,
+    "p95": 1.32
+   },
+   "split": {
+    "median": 1.64,
+    "p95": 2.07,
+    "max": 2.07
+   },
+   "removeEdge": {
+    "median": 0.54,
+    "p95": 0.63
+   },
+   "memoryMiB": 2.1
+  },
+  {
+   "id": "support",
+   "nodes": 7,
+   "edges": 7,
+   "create": {
+    "median": 1.18,
+    "p95": 1.28
+   },
+   "split": {
+    "median": 4.39,
+    "p95": 138.69,
+    "max": 138.69
+   },
+   "removeEdge": {
+    "median": 0.73,
+    "p95": 0.76
+   },
+   "memoryMiB": 3.9
+  },
+  {
+   "id": "poll",
+   "nodes": 6,
+   "edges": 6,
+   "create": {
+    "median": 0.78,
+    "p95": 0.83
+   },
+   "split": {
+    "median": 3.56,
+    "p95": 117.79,
+    "max": 117.79
+   },
+   "removeEdge": {
+    "median": 0.67,
+    "p95": 0.99
+   },
+   "memoryMiB": 2.8
+  },
+  {
+   "id": "zones",
+   "nodes": 8,
+   "edges": 8,
+   "create": {
+    "median": 1.45,
+    "p95": 1.93
+   },
+   "split": {
+    "median": 3.32,
+    "p95": 139.97,
+    "max": 139.97
+   },
+   "removeEdge": {
+    "median": 0.8,
+    "p95": 0.93
+   },
+   "memoryMiB": 3
+  },
+  {
+   "id": "incident",
+   "nodes": 12,
+   "edges": 15,
+   "create": {
+    "median": 13.93,
+    "p95": 15.53
+   },
+   "split": {
+    "median": 3.39,
+    "p95": 143.22,
+    "max": 143.22
+   },
+   "removeEdge": {
+    "median": 0.98,
+    "p95": 1.39
+   },
+   "memoryMiB": 3.5
+  },
+  {
+   "id": "mesh50",
+   "nodes": 50,
+   "edges": 80,
+   "create": {
+    "median": 1652.18,
+    "p95": 1933.61
+   },
+   "split": {
+    "median": 70.43,
+    "p95": 252.88,
+    "max": 298.58
+   },
+   "removeEdge": {
+    "median": 5.91,
+    "p95": 6.01
+   },
+   "memoryMiB": 6.7
+  },
+  {
+   "id": "mesh100",
+   "nodes": 100,
+   "edges": 180,
+   "create": {
+    "median": 1681.99,
+    "p95": 1844.28
+   },
+   "split": {
+    "median": 69.08,
+    "p95": 183.34,
+    "max": 234.38
+   },
+   "removeEdge": {
+    "median": 17.2,
+    "p95": 18.88
+   },
+   "memoryMiB": 11.9
+  },
+  {
+   "id": "identity",
+   "nodes": 5,
+   "edges": 4,
+   "create": {
+    "median": 0.29,
+    "p95": 0.37
+   },
+   "split": {
+    "median": 1.32,
+    "p95": 219.22,
+    "max": 219.22
+   },
+   "removeEdge": {
+    "median": 0.37,
+    "p95": 0.45
+   },
+   "memoryMiB": 2.4
+  },
+  {
+   "id": "invoice",
+   "nodes": 6,
+   "edges": 6,
+   "create": {
+    "median": 0.74,
+    "p95": 0.9
+   },
+   "split": {
+    "median": 1.56,
+    "p95": 13.51,
+    "max": 13.51
+   },
+   "removeEdge": {
+    "median": 0.45,
+    "p95": 0.55
+   },
+   "memoryMiB": 2.7
+  },
+  {
+   "id": "images",
+   "nodes": 6,
+   "edges": 7,
+   "create": {
+    "median": 0.78,
+    "p95": 0.86
+   },
+   "split": {
+    "median": 1.88,
+    "p95": 20.57,
+    "max": 20.57
+   },
+   "removeEdge": {
+    "median": 0.52,
+    "p95": 0.62
+   },
+   "memoryMiB": 2.3
+  },
+  {
+   "id": "vacation",
+   "nodes": 7,
+   "edges": 7,
+   "create": {
+    "median": 0.68,
+    "p95": 0.82
+   },
+   "split": {
+    "median": 1.98,
+    "p95": 16.07,
+    "max": 16.07
+   },
+   "removeEdge": {
+    "median": 0.48,
+    "p95": 0.64
+   },
+   "memoryMiB": 2.7
+  },
+  {
+   "id": "shipment",
+   "nodes": 6,
+   "edges": 6,
+   "create": {
+    "median": 0.55,
+    "p95": 0.61
+   },
+   "split": {
+    "median": 1.32,
+    "p95": 63.2,
+    "max": 63.2
+   },
+   "removeEdge": {
+    "median": 0.42,
+    "p95": 0.49
+   },
+   "memoryMiB": 2.6
+  },
+  {
+   "id": "oncall",
+   "nodes": 7,
+   "edges": 9,
+   "create": {
+    "median": 8.89,
+    "p95": 10.56
+   },
+   "split": {
+    "median": 4.91,
+    "p95": 60.27,
+    "max": 60.27
+   },
+   "removeEdge": {
+    "median": 0.89,
+    "p95": 0.98
+   },
+   "memoryMiB": 2.8
+  },
+  {
+   "id": "events",
+   "nodes": 6,
+   "edges": 7,
+   "create": {
+    "median": 1.18,
+    "p95": 1.29
+   },
+   "split": {
+    "median": 2.19,
+    "p95": 210.44,
+    "max": 210.44
+   },
+   "removeEdge": {
+    "median": 0.68,
+    "p95": 0.71
+   },
+   "memoryMiB": 2.6
+  },
+  {
+   "id": "infra",
+   "nodes": 7,
+   "edges": 7,
+   "create": {
+    "median": 1.18,
+    "p95": 1.32
+   },
+   "split": {
+    "median": 2.02,
+    "p95": 2.48,
+    "max": 2.48
+   },
+   "removeEdge": {
+    "median": 0.81,
+    "p95": 0.85
+   },
+   "memoryMiB": 2.5
+  },
+  {
+   "id": "backups",
+   "nodes": 7,
+   "edges": 6,
+   "create": {
+    "median": 0.7,
+    "p95": 0.74
+   },
+   "split": {
+    "median": 1.42,
+    "p95": 1.8,
+    "max": 1.8
+   },
+   "removeEdge": {
+    "median": 0.63,
+    "p95": 0.72
+   },
+   "memoryMiB": 2.1
+  },
+  {
+   "id": "audit",
+   "nodes": 9,
+   "edges": 6,
+   "create": {
+    "median": 0.96,
+    "p95": 1
+   },
+   "split": {
+    "median": 1.9,
+    "p95": 2.47,
+    "max": 2.47
+   },
+   "removeEdge": {
+    "median": 0.86,
+    "p95": 0.89
+   },
+   "memoryMiB": 2.4
+  },
+  {
+   "id": "mail",
+   "nodes": 8,
+   "edges": 9,
+   "create": {
+    "median": 3.3,
+    "p95": 3.74
+   },
+   "split": {
+    "median": 1.95,
+    "p95": 114.65,
+    "max": 114.65
+   },
+   "removeEdge": {
+    "median": 0.81,
+    "p95": 0.92
+   },
+   "memoryMiB": 2.9
+  },
+  {
+   "id": "gateway",
+   "nodes": 11,
+   "edges": 15,
+   "create": {
+    "median": 3.52,
+    "p95": 3.85
+   },
+   "split": {
+    "median": 2.71,
+    "p95": 16.71,
+    "max": 16.71
+   },
+   "removeEdge": {
+    "median": 1.22,
+    "p95": 1.28
+   },
+   "memoryMiB": 2.9
+  },
+  {
+   "id": "import",
+   "nodes": 7,
+   "edges": 7,
+   "create": {
+    "median": 1.25,
+    "p95": 1.36
+   },
+   "split": {
+    "median": 4.1,
+    "p95": 108.49,
+    "max": 108.49
+   },
+   "removeEdge": {
+    "median": 0.81,
+    "p95": 0.86
+   },
+   "memoryMiB": 3.9
+  },
+  {
+   "id": "cart",
+   "nodes": 12,
+   "edges": 15,
+   "create": {
+    "median": 5.71,
+    "p95": 6.28
+   },
+   "split": {
+    "median": 3.02,
+    "p95": 41.85,
+    "max": 41.85
+   },
+   "removeEdge": {
+    "median": 0.95,
+    "p95": 1.24
+   },
+   "memoryMiB": 2.9
+  },
+  {
+   "id": "reports",
+   "nodes": 16,
+   "edges": 18,
+   "create": {
+    "median": 2.6,
+    "p95": 2.8
+   },
+   "split": {
+    "median": 2.58,
+    "p95": 31.79,
+    "max": 31.79
+   },
+   "removeEdge": {
+    "median": 1.53,
+    "p95": 1.66
+   },
+   "memoryMiB": 2.9
+  },
+  {
+   "id": "rollout",
+   "nodes": 25,
+   "edges": 31,
+   "create": {
+    "median": 5.08,
+    "p95": 5.32
+   },
+   "split": {
+    "median": 3.84,
+    "p95": 7.54,
+    "max": 14.58
+   },
+   "removeEdge": {
+    "median": 1.71,
+    "p95": 2.04
+   },
+   "memoryMiB": 3.3
+  },
+  {
+   "id": "packages",
+   "nodes": 36,
+   "edges": 50,
+   "create": {
+    "median": 8.35,
+    "p95": 8.82
+   },
+   "split": {
+    "median": 5.41,
+    "p95": 8.08,
+    "max": 11.42
+   },
+   "removeEdge": {
+    "median": 3.15,
+    "p95": 3.92
+   },
+   "memoryMiB": 4.1
+  },
+  {
+   "id": "platform",
+   "nodes": 49,
+   "edges": 66,
+   "create": {
+    "median": 11.15,
+    "p95": 11.82
+   },
+   "split": {
+    "median": 6.49,
+    "p95": 8.93,
+    "max": 62.13
+   },
+   "removeEdge": {
+    "median": 5.14,
+    "p95": 6.01
+   },
+   "memoryMiB": 4.3
+  }
+ ],
+ "limit": [
+  {
+   "kind": "mixed",
+   "nodes": 110,
+   "edges": 222,
+   "create": 1742,
+   "memoryMiB": 15.2,
+   "split": 189
+  },
+  {
+   "kind": "mesh",
+   "nodes": 110,
+   "edges": 198,
+   "create": 1623,
+   "memoryMiB": 9,
+   "split": 306
+  }
+ ]
+}

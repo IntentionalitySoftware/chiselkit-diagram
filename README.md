@@ -1,8 +1,8 @@
 # ChiselKit Diagram
 
-**An editable, agent-native graph for flowcharts and service maps — currently at the research stage.**
+**An editable, agent-native graph for flowcharts and service maps. Small edits stay small.**
 
-> **Status: M0 research and plan only.** There is no engine, library, CLI or service in this repository yet. It contains the v1 plan and the M0 feasibility research behind it: harness scripts, frozen fixtures, raw results and reports. M1 (graph editing) has not been started or authorized.
+> **Status: early engine, not a product.** The M1 core edits and lays out diagrams from native Rust or WebAssembly. There is no published package, Mermaid import or export, renderer, hosted service or user interface yet.
 
 ## The problem
 
@@ -25,19 +25,85 @@ flowchart LR
   review --> notify[Notify customer]
 ```
 
-(Both snippets are illustrations of the target edit, not output from this repository.)
+The engine makes this edit today, and nothing else in the diagram moves:
+
+![Engine output before and after inserting the review step](docs/m1-review-step.svg)
 
 With today's text-first diagram tools, the agent edits Mermaid source and re-renders. Nothing tells it — or you — what actually changed: which boxes moved, which lines were rerouted, whether a label now sits on top of another edge. A teammate who connected something to `notify` a minute ago can be silently overwritten, and "undo" means pasting back old text. Layout is recomputed from scratch, so a one-line change can reshuffle the whole picture.
 
-ChiselKit Diagram plans to treat the diagram as a **semantic graph** instead of a picture. Nodes and edges get stable IDs, so "the rejected branch" is one edge that can be split in place, keeping its ID and condition on the first leg. The agent previews exactly what will move, commits once, gets an exact diff back, and can undo without deleting a teammate's newer work. SVG and Canvas show the same deterministically routed scene, and Mermaid is an exchange format rather than the document of record. If the layout can't be made collision-free, the plan is to refuse the edit with the affected IDs instead of shipping a known overlap. Flowcharts and service dependency diagrams come first.
+ChiselKit Diagram treats the diagram as a **semantic graph** instead of a picture. Nodes and edges have stable IDs, so "the rejected branch" is one edge that can be split in place, keeping its ID and condition on the first leg. An agent previews exactly what will move, applies the edit once, gets an exact diff back, and can undo it without deleting a teammate's newer work. If no collision-free arrangement is found around the existing diagram, the edit is refused with the affected IDs. A full relayout happens only when asked for.
 
-This is a plan. The [gameplan](docs/gameplan.md) describes the intended document and edit contract; none of it is implemented.
+Drawing the same scene in SVG and Canvas, and exchanging Mermaid, are planned in the [gameplan](docs/gameplan.md) and not built.
+
+## Try it
+
+You need Rust and Node 24; there are no packages to install.
+
+```sh
+git clone https://github.com/IntentionalitySoftware/chiselkit-diagram
+cd chiselkit-diagram
+cargo build --locked --release --lib --target wasm32-unknown-unknown
+```
+
+Save this as `try.mjs` in the same folder and run `node try.mjs`:
+
+```js
+import fs from "node:fs"
+import { open } from "./js/diagram.mjs"
+
+const wasm = fs.readFileSync("target/wasm32-unknown-unknown/release/chiselkit_diagram.wasm")
+const diagram = open(new WebAssembly.Module(wasm))
+
+const { document } = diagram.create({
+  direction: "LR",
+  nodes: [
+    { id: "submit", label: "Submit order" },
+    { id: "pay", label: "Payment OK?", shape: "diamond" },
+    { id: "ship", label: "Ship order" },
+    { id: "notify", label: "Notify customer" },
+  ],
+  edges: [
+    { id: "start", from: "submit", to: "pay" },
+    { id: "approved", from: "pay", to: "ship", label: "approved" },
+    { id: "rejected", from: "pay", to: "notify", label: "rejected" },
+  ],
+}).value
+
+const edit = [{
+  op: "splitEdge", edge: "rejected",
+  node: { id: "review", label: "Manual review", shape: "round" },
+  newEdge: { id: "reviewed" },
+}]
+console.log(diagram.preview(document, edit).value.changes.summary)
+
+const after = diagram.apply(document, edit, document.tx).value
+const undone = diagram.undo(after.document, after.changes).value
+console.log(undone.document.digest === document.digest) // true
+```
+
+Every call returns `{ ok: true, value }` or `{ ok: false, code, message, details }`. The native binary speaks the same JSON, one request per line. See [the M1 notes](docs/m1-incremental-editing.md) for the operations, failure codes and limits, and [`js/diagram.d.ts`](js/diagram.d.ts) for the types.
+
+## How well it works
+
+Measured on M0's 30 frozen graphs with M0's own scene checker, splitting one edge in each:
+
+| | M0 probe | M1 engine |
+|---|---:|---:|
+| Clean and within the crossing cap, before and after | 19 of 30 | **30 of 30** |
+| Unrelated boxes moved | 343 of 388 | **0** |
+| Unrelated lines rerouted | 535 of 578 | **0** |
+
+The M1 engine spaces its first layout more widely than M0 did, to leave room for later steps. At M0's spacing it scored 29 and still moved nothing unrelated.
+
+Across 4,202 attempted edits of twelve kinds and in random sequences, 4,194 applied, none produced a collision, and every one undid exactly. The other eight were refused, all in one diagram whose groups are packed too tightly to grow. Native and WebAssembly responses were byte-identical.
+
+The main limits: 120 nodes and 250 edges, about 1.7 seconds for the first layout of a dense graph, and crossings that build up over many edits until you ask for a relayout. [Full results and limits](docs/m1-incremental-editing.md).
 
 ## What M0 found
 
-M0 asked whether a deterministic engine like this is feasible, and which layout foundation to build on. It measured TypeScript [Dagre](https://github.com/dagrejs/dagre) against two Rust ports compiled to WASM on twelve invented fixtures, then added scale and routing follow-ups. All runs were local, on one Apple M4 mini.
+M0 was the feasibility research before the engine. It asked whether a deterministic engine like this is feasible, and which layout foundation to build on. It measured TypeScript [Dagre](https://github.com/dagrejs/dagre) against two Rust ports compiled to WASM on twelve invented fixtures, then added scale and routing follow-ups. All runs were local, on one Apple M4 mini.
 
-**Placement: Dugong is far faster than TS Dagre, and bigger.** Dugong 0.12.4 (MIT OR Apache-2.0, from the [Merman](https://github.com/Latias94/merman) project) is the provisional choice for node placement, pinned behind an original adapter:
+**Placement: Dugong is far faster than TS Dagre, and bigger.** Dugong 0.12.4 (MIT OR Apache-2.0, from the [Merman](https://github.com/Latias94/merman) project) was chosen for node placement, and M1 pins it behind an original adapter:
 
 | Placement only (no routing) | TS Dagre 3.1.5 | Dugong 0.12.4 WASM |
 |---|---:|---:|
@@ -48,13 +114,13 @@ M0 asked whether a deterministic engine like this is feasible, and which layout 
 
 TypeScript Dagre remains the simpler, much smaller alternative, and both met the provisional 100 ms placement budget on the original corpus. Dugong's advantage matters when layout runs repeatedly during preview and validation, or on dense graphs. These are placement numbers on one machine, not routing speed, readability or a hosted capacity limit.
 
-The proposed direction is a TypeScript host with one Rust/WASM domain core holding graph edits, the Mermaid adapter and future routing, plus an original, narrow Mermaid subset adapter (`flowchart`/`graph`, four directions, three shapes, labeled edges, one group level). The lean Merman parser is not adopted while its Unicode and HTML-entity data obligations are unresolved. See the [M0 report](docs/m0-report.md) and [scale addendum](docs/m0-scale.md).
+The direction is a TypeScript host with one Rust/WASM domain core holding graph edits, routing and the Mermaid adapter, plus an original, narrow Mermaid subset adapter (`flowchart`/`graph`, four directions, three shapes, labeled edges, one group level). The lean Merman parser is not adopted while its Unicode and HTML-entity data obligations are unresolved. See the [M0 report](docs/m0-report.md) and [scale addendum](docs/m0-scale.md).
 
-**The hard parts are still open:**
+**What M0 left open:**
 
-- **Collision-free routing is unsolved.** No placement candidate produced collision-free geometry, and all missed the per-case crossing limits on both dense meshes. A bounded orthogonal router probe (TypeScript, experimental) passed geometry checks on 26 of 30 fixtures, but passed both gates before *and* after an edit on only 19 of 30. Long labels and dense meshes still fail, and graphs of 250+ nodes hit the work cap. See [routing](docs/m0-routing.md).
-- **Small edits move too much.** Splitting one edge moved 343 of 388 unrelated boxes across the routing corpus, and all 98 unrelated nodes in the largest M0 case. Placement stability after an edit is a separate problem still to solve.
-- **Hosted capacity is not measured.** A local `workerd` private-RPC and SQLite Durable Object harness is prepared but has not been run. No isolate memory, CPU or concurrency limit has been established, and none of the numbers above is a service guarantee.
+- **Collision-free routing.** No placement candidate produced collision-free geometry, and all missed the per-case crossing limits on both dense meshes. A bounded orthogonal router probe (TypeScript, experimental) passed geometry checks on 26 of 30 fixtures, but passed both gates before *and* after an edit on only 19 of 30. Long labels and dense meshes failed, and graphs of 250+ nodes hit the work cap. M1 routes all 30 without a collision; graphs above its size limit are refused. See [routing](docs/m0-routing.md).
+- **Small edits moved too much.** Splitting one edge moved 343 of 388 unrelated boxes across the routing corpus, and all 98 unrelated nodes in the largest M0 case. This is what M1 set out to fix.
+- **Hosted capacity is still not measured.** A local `workerd` private-RPC and SQLite Durable Object harness is prepared but has not been run. No isolate memory, CPU or concurrency limit has been established, and none of the numbers above is a service guarantee.
 
 ## Explore the research
 
@@ -78,6 +144,10 @@ node score.ts
 
 | Path | Contents |
 |---|---|
+| [`crates/chiselkit-diagram/`](crates/chiselkit-diagram) | The engine: graph edits, layout, routing, scene checks, change sets |
+| [`js/`](js) | JavaScript host for the WebAssembly module, with types |
+| [`verify/`](verify) | Comparison with M0, timings and their recorded results |
+| [`docs/m1-incremental-editing.md`](docs/m1-incremental-editing.md) | M1 contract, method, results and limits |
 | [`docs/gameplan.md`](docs/gameplan.md) | v1 gameplan: foundation, document and edit contract, layout verification, hosting boundary, milestones |
 | [`docs/m0-report.md`](docs/m0-report.md) | M0 placement, parsing and replay results with the foundation recommendation |
 | [`docs/m0-scale.md`](docs/m0-scale.md) | Scale sweep (250–2,500 nodes) and exact module sizes |
@@ -86,7 +156,7 @@ node score.ts
 | [`research/m0/`](research/m0/README.md) | Harness scripts, frozen fixtures and checksums, lockfiles, scene checker, raw results, logs and rerun instructions |
 | [`research/m0/third-party/`](research/m0/third-party/INDEX.md) | License and notice texts collected from the evaluated upstream packages |
 
-The research harness pins its dependencies in `Cargo.lock` and `package-lock.json`. Mermaid, jsdom and elkjs appear there only as test-only oracles that ran in separate local processes; none of their code is included here, and elkjs must never be linked into or shipped with ChiselKit code. No compiled binaries, WASM modules, fonts or customer data are included. All fixtures are invented or synthetic.
+The engine links Dugong and a few small crates; [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) lists them. The research harness pins its dependencies in `Cargo.lock` and `package-lock.json`. Mermaid, jsdom and elkjs appear there only as test-only oracles that ran in separate local processes; none of their code is included here, and elkjs must never be linked into or shipped with ChiselKit code. No compiled binaries, WASM modules, fonts or customer data are included. All fixtures are invented or synthetic.
 
 ## License
 

@@ -1,0 +1,302 @@
+{
+ "approval": {
+  "edits": 5,
+  "collisionFree": 5,
+  "unrelatedNodes": 15,
+  "unrelatedNodesMoved": 9,
+  "movedAfterTranslation": 4,
+  "movingUnrelatedNodes": 5,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "retry": {
+  "edits": 6,
+  "collisionFree": 6,
+  "unrelatedNodes": 24,
+  "unrelatedNodesMoved": 13,
+  "movedAfterTranslation": 8,
+  "movingUnrelatedNodes": 5,
+  "addedCrossings": 2,
+  "worstAddedCrossings": 1
+ },
+ "catalog": {
+  "edits": 8,
+  "collisionFree": 7,
+  "unrelatedNodes": 40,
+  "unrelatedNodesMoved": 28,
+  "movedAfterTranslation": 11,
+  "movingUnrelatedNodes": 7,
+  "addedCrossings": 2,
+  "worstAddedCrossings": 2
+ },
+ "ci": {
+  "edits": 7,
+  "collisionFree": 7,
+  "unrelatedNodes": 28,
+  "unrelatedNodesMoved": 12,
+  "movedAfterTranslation": 10,
+  "movingUnrelatedNodes": 6,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "channels": {
+  "edits": 6,
+  "collisionFree": 6,
+  "unrelatedNodes": 18,
+  "unrelatedNodesMoved": 13,
+  "movedAfterTranslation": 6,
+  "movingUnrelatedNodes": 5,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "regions": {
+  "edits": 4,
+  "collisionFree": 4,
+  "unrelatedNodes": 16,
+  "unrelatedNodesMoved": 2,
+  "movedAfterTranslation": 2,
+  "movingUnrelatedNodes": 2,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "support": {
+  "edits": 7,
+  "collisionFree": 3,
+  "unrelatedNodes": 35,
+  "unrelatedNodesMoved": 19,
+  "movedAfterTranslation": 9,
+  "movingUnrelatedNodes": 6,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "poll": {
+  "edits": 6,
+  "collisionFree": 6,
+  "unrelatedNodes": 25,
+  "unrelatedNodesMoved": 10,
+  "movedAfterTranslation": 4,
+  "movingUnrelatedNodes": 4,
+  "addedCrossings": -2,
+  "worstAddedCrossings": 0
+ },
+ "zones": {
+  "edits": 8,
+  "collisionFree": 8,
+  "unrelatedNodes": 48,
+  "unrelatedNodesMoved": 45,
+  "movedAfterTranslation": 22,
+  "movingUnrelatedNodes": 8,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "incident": {
+  "edits": 15,
+  "collisionFree": 15,
+  "unrelatedNodes": 150,
+  "unrelatedNodesMoved": 122,
+  "movedAfterTranslation": 76,
+  "movingUnrelatedNodes": 14,
+  "addedCrossings": -2,
+  "worstAddedCrossings": 2
+ },
+ "mesh50": {
+  "edits": 80,
+  "collisionFree": 1,
+  "unrelatedNodes": 3840,
+  "unrelatedNodesMoved": 3837,
+  "movedAfterTranslation": 3762,
+  "movingUnrelatedNodes": 80,
+  "addedCrossings": -974,
+  "worstAddedCrossings": 55
+ },
+ "mesh100": {
+  "edits": 180,
+  "collisionFree": 0,
+  "unrelatedNodes": 17640,
+  "unrelatedNodesMoved": 17637,
+  "movedAfterTranslation": 17464,
+  "movingUnrelatedNodes": 180,
+  "addedCrossings": 1911,
+  "worstAddedCrossings": 85
+ },
+ "identity": {
+  "edits": 4,
+  "collisionFree": 4,
+  "unrelatedNodes": 12,
+  "unrelatedNodesMoved": 6,
+  "movedAfterTranslation": 2,
+  "movingUnrelatedNodes": 3,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "invoice": {
+  "edits": 6,
+  "collisionFree": 6,
+  "unrelatedNodes": 24,
+  "unrelatedNodesMoved": 24,
+  "movedAfterTranslation": 11,
+  "movingUnrelatedNodes": 6,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "images": {
+  "edits": 7,
+  "collisionFree": 7,
+  "unrelatedNodes": 28,
+  "unrelatedNodesMoved": 12,
+  "movedAfterTranslation": 10,
+  "movingUnrelatedNodes": 6,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "vacation": {
+  "edits": 7,
+  "collisionFree": 7,
+  "unrelatedNodes": 35,
+  "unrelatedNodesMoved": 16,
+  "movedAfterTranslation": 8,
+  "movingUnrelatedNodes": 6,
+  "addedCrossings": 2,
+  "worstAddedCrossings": 1
+ },
+ "shipment": {
+  "edits": 6,
+  "collisionFree": 6,
+  "unrelatedNodes": 25,
+  "unrelatedNodesMoved": 15,
+  "movedAfterTranslation": 6,
+  "movingUnrelatedNodes": 5,
+  "addedCrossings": -1,
+  "worstAddedCrossings": 0
+ },
+ "oncall": {
+  "edits": 9,
+  "collisionFree": 9,
+  "unrelatedNodes": 45,
+  "unrelatedNodesMoved": 33,
+  "movedAfterTranslation": 19,
+  "movingUnrelatedNodes": 9,
+  "addedCrossings": -4,
+  "worstAddedCrossings": 0
+ },
+ "events": {
+  "edits": 7,
+  "collisionFree": 5,
+  "unrelatedNodes": 28,
+  "unrelatedNodesMoved": 18,
+  "movedAfterTranslation": 12,
+  "movingUnrelatedNodes": 5,
+  "addedCrossings": -10,
+  "worstAddedCrossings": 2
+ },
+ "infra": {
+  "edits": 7,
+  "collisionFree": 7,
+  "unrelatedNodes": 35,
+  "unrelatedNodesMoved": 25,
+  "movedAfterTranslation": 10,
+  "movingUnrelatedNodes": 6,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "backups": {
+  "edits": 6,
+  "collisionFree": 6,
+  "unrelatedNodes": 30,
+  "unrelatedNodesMoved": 9,
+  "movedAfterTranslation": 6,
+  "movingUnrelatedNodes": 4,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "audit": {
+  "edits": 6,
+  "collisionFree": 6,
+  "unrelatedNodes": 42,
+  "unrelatedNodesMoved": 3,
+  "movedAfterTranslation": 3,
+  "movingUnrelatedNodes": 3,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "mail": {
+  "edits": 9,
+  "collisionFree": 9,
+  "unrelatedNodes": 54,
+  "unrelatedNodesMoved": 31,
+  "movedAfterTranslation": 15,
+  "movingUnrelatedNodes": 7,
+  "addedCrossings": 5,
+  "worstAddedCrossings": 2
+ },
+ "gateway": {
+  "edits": 15,
+  "collisionFree": 12,
+  "unrelatedNodes": 135,
+  "unrelatedNodesMoved": 107,
+  "movedAfterTranslation": 90,
+  "movingUnrelatedNodes": 15,
+  "addedCrossings": -6,
+  "worstAddedCrossings": 3
+ },
+ "import": {
+  "edits": 7,
+  "collisionFree": 2,
+  "unrelatedNodes": 35,
+  "unrelatedNodesMoved": 21,
+  "movedAfterTranslation": 11,
+  "movingUnrelatedNodes": 7,
+  "addedCrossings": 0,
+  "worstAddedCrossings": 0
+ },
+ "cart": {
+  "edits": 15,
+  "collisionFree": 15,
+  "unrelatedNodes": 150,
+  "unrelatedNodesMoved": 114,
+  "movedAfterTranslation": 80,
+  "movingUnrelatedNodes": 14,
+  "addedCrossings": 12,
+  "worstAddedCrossings": 4
+ },
+ "reports": {
+  "edits": 18,
+  "collisionFree": 18,
+  "unrelatedNodes": 252,
+  "unrelatedNodesMoved": 213,
+  "movedAfterTranslation": 147,
+  "movingUnrelatedNodes": 17,
+  "addedCrossings": 11,
+  "worstAddedCrossings": 4
+ },
+ "rollout": {
+  "edits": 31,
+  "collisionFree": 31,
+  "unrelatedNodes": 713,
+  "unrelatedNodesMoved": 576,
+  "movedAfterTranslation": 476,
+  "movingUnrelatedNodes": 29,
+  "addedCrossings": 56,
+  "worstAddedCrossings": 10
+ },
+ "packages": {
+  "edits": 50,
+  "collisionFree": 50,
+  "unrelatedNodes": 1700,
+  "unrelatedNodesMoved": 1442,
+  "movedAfterTranslation": 1102,
+  "movingUnrelatedNodes": 48,
+  "addedCrossings": 199,
+  "worstAddedCrossings": 26
+ },
+ "platform": {
+  "edits": 66,
+  "collisionFree": 66,
+  "unrelatedNodes": 3102,
+  "unrelatedNodesMoved": 2586,
+  "movedAfterTranslation": 1868,
+  "movingUnrelatedNodes": 63,
+  "addedCrossings": 299,
+  "worstAddedCrossings": 31
+ }
+}
