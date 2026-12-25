@@ -14,15 +14,17 @@ use crate::model::{Document, Graph, Scene};
 use crate::place::Dugong;
 
 /// Largest graph accepted, from the measurements in docs/m1-incremental-editing.md.
-pub const MAX_NODES: usize = 200;
-pub const MAX_EDGES: usize = 400;
+pub const MAX_NODES: usize = 120;
+pub const MAX_EDGES: usize = 250;
 
 /// Checks references and sizes that every later step relies on.
 pub fn validate(g: &Graph) -> Result<(), Failure> {
     let bad = |m: String| Err(Failure::new(Code::InvalidDocument, m));
     if g.nodes.len() > MAX_NODES || g.edges.len() > MAX_EDGES {
         let details = json!({ "maxNodes": MAX_NODES, "maxEdges": MAX_EDGES });
-        return Err(Failure::new(Code::TooLarge, "the diagram has too many nodes or edges").with(details));
+        return Err(
+            Failure::new(Code::TooLarge, "the diagram has too many nodes or edges").with(details),
+        );
     }
     for (i, n) in g.nodes.iter().enumerate() {
         if n.id.is_empty() || g.node(&n.id) != Some(i) {
@@ -43,8 +45,13 @@ pub fn validate(g: &Graph) -> Result<(), Failure> {
         if g.node(&e.from).is_none() || g.node(&e.to).is_none() {
             return bad(format!("edge {:?} names a node that does not exist", e.id));
         }
-        if e.label.is_empty() != (e.label_width == 0 && e.label_height == 0) || (e.label_width == 0) != (e.label_height == 0) {
-            return bad(format!("edge {:?} has a label size that does not match its label", e.id));
+        if e.label.is_empty() != (e.label_width == 0 && e.label_height == 0)
+            || (e.label_width == 0) != (e.label_height == 0)
+        {
+            return bad(format!(
+                "edge {:?} has a label size that does not match its label",
+                e.id
+            ));
         }
     }
     for (i, k) in g.groups.iter().enumerate() {
@@ -58,9 +65,15 @@ pub fn validate(g: &Graph) -> Result<(), Failure> {
 pub fn describe(g: &Graph, v: &Violation) -> Value {
     let mut out = json!({ "fault": format!("{:?}", v.fault) });
     for (key, ids) in [
-        ("nodes", v.nodes.iter().map(|&i| &g.nodes[i].id).collect::<Vec<_>>()),
+        (
+            "nodes",
+            v.nodes.iter().map(|&i| &g.nodes[i].id).collect::<Vec<_>>(),
+        ),
         ("edges", v.edges.iter().map(|&i| &g.edges[i].id).collect()),
-        ("groups", v.groups.iter().map(|&i| &g.groups[i].id).collect()),
+        (
+            "groups",
+            v.groups.iter().map(|&i| &g.groups[i].id).collect(),
+        ),
     ] {
         if !ids.is_empty() {
             out[key] = json!(ids);
@@ -73,14 +86,22 @@ fn refused(g: &Graph, r: Refusal) -> Failure {
     match r {
         Refusal::WorkLimit => Failure::new(Code::WorkLimit, "layout ran out of search budget"),
         Refusal::TooLarge => Failure::new(Code::TooLarge, "the diagram covers too large an area"),
-        Refusal::Unsatisfied { nodes, edges, faults } => {
+        Refusal::Unsatisfied {
+            nodes,
+            edges,
+            faults,
+        } => {
             let details = json!({
                 "nodes": nodes.iter().map(|&i| &g.nodes[i].id).collect::<Vec<_>>(),
                 "edges": edges.iter().map(|&i| &g.edges[i].id).collect::<Vec<_>>(),
                 "faults": faults.iter().map(|v| describe(g, v)).collect::<Vec<_>>(),
                 "remedy": "relayout",
             });
-            Failure::new(Code::LayoutUnsatisfied, "no collision-free arrangement was found around the existing diagram").with(details)
+            Failure::new(
+                Code::LayoutUnsatisfied,
+                "no collision-free arrangement was found around the existing diagram",
+            )
+            .with(details)
         }
     }
 }
@@ -90,12 +111,29 @@ impl Document {
     pub fn create(graph: Graph) -> Result<Document, Failure> {
         validate(&graph)?;
         let scene = layout::fresh(&graph, &Dugong).map_err(|r| refused(&graph, r))?;
-        Ok(Document { tx: 0, graph, scene })
+        Ok(Document {
+            tx: 0,
+            graph,
+            scene,
+        })
+    }
+
+    /// A diagram drawn elsewhere, taken over as it stands. The scene must pass
+    /// every check; nothing is adjusted.
+    pub fn adopt(graph: Graph, scene: Scene) -> Result<Document, Failure> {
+        let doc = Document {
+            tx: 0,
+            graph,
+            scene,
+        };
+        doc.verify()?;
+        Ok(doc)
     }
 
     /// SHA-256 over the canonical JSON of the graph and scene. `tx` is not part of it.
     pub fn digest(&self) -> String {
-        let content = json!({ "graph": self.graph.to_json(), "scene": self.scene.to_json(&self.graph) });
+        let content =
+            json!({ "graph": self.graph.to_json(), "scene": self.scene.to_json(&self.graph) });
         sha256(content.to_string().as_bytes())
     }
 
@@ -106,27 +144,42 @@ impl Document {
             return Ok(());
         }
         let list: Vec<Value> = faults.iter().map(|v| describe(&self.graph, v)).collect();
-        Err(Failure::new(Code::InvalidDocument, "the scene has collisions or does not match the graph").with(json!({ "faults": list })))
+        Err(Failure::new(
+            Code::InvalidDocument,
+            "the scene has collisions or does not match the graph",
+        )
+        .with(json!({ "faults": list })))
     }
 
     fn at(&self, base_tx: Option<u64>) -> Result<(), Failure> {
         if base_tx.is_some_and(|t| t != self.tx) {
             let head = json!({ "tx": self.tx, "digest": self.digest() });
-            return Err(Failure::new(Code::Conflict, "the diagram has changed since baseTx").with(json!({ "head": head })));
+            return Err(
+                Failure::new(Code::Conflict, "the diagram has changed since baseTx")
+                    .with(json!({ "head": head })),
+            );
         }
         Ok(())
     }
 
     fn commit(&self, kind: Kind, graph: Graph, scene: Scene) -> (Document, ChangeSet) {
         let changed = graph != self.graph || scene != self.scene;
-        let next = Document { tx: self.tx + u64::from(changed), graph, scene };
+        let next = Document {
+            tx: self.tx + u64::from(changed),
+            graph,
+            scene,
+        };
         let set = ChangeSet::between(kind, self, &next);
         (next, set)
     }
 
     /// Applies a batch, moving as little as possible. Pure: a preview is this
     /// call with the returned document ignored.
-    pub fn edit(&self, edits: &[Edit], base_tx: Option<u64>) -> Result<(Document, ChangeSet), Failure> {
+    pub fn edit(
+        &self,
+        edits: &[Edit],
+        base_tx: Option<u64>,
+    ) -> Result<(Document, ChangeSet), Failure> {
         self.at(base_tx)?;
         let graph = edit::apply(&self.graph, edits)?;
         validate(&graph)?;
@@ -144,16 +197,22 @@ impl Document {
         let same = |id: &str| {
             let (i, j) = (old(id)?, graph.node(id)?);
             let (a, b) = (&self.graph.nodes[i], &graph.nodes[j]);
-            ((a.width, a.height, a.shape) == (b.width, b.height, b.shape)).then_some(self.scene.nodes[i])
+            ((a.width, a.height, a.shape) == (b.width, b.height, b.shape))
+                .then_some(self.scene.nodes[i])
         };
         let routes = graph.edges.iter().map(|e| {
             let i = self.graph.edge(&e.id)?;
-            let kept = self.graph.edges[i] == *e && same(&e.from).is_some() && same(&e.to).is_some();
+            let kept =
+                self.graph.edges[i] == *e && same(&e.from).is_some() && same(&e.to).is_some();
             kept.then(|| self.scene.edges[i].clone())
         });
         Partial {
             nodes: graph.nodes.iter().map(|n| same(&n.id)).collect(),
-            hints: graph.nodes.iter().map(|n| old(&n.id).map(|i| self.scene.nodes[i])).collect(),
+            hints: graph
+                .nodes
+                .iter()
+                .map(|n| old(&n.id).map(|i| self.scene.nodes[i]))
+                .collect(),
             groups: self.scene.groups.iter().copied().map(Some).collect(),
             routes: routes.collect(),
         }
@@ -175,19 +234,30 @@ impl Document {
 
     /// Reverses one change as a new version. Later work on other items is kept;
     /// if later work touched the same items, or depends on them, this refuses.
-    pub fn undo(&self, set: &ChangeSet, base_tx: Option<u64>) -> Result<(Document, ChangeSet), Failure> {
+    pub fn undo(
+        &self,
+        set: &ChangeSet,
+        base_tx: Option<u64>,
+    ) -> Result<(Document, ChangeSet), Failure> {
         self.at(base_tx)?;
         let back = set.inverse();
         self.guard(&back)?;
         let mut target = self.clone();
         // Geometry someone else has since changed stays as they left it.
         let current = ChangeSet {
-            boxes: standing(&back.boxes, |id| self.graph.node(id).map(|i| self.scene.nodes[i])),
-            routes: standing(&back.routes, |id| self.graph.edge(id).map(|i| self.scene.edges[i].clone())),
-            groups: standing(&back.groups, |id| self.graph.group(id).map(|i| self.scene.groups[i])),
+            boxes: standing(&back.boxes, |id| {
+                self.graph.node(id).map(|i| self.scene.nodes[i])
+            }),
+            routes: standing(&back.routes, |id| {
+                self.graph.edge(id).map(|i| self.scene.edges[i].clone())
+            }),
+            groups: standing(&back.groups, |id| {
+                self.graph.group(id).map(|i| self.scene.groups[i])
+            }),
             ..back
         };
-        overlay(&mut target, &current).ok_or_else(|| Failure::new(Code::BadRequest, "the change set is incomplete"))?;
+        overlay(&mut target, &current)
+            .ok_or_else(|| Failure::new(Code::BadRequest, "the change set is incomplete"))?;
         validate(&target.graph)?;
         let faults = check::violations(&target.graph, &target.scene);
         if !faults.is_empty() {
@@ -220,17 +290,31 @@ impl Document {
             }
         }
         for e in back.edges.iter().filter_map(|c| c.after.as_ref()) {
-            nodes.extend([&e.from, &e.to].into_iter().filter(|n| g.node(n).is_none() && !restored(n)).map(String::as_str));
+            nodes.extend(
+                [&e.from, &e.to]
+                    .into_iter()
+                    .filter(|n| g.node(n).is_none() && !restored(n))
+                    .map(String::as_str),
+            );
         }
         if nodes.is_empty() && edges.is_empty() {
             return Ok(());
         }
         let details = json!({ "nodes": nodes, "edges": edges });
-        Err(Failure::new(Code::Conflict, "later changes touch or depend on what this would undo").with(details))
+        Err(Failure::new(
+            Code::Conflict,
+            "later changes touch or depend on what this would undo",
+        )
+        .with(details))
     }
 
     /// Repairs a restored scene that no longer fits around later work.
-    fn mend(&self, target: &Document, back: &ChangeSet, faults: &[Violation]) -> Result<Scene, Failure> {
+    fn mend(
+        &self,
+        target: &Document,
+        back: &ChangeSet,
+        faults: &[Violation],
+    ) -> Result<Scene, Failure> {
         let g = &target.graph;
         let ours = |e: usize| back.routes.iter().any(|c| c.id == g.edges[e].id);
         let mut given = Partial::known(&target.scene);
@@ -242,7 +326,11 @@ impl Document {
                 }
             }
             if matches!(v.fault, Fault::NodeOverlap | Fault::Containment) {
-                for &n in v.nodes.iter().filter(|&&n| back.boxes.iter().any(|c| c.id == g.nodes[n].id)) {
+                for &n in v
+                    .nodes
+                    .iter()
+                    .filter(|&&n| back.boxes.iter().any(|c| c.id == g.nodes[n].id))
+                {
                     given.hints[n] = given.nodes[n].take();
                 }
             }
@@ -258,6 +346,12 @@ impl Document {
 }
 
 /// Inverse geometry that still applies, because the item is as the change left it.
-fn standing<T: Clone + PartialEq>(list: &[Change<T>], now: impl Fn(&str) -> Option<T>) -> Vec<Change<T>> {
-    list.iter().filter(|c| c.before.is_none() || c.after.is_none() || now(&c.id) == c.before).cloned().collect()
+fn standing<T: Clone + PartialEq>(
+    list: &[Change<T>],
+    now: impl Fn(&str) -> Option<T>,
+) -> Vec<Change<T>> {
+    list.iter()
+        .filter(|c| c.before.is_none() || c.after.is_none() || now(&c.id) == c.before)
+        .cloned()
+        .collect()
 }

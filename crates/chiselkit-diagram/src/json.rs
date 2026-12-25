@@ -31,7 +31,10 @@ impl<'a> Obj<'a> {
         let path = path.into();
         let map = v.as_object().ok_or_else(|| bad(&path, "an object"))?;
         if let Some(k) = map.keys().find(|k| !fields.contains(&k.as_str())) {
-            return Err(bad(&format!("{path}.{k}"), &format!("one of the fields {}", fields.join(", "))));
+            return Err(bad(
+                &format!("{path}.{k}"),
+                &format!("one of the fields {}", fields.join(", ")),
+            ));
         }
         Ok(Obj { map, path })
     }
@@ -45,15 +48,27 @@ impl<'a> Obj<'a> {
         self.get(key).ok_or_else(|| bad(&self.at(key), "a value"))
     }
     pub fn text(&self, key: &str) -> Read<Option<String>> {
-        let Some(v) = self.get(key) else { return Ok(None) };
-        let s = v.as_str().filter(|s| s.len() <= MAX_TEXT).ok_or_else(|| bad(&self.at(key), "text of at most 2000 bytes"))?;
+        let Some(v) = self.get(key) else {
+            return Ok(None);
+        };
+        let s = v
+            .as_str()
+            .filter(|s| s.len() <= MAX_TEXT)
+            .ok_or_else(|| bad(&self.at(key), "text of at most 2000 bytes"))?;
         Ok(Some(s.to_string()))
     }
     fn id(&self, key: &str) -> Read<String> {
-        self.text(key)?.filter(|s| !s.is_empty()).ok_or_else(|| bad(&self.at(key), "a non-empty ID"))
+        self.text(key)?
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| bad(&self.at(key), "a non-empty ID"))
     }
     pub fn count(&self, key: &str) -> Read<Option<u64>> {
-        self.get(key).map(|v| v.as_u64().ok_or_else(|| bad(&self.at(key), "a whole number"))).transpose()
+        self.get(key)
+            .map(|v| {
+                v.as_u64()
+                    .ok_or_else(|| bad(&self.at(key), "a whole number"))
+            })
+            .transpose()
     }
     fn px(&self, key: &str) -> Read<Option<Unit>> {
         self.get(key).map(|v| px(v, &self.at(key))).transpose()
@@ -61,8 +76,13 @@ impl<'a> Obj<'a> {
     /// A width and height given together, rounded up to 1/32 px so centres are exact.
     fn size(&self, w: &str, h: &str) -> Read<Option<(Unit, Unit)>> {
         let side = |key: &str| -> Read<Option<Unit>> {
-            let Some(v) = self.get(key) else { return Ok(None) };
-            let n = v.as_f64().filter(|n| (0.0..=10_000.0).contains(n)).ok_or_else(|| bad(&self.at(key), "a length from 0 to 10000"))?;
+            let Some(v) = self.get(key) else {
+                return Ok(None);
+            };
+            let n = v
+                .as_f64()
+                .filter(|n| (0.0..=10_000.0).contains(n))
+                .ok_or_else(|| bad(&self.at(key), "a length from 0 to 10000"))?;
             Ok(Some((n * f64::from(PX) / 2.0).ceil() as Unit * 2))
         };
         match (side(w)?, side(h)?) {
@@ -72,14 +92,23 @@ impl<'a> Obj<'a> {
         }
     }
     fn list<T>(&self, key: &str, read: impl Fn(&'a Value, String) -> Read<T>) -> Read<Vec<T>> {
-        let Some(v) = self.get(key) else { return Ok(vec![]) };
+        let Some(v) = self.get(key) else {
+            return Ok(vec![]);
+        };
         let items = v.as_array().ok_or_else(|| bad(&self.at(key), "a list"))?;
-        items.iter().enumerate().map(|(i, v)| read(v, format!("{}[{i}]", self.at(key)))).collect()
+        items
+            .iter()
+            .enumerate()
+            .map(|(i, v)| read(v, format!("{}[{i}]", self.at(key))))
+            .collect()
     }
 }
 
 fn px(v: &Value, path: &str) -> Read<Unit> {
-    let n = v.as_f64().filter(|n| n.abs() <= MAX_PX).ok_or_else(|| bad(path, "a length in px"))?;
+    let n = v
+        .as_f64()
+        .filter(|n| n.abs() <= MAX_PX)
+        .ok_or_else(|| bad(path, "a length in px"))?;
     let units = n * f64::from(PX);
     if units.fract() != 0.0 {
         return Err(bad(path, "a multiple of 1/64 px"));
@@ -88,7 +117,11 @@ fn px(v: &Value, path: &str) -> Read<Unit> {
 }
 
 fn num(v: Unit) -> Value {
-    if v % PX == 0 { json!(v / PX) } else { Value::Number(Number::from_f64(f64::from(v) / f64::from(PX)).unwrap()) }
+    if v % PX == 0 {
+        json!(v / PX)
+    } else {
+        Value::Number(Number::from_f64(f64::from(v) / f64::from(PX)).unwrap())
+    }
 }
 
 fn direction(v: &str, path: &str) -> Read<Direction> {
@@ -113,7 +146,11 @@ fn shape(o: &Obj) -> Read<Option<Shape>> {
 }
 
 fn new_node(v: &Value, path: String) -> Read<NewNode> {
-    let o = Obj::new(v, path, &["id", "label", "shape", "group", "width", "height"])?;
+    let o = Obj::new(
+        v,
+        path,
+        &["id", "label", "shape", "group", "width", "height"],
+    )?;
     Ok(NewNode {
         id: o.id("id")?,
         label: o.text("label")?.unwrap_or_default(),
@@ -126,11 +163,22 @@ fn new_node(v: &Value, path: String) -> Read<NewNode> {
 fn node(v: &Value, path: String) -> Read<Node> {
     let n = new_node(v, path)?;
     let (width, height) = n.size.unwrap_or_else(|| metrics::node(&n.label, n.shape));
-    Ok(Node { id: n.id, label: n.label, shape: n.shape, group: n.group, width, height })
+    Ok(Node {
+        id: n.id,
+        label: n.label,
+        shape: n.shape,
+        group: n.group,
+        width,
+        height,
+    })
 }
 
 fn new_edge(v: &Value, path: String) -> Read<NewEdge> {
-    let o = Obj::new(v, path, &["id", "from", "to", "label", "labelWidth", "labelHeight"])?;
+    let o = Obj::new(
+        v,
+        path,
+        &["id", "from", "to", "label", "labelWidth", "labelHeight"],
+    )?;
     Ok(NewEdge {
         id: o.id("id")?,
         from: o.id("from")?,
@@ -142,13 +190,29 @@ fn new_edge(v: &Value, path: String) -> Read<NewEdge> {
 
 fn edge(v: &Value, path: String) -> Read<Edge> {
     let e = new_edge(v, path)?;
-    let (label_width, label_height) = if e.label.is_empty() { (0, 0) } else { e.size.unwrap_or_else(|| metrics::edge(&e.label)) };
-    Ok(Edge { id: e.id, from: e.from, to: e.to, label: e.label, label_width, label_height })
+    let (label_width, label_height) = if e.label.is_empty() {
+        (0, 0)
+    } else {
+        e.size.unwrap_or_else(|| metrics::edge(&e.label))
+    };
+    Ok(Edge {
+        id: e.id,
+        from: e.from,
+        to: e.to,
+        label: e.label,
+        label_width,
+        label_height,
+    })
 }
 
 fn frame_of(o: &Obj) -> Read<Frame> {
     let get = |k: &str| o.px(k)?.ok_or_else(|| bad(&o.at(k), "a length in px"));
-    let f = Frame { x: get("x")?, y: get("y")?, w: get("width")?, h: get("height")? };
+    let f = Frame {
+        x: get("x")?,
+        y: get("y")?,
+        w: get("width")?,
+        h: get("height")?,
+    };
     if f.w < 0 || f.h < 0 || f.w % 2 != 0 || f.h % 2 != 0 {
         return Err(bad(&o.path, "a box whose sides are multiples of 1/32 px"));
     }
@@ -166,10 +230,16 @@ fn keyed_frame(v: &Value, path: String) -> Read<(String, Frame)> {
 
 fn route_of(o: &Obj) -> Read<Route> {
     let points = o.list("points", |v, path| {
-        let p = v.as_array().filter(|p| p.len() == 2).ok_or_else(|| bad(&path, "[x, y]"))?;
+        let p = v
+            .as_array()
+            .filter(|p| p.len() == 2)
+            .ok_or_else(|| bad(&path, "[x, y]"))?;
         Ok((px(&p[0], &path)?, px(&p[1], &path)?))
     })?;
-    let label = o.get("label").map(|v| frame(v, o.at("label"))).transpose()?;
+    let label = o
+        .get("label")
+        .map(|v| frame(v, o.at("label")))
+        .transpose()?;
     Ok(Route { points, label })
 }
 
@@ -178,7 +248,11 @@ fn frame_json(f: &Frame) -> Value {
 }
 
 fn route_json(r: &Route) -> Value {
-    let points: Vec<Value> = r.points.iter().map(|&(x, y): &Point| json!([num(x), num(y)])).collect();
+    let points: Vec<Value> = r
+        .points
+        .iter()
+        .map(|&(x, y): &Point| json!([num(x), num(y)]))
+        .collect();
     json!({ "points": points, "label": r.label.as_ref().map(frame_json) })
 }
 
@@ -191,12 +265,17 @@ impl Graph {
     pub fn from_json(v: &Value, path: &str) -> Read<Graph> {
         let o = Obj::new(v, path, &["direction", "nodes", "edges", "groups"])?;
         Ok(Graph {
-            direction: o.text("direction")?.map_or(Ok(Direction::TopBottom), |d| direction(&d, &o.at("direction")))?,
+            direction: o.text("direction")?.map_or(Ok(Direction::TopBottom), |d| {
+                direction(&d, &o.at("direction"))
+            })?,
             nodes: o.list("nodes", node)?,
             edges: o.list("edges", edge)?,
             groups: o.list("groups", |v, path| {
                 let o = Obj::new(v, path, &["id", "label"])?;
-                Ok(Group { id: o.id("id")?, label: o.text("label")?.unwrap_or_default() })
+                Ok(Group {
+                    id: o.id("id")?,
+                    label: o.text("label")?.unwrap_or_default(),
+                })
             })?,
         })
     }
@@ -232,7 +311,10 @@ fn edge_json(e: &Edge) -> Value {
 impl Scene {
     pub fn to_json(&self, g: &Graph) -> Value {
         let boxes = |ids: Vec<&String>, frames: &[Frame]| -> Vec<Value> {
-            ids.into_iter().zip(frames).map(|(id, f)| with_id(id, frame_json(f))).collect()
+            ids.into_iter()
+                .zip(frames)
+                .map(|(id, f)| with_id(id, frame_json(f)))
+                .collect()
         };
         json!({
             "nodes": boxes(g.nodes.iter().map(|n| &n.id).collect(), &self.nodes),
@@ -240,7 +322,7 @@ impl Scene {
             "edges": g.edges.iter().zip(&self.edges).map(|(e, r)| with_id(&e.id, route_json(r))).collect::<Vec<_>>(),
         })
     }
-    fn from_json(v: &Value, path: &str, g: &Graph) -> Read<Scene> {
+    pub fn from_json(v: &Value, path: &str, g: &Graph) -> Read<Scene> {
         let o = Obj::new(v, path, &["nodes", "edges", "groups"])?;
         let nodes = o.list("nodes", keyed_frame)?;
         let groups = o.list("groups", keyed_frame)?;
@@ -255,9 +337,21 @@ impl Scene {
             Ok(items.into_iter().map(|x| x.1).collect())
         }
         Ok(Scene {
-            nodes: aligned(nodes, g.nodes.iter().map(|n| &n.id).collect(), o.at("nodes"))?,
-            groups: aligned(groups, g.groups.iter().map(|n| &n.id).collect(), o.at("groups"))?,
-            edges: aligned(edges, g.edges.iter().map(|n| &n.id).collect(), o.at("edges"))?,
+            nodes: aligned(
+                nodes,
+                g.nodes.iter().map(|n| &n.id).collect(),
+                o.at("nodes"),
+            )?,
+            groups: aligned(
+                groups,
+                g.groups.iter().map(|n| &n.id).collect(),
+                o.at("groups"),
+            )?,
+            edges: aligned(
+                edges,
+                g.edges.iter().map(|n| &n.id).collect(),
+                o.at("edges"),
+            )?,
         })
     }
 }
@@ -280,9 +374,18 @@ impl Document {
         }
         let graph = Graph::from_json(o.need("graph")?, &o.at("graph"))?;
         let scene = Scene::from_json(o.need("scene")?, &o.at("scene"), &graph)?;
-        let doc = Document { tx: o.count("tx")?.ok_or_else(|| bad(&o.at("tx"), "a whole number"))?, graph, scene };
+        let doc = Document {
+            tx: o
+                .count("tx")?
+                .ok_or_else(|| bad(&o.at("tx"), "a whole number"))?,
+            graph,
+            scene,
+        };
         if o.text("digest")? != Some(doc.digest()) {
-            return Err(Failure::new(Code::InvalidDocument, "the digest does not match the document's content"));
+            return Err(Failure::new(
+                Code::InvalidDocument,
+                "the digest does not match the document's content",
+            ));
         }
         doc.verify()?;
         Ok(doc)
@@ -291,7 +394,11 @@ impl Document {
 
 pub fn edits(v: &Value, path: &str) -> Read<Vec<Edit>> {
     let items = v.as_array().ok_or_else(|| bad(path, "a list of edits"))?;
-    items.iter().enumerate().map(|(i, v)| edit(v, format!("{path}[{i}]"))).collect()
+    items
+        .iter()
+        .enumerate()
+        .map(|(i, v)| edit(v, format!("{path}[{i}]")))
+        .collect()
 }
 
 fn edit(v: &Value, path: String) -> Read<Edit> {
@@ -301,16 +408,32 @@ fn edit(v: &Value, path: String) -> Read<Edit> {
         "updateNode" => &["op", "id", "label", "shape", "width", "height"],
         "removeNode" | "removeEdge" => &["op", "id"],
         "addEdge" => &["op", "edge"],
-        "updateEdge" => &["op", "id", "label", "labelWidth", "labelHeight", "from", "to"],
+        "updateEdge" => &[
+            "op",
+            "id",
+            "label",
+            "labelWidth",
+            "labelHeight",
+            "from",
+            "to",
+        ],
         "splitEdge" => &["op", "edge", "node", "newEdge"],
-        _ => return Err(bad(&format!("{path}.op"), "addNode, updateNode, removeNode, addEdge, updateEdge, removeEdge or splitEdge")),
+        _ => {
+            return Err(bad(
+                &format!("{path}.op"),
+                "addNode, updateNode, removeNode, addEdge, updateEdge, removeEdge or splitEdge",
+            ));
+        }
     };
     let o = Obj::new(v, path, fields)?;
     Ok(match op {
         "addNode" => Edit::AddNode(new_node(o.need("node")?, o.at("node"))?),
-        "updateNode" => {
-            Edit::UpdateNode { id: o.id("id")?, label: o.text("label")?, shape: shape(&o)?, size: o.size("width", "height")? }
-        }
+        "updateNode" => Edit::UpdateNode {
+            id: o.id("id")?,
+            label: o.text("label")?,
+            shape: shape(&o)?,
+            size: o.size("width", "height")?,
+        },
         "removeNode" => Edit::RemoveNode { id: o.id("id")? },
         "addEdge" => Edit::AddEdge(new_edge(o.need("edge")?, o.at("edge"))?),
         "updateEdge" => Edit::UpdateEdge {
@@ -344,11 +467,20 @@ fn changes_json<T>(list: &[Change<T>], item: impl Fn(&T) -> Value) -> Vec<Value>
     list.iter().map(one).collect()
 }
 
-fn changes<T>(o: &Obj, key: &str, item: impl Fn(&Value, String) -> Read<T>) -> Read<Vec<Change<T>>> {
+fn changes<T>(
+    o: &Obj,
+    key: &str,
+    item: impl Fn(&Value, String) -> Read<T>,
+) -> Read<Vec<Change<T>>> {
     o.list(key, |v, path| {
         let c = Obj::new(v, path, &["id", "index", "before", "after"])?;
         let side = |k: &str| c.get(k).map(|v| item(v, c.at(k))).transpose();
-        let change = Change { id: c.id("id")?, index: c.count("index")?.map(|i| i as usize), before: side("before")?, after: side("after")? };
+        let change = Change {
+            id: c.id("id")?,
+            index: c.count("index")?.map(|i| i as usize),
+            before: side("before")?,
+            after: side("after")?,
+        };
         if change.before.is_none() && change.after.is_none() {
             return Err(bad(&c.path, "before or after"));
         }
@@ -392,9 +524,26 @@ impl ChangeSet {
     }
     /// Reads a change set. The summary is derived, so it is not read back.
     pub fn from_json(v: &Value, path: &str) -> Read<ChangeSet> {
-        let o = Obj::new(v, path, &["kind", "baseTx", "tx", "baseDigest", "digest", "graph", "scene", "summary"])?;
+        let o = Obj::new(
+            v,
+            path,
+            &[
+                "kind",
+                "baseTx",
+                "tx",
+                "baseDigest",
+                "digest",
+                "graph",
+                "scene",
+                "summary",
+            ],
+        )?;
         let graph = Obj::new(o.need("graph")?, o.at("graph"), &["nodes", "edges"])?;
-        let scene = Obj::new(o.need("scene")?, o.at("scene"), &["nodes", "edges", "groups"])?;
+        let scene = Obj::new(
+            o.need("scene")?,
+            o.at("scene"),
+            &["nodes", "edges", "groups"],
+        )?;
         let count = |k: &str| o.count(k)?.ok_or_else(|| bad(&o.at(k), "a whole number"));
         Ok(ChangeSet {
             kind: match o.id("kind")?.as_str() {
@@ -410,9 +559,12 @@ impl ChangeSet {
             nodes: changes(&graph, "nodes", node)?,
             edges: changes(&graph, "edges", edge)?,
             boxes: changes(&scene, "nodes", frame)?,
-            routes: changes(&scene, "edges", |v, path| route_of(&Obj::new(v, path, &["points", "label"])?))?,
+            routes: changes(&scene, "edges", |v, path| {
+                route_of(&Obj::new(v, path, &["points", "label"])?)
+            })?,
             groups: changes(&scene, "groups", frame)?,
             crossings: (0, 0),
+            obliged: vec![],
         })
     }
 }

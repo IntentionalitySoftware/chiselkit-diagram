@@ -43,7 +43,11 @@ impl Partial {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Refusal {
     /// No admissible place or path for these items.
-    Unsatisfied { nodes: Vec<usize>, edges: Vec<usize>, faults: Vec<Violation> },
+    Unsatisfied {
+        nodes: Vec<usize>,
+        edges: Vec<usize>,
+        faults: Vec<Violation>,
+    },
     WorkLimit,
     /// The scene spans more grid than fits in memory.
     TooLarge,
@@ -67,7 +71,10 @@ impl Solver<'_> {
 
     fn crossings(&self, e: usize, r: &Route) -> i64 {
         let others = self.b.routes.iter().enumerate().filter(|&(k, _)| k != e);
-        others.filter_map(|(_, o)| o.as_ref()).map(|o| i64::from(crossings(r, o).0)).sum()
+        others
+            .filter_map(|(_, o)| o.as_ref())
+            .map(|o| i64::from(crossings(r, o).0))
+            .sum()
     }
 
     /// What it costs to change edge `f`.
@@ -76,7 +83,11 @@ impl Solver<'_> {
             return 0;
         }
         let (s, t) = self.b.ends[f];
-        if self.site[s] || self.site[t] { DISPLACED_SIBLING } else { DISPLACED }
+        if self.site[s] || self.site[t] {
+            DISPLACED_SIBLING
+        } else {
+            DISPLACED
+        }
     }
 
     fn price(&self, e: usize, r: &Route) -> i64 {
@@ -110,12 +121,24 @@ impl Solver<'_> {
                 continue;
             }
             forced += 1;
-            let plan = if forced > limit { None } else { self.r.force(&self.b, e) };
+            let plan = if forced > limit {
+                None
+            } else {
+                self.r.force(&self.b, e)
+            };
             let Some(p) = plan else {
-                return Err(Refusal::Unsatisfied { nodes: vec![], edges: vec![e], faults: vec![] });
+                return Err(Refusal::Unsatisfied {
+                    nodes: vec![],
+                    edges: vec![e],
+                    faults: vec![],
+                });
             };
             for k in 0..self.b.routes.len() {
-                if k != e && self.b.routes[k].as_ref().is_some_and(|o| conflict(&p.route, o)) {
+                if k != e
+                    && self.b.routes[k]
+                        .as_ref()
+                        .is_some_and(|o| conflict(&p.route, o))
+                {
                     self.penalise(k);
                     self.b.set_route(k, None);
                     queue.push_back(k);
@@ -150,7 +173,9 @@ impl Solver<'_> {
                 if self.r.work > POLISH_LIMIT {
                     return;
                 }
-                let Some(old) = self.b.set_route(e, None) else { continue };
+                let Some(old) = self.b.set_route(e, None) else {
+                    continue;
+                };
                 let (base, price) = (self.base[e], self.price(e, &old));
                 match self.r.route(&self.b, e) {
                     Some(p) if i64::from(p.cost) < price => {
@@ -171,7 +196,9 @@ impl Solver<'_> {
                     if f == e || f > e && edges.contains(&f) {
                         continue;
                     }
-                    let (Some(a), Some(z)) = (&self.b.routes[e], &self.b.routes[f]) else { continue };
+                    let (Some(a), Some(z)) = (&self.b.routes[e], &self.b.routes[f]) else {
+                        continue;
+                    };
                     if crossings(a, z).0 > 0 && self.swap(e, f) {
                         better = true;
                     }
@@ -184,7 +211,10 @@ impl Solver<'_> {
     }
 
     fn swap(&mut self, e: usize, f: usize) -> bool {
-        let olds = (self.b.set_route(e, None).unwrap(), self.b.set_route(f, None).unwrap());
+        let olds = (
+            self.b.set_route(e, None).unwrap(),
+            self.b.set_route(f, None).unwrap(),
+        );
         let bases = (self.base[e], self.base[f]);
         let mutual = i64::from(crossings(&olds.0, &olds.1).0 * CROSSING);
         let moved = self.given[f].as_ref() == Some(&olds.1);
@@ -192,7 +222,9 @@ impl Solver<'_> {
         let before = self.price(e, &olds.0) + self.price(f, &olds.1) + mutual - toll;
         let mut best: Option<(i64, [(usize, Plan); 2])> = None;
         for (x, y) in [(e, f), (f, e)] {
-            let Some(p) = self.r.route(&self.b, x) else { continue };
+            let Some(p) = self.r.route(&self.b, x) else {
+                continue;
+            };
             self.put(x, p.clone());
             if let Some(q) = self.r.route(&self.b, y) {
                 let total = i64::from(p.cost) + i64::from(q.cost);
@@ -226,7 +258,13 @@ impl Solver<'_> {
 
     fn missing(&self) -> Vec<usize> {
         let b = &self.b;
-        (0..b.routes.len()).filter(|&e| b.routes[e].is_none() && b.nodes[b.ends[e].0].is_some() && b.nodes[b.ends[e].1].is_some()).collect()
+        (0..b.routes.len())
+            .filter(|&e| {
+                b.routes[e].is_none()
+                    && b.nodes[b.ends[e].0].is_some()
+                    && b.nodes[b.ends[e].1].is_some()
+            })
+            .collect()
     }
 
     /// Cost of every route now on the board, and of every existing one that changed.
@@ -248,40 +286,91 @@ impl Solver<'_> {
 
 /// A node's box with the margin its group keeps around it.
 pub(crate) fn room(r: Rect) -> Rect {
-    Rect { l: r.l - 16 * PX, t: r.t - 32 * PX, r: r.r + 16 * PX, b: r.b + 16 * PX }
+    Rect {
+        l: r.l - 16 * PX,
+        t: r.t - 32 * PX,
+        r: r.r + 16 * PX,
+        b: r.b + 16 * PX,
+    }
 }
 
 pub(crate) fn blocks(o: &Route, r: Rect) -> bool {
-    o.points.windows(2).any(|s| enters(s[0], s[1], r)) || o.label.is_some_and(|l| l.rect().overlaps(r))
+    o.points.windows(2).any(|s| enters(s[0], s[1], r))
+        || o.label.is_some_and(|l| l.rect().overlaps(r))
 }
 
 fn board<'a>(graph: &'a Graph, p: &Partial) -> Option<Board<'a>> {
-    let known = p.nodes.iter().chain(&p.groups).chain(&p.hints).flatten().map(|f| f.rect());
+    let known = p
+        .nodes
+        .iter()
+        .chain(&p.groups)
+        .chain(&p.hints)
+        .flatten()
+        .map(|f| f.rect());
     let lines = p.routes.iter().flatten().flat_map(|r| {
-        r.points.iter().map(|&q| crate::geom::span(q, q)).chain(r.label.map(|l| l.rect()))
+        r.points
+            .iter()
+            .map(|&q| crate::geom::span(q, q))
+            .chain(r.label.map(|l| l.rect()))
     });
-    let bounds = known.chain(lines).reduce(Rect::union).unwrap_or(Rect { l: 0, t: 0, r: 0, b: 0 });
+    let bounds = known.chain(lines).reduce(Rect::union).unwrap_or(Rect {
+        l: 0,
+        t: 0,
+        r: 0,
+        b: 0,
+    });
     let mut margin = 160 * PX;
-    for (n, _) in graph.nodes.iter().zip(&p.nodes).filter(|(_, f)| f.is_none()) {
+    for (n, _) in graph
+        .nodes
+        .iter()
+        .zip(&p.nodes)
+        .filter(|(_, f)| f.is_none())
+    {
         margin += n.width.max(n.height);
     }
-    for (e, _) in graph.edges.iter().zip(&p.routes).filter(|(_, r)| r.is_none()) {
+    for (e, _) in graph
+        .edges
+        .iter()
+        .zip(&p.routes)
+        .filter(|(_, r)| r.is_none())
+    {
         margin = margin.max(e.label_width + 160 * PX);
     }
-    let mut xs: Vec<Unit> = p.nodes.iter().chain(&p.hints).flatten().map(|f| f.x).collect();
-    let mut ys: Vec<Unit> = p.nodes.iter().chain(&p.hints).flatten().map(|f| f.y).collect();
+    let mut xs: Vec<Unit> = p
+        .nodes
+        .iter()
+        .chain(&p.hints)
+        .flatten()
+        .map(|f| f.x)
+        .collect();
+    let mut ys: Vec<Unit> = p
+        .nodes
+        .iter()
+        .chain(&p.hints)
+        .flatten()
+        .map(|f| f.y)
+        .collect();
     for q in p.routes.iter().flatten().flat_map(|r| &r.points) {
         xs.push(q.0);
         ys.push(q.1);
     }
-    Some(Board::new(graph, Grid::new(xs, ys, bounds.pad(margin), GRID_LIMIT)?))
+    Some(Board::new(
+        graph,
+        Grid::new(xs, ys, bounds.pad(margin), GRID_LIMIT)?,
+    ))
 }
 
 /// Fills in everything `given` leaves open and checks the result.
 pub fn complete(graph: &Graph, given: &Partial, polish: usize) -> Result<Scene, Refusal> {
     let b = board(graph, given).ok_or(Refusal::TooLarge)?;
     let cells = b.grid.bends.len();
-    let mut s = Solver { b, r: Router::default(), base: vec![0; graph.edges.len()], given: given.routes.clone(), site: given.nodes.iter().map(|f| f.is_none()).collect() };
+    let mut s = Solver {
+        b,
+        r: Router::default(),
+        base: vec![0; graph.edges.len()],
+        given: given.routes.clone(),
+        site: given.nodes.iter().map(|f| f.is_none()).collect(),
+    };
     for (&(a, z), r) in s.b.ends.iter().zip(&given.routes) {
         if r.is_none() {
             (s.site[a], s.site[z]) = (true, true);
@@ -303,11 +392,21 @@ pub fn complete(graph: &Graph, given: &Partial, polish: usize) -> Result<Scene, 
     for (e, r) in given.routes.iter().enumerate() {
         s.b.set_route(e, r.clone());
     }
-    let mut touched: Vec<usize> = (0..graph.edges.len()).filter(|&e| s.b.routes[e].is_none()).collect();
+    let mut touched: Vec<usize> = (0..graph.edges.len())
+        .filter(|&e| s.b.routes[e].is_none())
+        .collect();
     loop {
-        let open: Vec<usize> = (0..graph.nodes.len()).filter(|&n| s.b.nodes[n].is_none()).collect();
-        let linked = |n: usize| s.b.ends.iter().any(|&(a, z)| a == n && s.b.nodes[z].is_some() || z == n && s.b.nodes[a].is_some());
-        let Some(&n) = open.iter().find(|&&n| linked(n)).or(open.first()) else { break };
+        let open: Vec<usize> = (0..graph.nodes.len())
+            .filter(|&n| s.b.nodes[n].is_none())
+            .collect();
+        let linked = |n: usize| {
+            s.b.ends
+                .iter()
+                .any(|&(a, z)| a == n && s.b.nodes[z].is_some() || z == n && s.b.nodes[a].is_some())
+        };
+        let Some(&n) = open.iter().find(|&&n| linked(n)).or(open.first()) else {
+            break;
+        };
         s.settle(n, given.hints[n])?;
     }
     touched.extend(s.route_all(s.missing())?);
@@ -325,16 +424,42 @@ pub fn complete(graph: &Graph, given: &Partial, polish: usize) -> Result<Scene, 
         v.sort_unstable();
         v.dedup();
     }
-    Err(Refusal::Unsatisfied { nodes, edges, faults })
+    Err(Refusal::Unsatisfied {
+        nodes,
+        edges,
+        faults,
+    })
 }
 
 /// Lays the whole graph out from nothing.
 pub fn fresh(graph: &Graph, placer: &dyn Placer) -> Result<Scene, Refusal> {
-    let mut last = Refusal::Unsatisfied { nodes: vec![], edges: vec![], faults: vec![] };
+    let mut last = Refusal::Unsatisfied {
+        nodes: vec![],
+        edges: vec![],
+        faults: vec![],
+    };
     for (nodes, ranks) in [(40, 64), (56, 96), (80, 144)] {
-        let Some(p) = placer.place(graph, Spacing { nodes: nodes * PX, ranks: ranks * PX }) else { continue };
+        let Some(p) = placer.place(
+            graph,
+            Spacing {
+                nodes: nodes * PX,
+                ranks: ranks * PX,
+            },
+        ) else {
+            continue;
+        };
         let snap = |v: Unit| (v + PITCH / 2).div_euclid(PITCH) * PITCH;
-        let frames: Vec<Frame> = p.nodes.iter().zip(&graph.nodes).map(|(f, n)| Frame { x: snap(f.x), y: snap(f.y), w: n.width, h: n.height }).collect();
+        let frames: Vec<Frame> = p
+            .nodes
+            .iter()
+            .zip(&graph.nodes)
+            .map(|(f, n)| Frame {
+                x: snap(f.x),
+                y: snap(f.y),
+                w: n.width,
+                h: n.height,
+            })
+            .collect();
         let mut zones: Vec<Rect> = p.groups.iter().map(|f| f.rect()).collect();
         for (i, f) in frames.iter().enumerate() {
             if let Some(g) = graph.group_of(i) {
@@ -343,8 +468,18 @@ pub fn fresh(graph: &Graph, placer: &dyn Placer) -> Result<Scene, Refusal> {
         }
         let groups = zones.iter().zip(&graph.groups).map(|(z, g)| {
             let min = metrics::header(&g.label).0 + 16 * PX;
-            let f = Rect { l: z.l & !1, t: z.t & !1, r: (z.r + 1) & !1, b: (z.b + 1) & !1 }.frame();
-            Some(Frame { w: f.w.max(min), h: f.h.max(32 * PX), ..f })
+            let f = Rect {
+                l: z.l & !1,
+                t: z.t & !1,
+                r: (z.r + 1) & !1,
+                b: (z.b + 1) & !1,
+            }
+            .frame();
+            Some(Frame {
+                w: f.w.max(min),
+                h: f.h.max(32 * PX),
+                ..f
+            })
         });
         let given = Partial {
             groups: groups.collect(),

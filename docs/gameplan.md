@@ -2,7 +2,7 @@
 
 **16 Dec 2026 UTC · M0 complete; foundation decision pending**
 
-> Repository note: this is the approved plan as written, published unchanged except that links to private planning documents were removed and internal machine and model scheduling details were trimmed. M1 is not authorized. M0 evidence lives in [`research/m0/`](../research/m0/) and the reports in this folder.
+> Repository note: this is the approved plan as written, published unchanged except that links to private planning documents were removed and internal machine and model scheduling details were trimmed. The plan predates M1, which has since been approved and started with the editing core; see [M1](m1-incremental-editing.md) for what exists. M0 evidence lives in [`research/m0/`](../research/m0/) and the reports in this folder.
 
 **Build an editable graph, not a Mermaid renderer.** Start with flowcharts and service dependency diagrams. An agent should be able to say “put a review step on the rejected branch,” preview precisely what will move, commit once, and undo without overwriting a teammate. SVG and Canvas show the same routed scene. Mermaid exchanges the graph; it does not own the document.
 

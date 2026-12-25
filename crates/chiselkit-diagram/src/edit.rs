@@ -11,15 +11,35 @@ use crate::model::{Edge, Graph, Node, Shape, metrics};
 pub enum Edit {
     AddNode(NewNode),
     /// Absent fields keep their value.
-    UpdateNode { id: String, label: Option<String>, shape: Option<Shape>, size: Option<(Unit, Unit)> },
+    UpdateNode {
+        id: String,
+        label: Option<String>,
+        shape: Option<Shape>,
+        size: Option<(Unit, Unit)>,
+    },
     /// Refused while any edge is attached.
-    RemoveNode { id: String },
+    RemoveNode {
+        id: String,
+    },
     AddEdge(NewEdge),
-    UpdateEdge { id: String, label: Option<String>, size: Option<(Unit, Unit)>, from: Option<String>, to: Option<String> },
-    RemoveEdge { id: String },
+    UpdateEdge {
+        id: String,
+        label: Option<String>,
+        size: Option<(Unit, Unit)>,
+        from: Option<String>,
+        to: Option<String>,
+    },
+    RemoveEdge {
+        id: String,
+    },
     /// Puts `node` on an edge. The edge keeps its ID and label and now ends at the
     /// node; `rest` continues to the old target.
-    SplitEdge { edge: String, node: NewNode, rest: String, rest_label: String },
+    SplitEdge {
+        edge: String,
+        node: NewNode,
+        rest: String,
+        rest_label: String,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -47,11 +67,16 @@ fn missing(kind: &str, id: &str) -> Failure {
 }
 
 fn taken(kind: &str, id: &str) -> Failure {
-    Failure::new(Code::InvalidEdit, format!("{kind} {id:?} already exists")).with(json!({ kind: id }))
+    Failure::new(Code::InvalidEdit, format!("{kind} {id:?} already exists"))
+        .with(json!({ kind: id }))
 }
 
 fn label_size(label: &str, size: Option<(Unit, Unit)>) -> (Unit, Unit) {
-    if label.is_empty() { (0, 0) } else { size.unwrap_or_else(|| metrics::edge(label)) }
+    if label.is_empty() {
+        (0, 0)
+    } else {
+        size.unwrap_or_else(|| metrics::edge(label))
+    }
 }
 
 fn add_node(g: &mut Graph, n: &NewNode) -> Result<(), Failure> {
@@ -62,7 +87,14 @@ fn add_node(g: &mut Graph, n: &NewNode) -> Result<(), Failure> {
         g.group(k).ok_or_else(|| missing("group", k))?;
     }
     let (width, height) = n.size.unwrap_or_else(|| metrics::node(&n.label, n.shape));
-    g.nodes.push(Node { id: n.id.clone(), label: n.label.clone(), shape: n.shape, group: n.group.clone(), width, height });
+    g.nodes.push(Node {
+        id: n.id.clone(),
+        label: n.label.clone(),
+        shape: n.shape,
+        group: n.group.clone(),
+        width,
+        height,
+    });
     Ok(())
 }
 
@@ -74,7 +106,14 @@ fn add_edge(g: &mut Graph, e: &NewEdge) -> Result<(), Failure> {
         g.node(end).ok_or_else(|| missing("node", end))?;
     }
     let (label_width, label_height) = label_size(&e.label, e.size);
-    g.edges.push(Edge { id: e.id.clone(), from: e.from.clone(), to: e.to.clone(), label: e.label.clone(), label_width, label_height });
+    g.edges.push(Edge {
+        id: e.id.clone(),
+        from: e.from.clone(),
+        to: e.to.clone(),
+        label: e.label.clone(),
+        label_width,
+        label_height,
+    });
     Ok(())
 }
 
@@ -82,7 +121,12 @@ fn one(g: &mut Graph, edit: &Edit) -> Result<(), Failure> {
     match edit {
         Edit::AddNode(n) => add_node(g, n),
         Edit::AddEdge(e) => add_edge(g, e),
-        Edit::UpdateNode { id, label, shape, size } => {
+        Edit::UpdateNode {
+            id,
+            label,
+            shape,
+            size,
+        } => {
             let i = g.node(id).ok_or_else(|| missing("node", id))?;
             let n = &mut g.nodes[i];
             let before = n.clone();
@@ -103,15 +147,30 @@ fn one(g: &mut Graph, edit: &Edit) -> Result<(), Failure> {
         }
         Edit::RemoveNode { id } => {
             let i = g.node(id).ok_or_else(|| missing("node", id))?;
-            let edges: Vec<&str> = g.edges.iter().filter(|e| e.from == *id || e.to == *id).map(|e| e.id.as_str()).collect();
+            let edges: Vec<&str> = g
+                .edges
+                .iter()
+                .filter(|e| e.from == *id || e.to == *id)
+                .map(|e| e.id.as_str())
+                .collect();
             if !edges.is_empty() {
                 let details = json!({ "node": id, "edges": edges });
-                return Err(Failure::new(Code::InvalidEdit, format!("node {id:?} still has edges attached")).with(details));
+                return Err(Failure::new(
+                    Code::InvalidEdit,
+                    format!("node {id:?} still has edges attached"),
+                )
+                .with(details));
             }
             g.nodes.remove(i);
             Ok(())
         }
-        Edit::UpdateEdge { id, label, size, from, to } => {
+        Edit::UpdateEdge {
+            id,
+            label,
+            size,
+            from,
+            to,
+        } => {
             let i = g.edge(id).ok_or_else(|| missing("edge", id))?;
             for end in [from, to].into_iter().flatten() {
                 g.node(end).ok_or_else(|| missing("node", end))?;
@@ -136,7 +195,12 @@ fn one(g: &mut Graph, edit: &Edit) -> Result<(), Failure> {
             g.edges.remove(i);
             Ok(())
         }
-        Edit::SplitEdge { edge, node, rest, rest_label } => {
+        Edit::SplitEdge {
+            edge,
+            node,
+            rest,
+            rest_label,
+        } => {
             let i = g.edge(edge).ok_or_else(|| missing("edge", edge))?;
             if g.edge(rest).is_some() {
                 return Err(taken("edge", rest));
@@ -148,7 +212,16 @@ fn one(g: &mut Graph, edit: &Edit) -> Result<(), Failure> {
             }
             add_node(g, &node)?;
             let to = std::mem::replace(&mut g.edges[i].to, node.id.clone());
-            add_edge(g, &NewEdge { id: rest.clone(), from: node.id, to, label: rest_label.clone(), size: None })
+            add_edge(
+                g,
+                &NewEdge {
+                    id: rest.clone(),
+                    from: node.id,
+                    to,
+                    label: rest_label.clone(),
+                    size: None,
+                },
+            )
         }
     }
 }

@@ -66,10 +66,18 @@ impl Lane {
             Direction::LeftRight => (r.l, r.r, r.t, r.b),
             Direction::RightLeft => (-r.r, -r.l, r.t, r.b),
         };
-        Lane { start, end, left, right }
+        Lane {
+            start,
+            end,
+            left,
+            right,
+        }
     }
     fn near(self, o: Lane) -> bool {
-        self.start < o.end + GAP && o.start < self.end + GAP && self.left < o.right + GAP && o.left < self.right + GAP
+        self.start < o.end + GAP
+            && o.start < self.end + GAP
+            && self.left < o.right + GAP
+            && o.left < self.right + GAP
     }
     fn middle(self) -> Unit {
         self.start / 2 + self.end / 2
@@ -78,7 +86,8 @@ impl Lane {
 
 /// Moves a box so it starts at or after `start`, with its centre on the grid.
 fn begin(d: Direction, f: Frame, start: Unit) -> Frame {
-    let up = |v: Unit| v.div_euclid(PITCH) * PITCH + if v.rem_euclid(PITCH) > 0 { PITCH } else { 0 };
+    let up =
+        |v: Unit| v.div_euclid(PITCH) * PITCH + if v.rem_euclid(PITCH) > 0 { PITCH } else { 0 };
     let c = up(start + depth(d, f) / 2);
     match d {
         Direction::TopBottom => Frame { y: c, ..f },
@@ -89,7 +98,9 @@ fn begin(d: Direction, f: Frame, start: Unit) -> Frame {
 }
 
 fn axis(lo: Unit, hi: Unit) -> Vec<Unit> {
-    (lo.div_euclid(PITCH) + 1..=hi.div_euclid(PITCH)).map(|k| k * PITCH).collect()
+    (lo.div_euclid(PITCH) + 1..=hi.div_euclid(PITCH))
+        .map(|k| k * PITCH)
+        .collect()
 }
 
 impl Solver<'_> {
@@ -99,15 +110,40 @@ impl Solver<'_> {
         let (w, h) = (node.width, node.height);
         let links: Vec<Link> = (0..self.b.ends.len())
             .filter_map(|edge| match self.b.ends[edge] {
-                (s, t) if s == n && t != n && self.b.nodes[t].is_some() => Some(Link { edge, peer: t, incoming: false }),
-                (s, t) if t == n && s != n && self.b.nodes[s].is_some() => Some(Link { edge, peer: s, incoming: true }),
+                (s, t) if s == n && t != n && self.b.nodes[t].is_some() => Some(Link {
+                    edge,
+                    peer: t,
+                    incoming: false,
+                }),
+                (s, t) if t == n && s != n && self.b.nodes[s].is_some() => Some(Link {
+                    edge,
+                    peer: s,
+                    incoming: true,
+                }),
                 _ => None,
             })
             .collect();
         let known: Vec<Rect> = self.b.nodes.iter().flatten().map(|f| f.rect()).collect();
-        let whole = known.iter().copied().reduce(Rect::union).unwrap_or(Rect { l: 0, t: 0, r: 0, b: 0 });
-        let near = links.iter().map(|l| self.b.nodes[l.peer].unwrap().rect()).chain(hint.map(|f| f.rect())).reduce(Rect::union);
-        let around = |r: Rect| Rect { l: r.l - w, r: r.r + w, t: r.t - h, b: r.b + h }.pad(120 * PX);
+        let whole = known.iter().copied().reduce(Rect::union).unwrap_or(Rect {
+            l: 0,
+            t: 0,
+            r: 0,
+            b: 0,
+        });
+        let near = links
+            .iter()
+            .map(|l| self.b.nodes[l.peer].unwrap().rect())
+            .chain(hint.map(|f| f.rect()))
+            .reduce(Rect::union);
+        let around = |r: Rect| {
+            Rect {
+                l: r.l - w,
+                r: r.r + w,
+                t: r.t - h,
+                b: r.b + h,
+            }
+            .pad(120 * PX)
+        };
         let mut finals = Vec::new();
         let mut windows = vec![near.unwrap_or(whole)];
         if near.is_some() {
@@ -115,12 +151,19 @@ impl Solver<'_> {
         }
         for (i, area) in windows.into_iter().enumerate() {
             let spots = self.spots(n, &links, hint, around(area), whole);
-            let room = if i == 0 { self.make_room(n, &links, hint) } else { vec![] };
+            let room = if i == 0 {
+                self.make_room(n, &links, hint)
+            } else {
+                vec![]
+            };
             self.compare(n, &links, hint, &spots, room, &mut finals);
             if self.over_budget() {
                 return Err(Refusal::WorkLimit);
             }
-            if !finals.is_empty() {
+            // Look further afield only while the choice is to move boxes that have
+            // nothing to do with the edit.
+            let calm = |s: &Site| s.shoves.iter().all(|&(k, _)| self.site[k]);
+            if finals.iter().any(|(_, s)| calm(s)) {
                 break;
             }
         }
@@ -130,7 +173,9 @@ impl Solver<'_> {
         let mut chosen: Option<(i64, Site)> = None;
         for (_, site) in finals.into_iter().take(FINALISTS) {
             let before = (self.b.routes.clone(), self.base.clone());
-            let Some(fixed) = self.adopt(n, &site, &links) else { continue };
+            let Some(fixed) = self.adopt(n, &site, &links) else {
+                continue;
+            };
             let total = fixed.0 + drift(&site, hint) + self.total();
             for (e, r) in before.0.into_iter().enumerate() {
                 if self.b.routes[e] != r {
@@ -138,12 +183,19 @@ impl Solver<'_> {
                 }
             }
             self.base = before.1;
-            self.rollback(Undo { routes: vec![], ..fixed.1 });
+            self.rollback(Undo {
+                routes: vec![],
+                ..fixed.1
+            });
             if chosen.as_ref().is_none_or(|c| total < c.0) {
                 chosen = Some((total, site));
             }
         }
-        let refusal = || Refusal::Unsatisfied { nodes: vec![n], edges: links.iter().map(|l| l.edge).collect(), faults: vec![] };
+        let refusal = || Refusal::Unsatisfied {
+            nodes: vec![n],
+            edges: links.iter().map(|l| l.edge).collect(),
+            faults: vec![],
+        };
         let (_, site) = chosen.ok_or_else(refusal)?;
         self.adopt(n, &site, &links).ok_or_else(refusal)?;
         Ok(())
@@ -157,11 +209,22 @@ impl Solver<'_> {
     }
 
     /// Free spots in a window, cheapest first by a quick estimate.
-    fn spots(&self, n: usize, links: &[Link], hint: Option<Frame>, window: Rect, whole: Rect) -> Vec<(i64, Unit, Unit)> {
+    fn spots(
+        &self,
+        n: usize,
+        links: &[Link],
+        hint: Option<Frame>,
+        window: Rect,
+        whole: Rect,
+    ) -> Vec<(i64, Unit, Unit)> {
         let node = &self.b.graph.nodes[n];
         let (w, h) = (node.width, node.height);
         let mut centres = (axis(window.l, window.r), axis(window.t, window.b));
-        for m in links.iter().map(|l| self.b.nodes[l.peer].unwrap()).chain(hint) {
+        for m in links
+            .iter()
+            .map(|l| self.b.nodes[l.peer].unwrap())
+            .chain(hint)
+        {
             centres.0.push(m.x);
             centres.1.push(m.y);
         }
@@ -176,15 +239,24 @@ impl Solver<'_> {
                 let at = Frame { x, y, w, h };
                 let r = at.rect();
                 // A resized box may keep a tighter fit where it already is.
-                let gap = if hint.is_some_and(|p| (p.x, p.y) == (x, y)) { 16 * PX } else { GAP };
-                if known.iter().any(|k| k.pad(gap).overlaps(r)) || self.b.titles().any(|t| t.pad(PITCH).overlaps(r)) {
+                let gap = if hint.is_some_and(|p| (p.x, p.y) == (x, y)) {
+                    16 * PX
+                } else {
+                    GAP
+                };
+                if known.iter().any(|k| k.pad(gap).overlaps(r))
+                    || self.b.titles().any(|t| t.pad(PITCH).overlaps(r))
+                {
                     continue;
                 }
-                let Some(group) = self.regroup(n, r) else { continue };
+                let Some(group) = self.regroup(n, r) else {
+                    continue;
+                };
                 let mut cost = if group.is_some() { REGROUP } else { 0 };
                 cost += links.iter().map(|l| self.guess(l, at)).sum::<i64>();
                 if let Some(p) = hint {
-                    cost += i64::from(length((x, y), (p.x, p.y))) / if links.is_empty() { 1 } else { 4 };
+                    cost += i64::from(length((x, y), (p.x, p.y)))
+                        / if links.is_empty() { 1 } else { 4 };
                 } else if links.is_empty() {
                     // Nothing to be near: start a new row under the diagram.
                     cost += i64::from(length((x, y), (whole.l + w / 2, whole.b + GAP + h / 2)));
@@ -196,7 +268,8 @@ impl Solver<'_> {
         spots.truncate(1500);
         for (cost, y, x) in &mut spots {
             let r = Frame { x: *x, y: *y, w, h }.rect().pad(PITCH);
-            let hit = (0..self.b.routes.len()).filter(|&e| self.b.routes[e].as_ref().is_some_and(|o| blocks(o, r)));
+            let hit = (0..self.b.routes.len())
+                .filter(|&e| self.b.routes[e].as_ref().is_some_and(|o| blocks(o, r)));
             *cost += hit.map(|e| self.upheaval(e)).sum::<i64>();
         }
         spots.sort_unstable();
@@ -208,24 +281,40 @@ impl Solver<'_> {
     fn make_room(&self, n: usize, links: &[Link], hint: Option<Frame>) -> Vec<Site> {
         let d = self.b.graph.direction;
         let node = &self.b.graph.nodes[n];
-        let blank = Frame { x: 0, y: 0, w: node.width, h: node.height };
+        let blank = Frame {
+            x: 0,
+            y: 0,
+            w: node.width,
+            h: node.height,
+        };
         let tall = matches!(d, Direction::TopBottom | Direction::BottomTop);
         let mut out = Vec::new();
         for from in links.iter().filter(|l| l.incoming) {
             let a = self.b.nodes[from.peer].unwrap();
             let peers = links.iter().map(|l| self.b.nodes[l.peer].unwrap());
-            let mut across: Vec<Unit> = peers.chain(hint).map(|f| if tall { f.x } else { f.y }).collect();
+            let mut across: Vec<Unit> = peers
+                .chain(hint)
+                .map(|f| if tall { f.x } else { f.y })
+                .collect();
             across.sort_unstable();
             across.dedup();
             let edge = &self.b.graph.edges[from.edge];
-            let label = if tall { edge.label_height } else { edge.label_width };
+            let label = if tall {
+                edge.label_height
+            } else {
+                edge.label_width
+            };
             let mut leads = vec![GAP];
             if label > 0 {
                 leads.push(GAP + label + PITCH);
             }
             for &c in &across {
                 for &lead in &leads {
-                    let blank = if tall { Frame { x: c, ..blank } } else { Frame { y: c, ..blank } };
+                    let blank = if tall {
+                        Frame { x: c, ..blank }
+                    } else {
+                        Frame { y: c, ..blank }
+                    };
                     let at = begin(d, blank, Lane::of(d, a).end + lead);
                     out.extend(self.shove(n, at));
                 }
@@ -240,8 +329,14 @@ impl Solver<'_> {
         let mut now = self.b.nodes.clone();
         for _ in 0..4 {
             let me = Lane::of(d, at);
-            let above = now.iter().flatten().map(|&f| Lane::of(d, f)).filter(|o| o.near(me) && o.middle() < me.middle());
-            let Some(end) = above.map(|o| o.end).max() else { break };
+            let above = now
+                .iter()
+                .flatten()
+                .map(|&f| Lane::of(d, f))
+                .filter(|o| o.near(me) && o.middle() < me.middle());
+            let Some(end) = above.map(|o| o.end).max() else {
+                break;
+            };
             at = begin(d, at, end + GAP);
         }
         now[n] = Some(at);
@@ -249,11 +344,10 @@ impl Solver<'_> {
         let mut moved: Vec<usize> = Vec::new();
         while let Some(k) = queue.pop() {
             let front = Lane::of(d, now[k].unwrap());
-            for m in 0..now.len() {
-                let Some(f) = now[m] else { continue };
-                if m == k || m == n || !Lane::of(d, f).near(front) {
+            for m in (0..now.len()).filter(|&m| m != k && m != n) {
+                let Some(f) = now[m].filter(|&f| Lane::of(d, f).near(front)) else {
                     continue;
-                }
+                };
                 if Lane::of(d, f).middle() < front.middle() {
                     return None;
                 }
@@ -268,11 +362,22 @@ impl Solver<'_> {
             }
         }
         moved.sort_unstable();
-        (!moved.is_empty()).then(|| Site { at, shoves: moved.into_iter().map(|m| (m, now[m].unwrap())).collect() })
+        (!moved.is_empty()).then(|| Site {
+            at,
+            shoves: moved.into_iter().map(|m| (m, now[m].unwrap())).collect(),
+        })
     }
 
     /// Routes the most promising candidates in full and keeps the ones that work.
-    fn compare(&mut self, n: usize, links: &[Link], hint: Option<Frame>, spots: &[(i64, Unit, Unit)], room: Vec<Site>, finals: &mut Vec<(i64, Site)>) {
+    fn compare(
+        &mut self,
+        n: usize,
+        links: &[Link],
+        hint: Option<Frame>,
+        spots: &[(i64, Unit, Unit)],
+        room: Vec<Site>,
+        finals: &mut Vec<(i64, Site)>,
+    ) {
         let node = &self.b.graph.nodes[n];
         let (w, h) = (node.width, node.height);
         let mut best: Option<(i64, Unit, Unit)> = None;
@@ -281,18 +386,41 @@ impl Solver<'_> {
             if tried.len() == TRIALS || best.is_some_and(|(c, ..)| guess > 2 * c) {
                 break;
             }
-            if tried.iter().any(|t| (t.0 - x).abs().max((t.1 - y).abs()) < 40 * PX) {
+            if tried
+                .iter()
+                .any(|t| (t.0 - x).abs().max((t.1 - y).abs()) < 40 * PX)
+            {
                 continue;
             }
             tried.push((x, y));
-            self.consider(n, Site { at: Frame { x, y, w, h }, shoves: vec![] }, links, hint, &mut best, finals);
+            self.consider(
+                n,
+                Site {
+                    at: Frame { x, y, w, h },
+                    shoves: vec![],
+                },
+                links,
+                hint,
+                &mut best,
+                finals,
+            );
         }
         for step in [3, 1] {
             let Some((_, y, x)) = best else { break };
             for (dx, dy) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
                 let (x, y) = (x + dx * step * PITCH, y + dy * step * PITCH);
                 if spots.iter().any(|p| (p.1, p.2) == (y, x)) {
-                    self.consider(n, Site { at: Frame { x, y, w, h }, shoves: vec![] }, links, hint, &mut best, finals);
+                    self.consider(
+                        n,
+                        Site {
+                            at: Frame { x, y, w, h },
+                            shoves: vec![],
+                        },
+                        links,
+                        hint,
+                        &mut best,
+                        finals,
+                    );
                 }
             }
         }
@@ -301,10 +429,20 @@ impl Solver<'_> {
         }
     }
 
-    fn consider(&mut self, n: usize, site: Site, links: &[Link], hint: Option<Frame>, best: &mut Option<(i64, Unit, Unit)>, finals: &mut Vec<(i64, Site)>) {
+    fn consider(
+        &mut self,
+        n: usize,
+        site: Site,
+        links: &[Link],
+        hint: Option<Frame>,
+        best: &mut Option<(i64, Unit, Unit)>,
+        finals: &mut Vec<(i64, Site)>,
+    ) {
         // Leave a margin over the best so far for polishing to win back.
         let limit = best.map(|b| b.0 + 2 * i64::from(CROSSING));
-        let Some(t) = self.attempt(n, &site, links, limit) else { return };
+        let Some(t) = self.attempt(n, &site, links, limit) else {
+            return;
+        };
         self.rollback(t.undo);
         let cost = t.cost + drift(&site, hint);
         if best.is_none_or(|b| (cost, site.at.y, site.at.x) < b) {
@@ -323,21 +461,43 @@ impl Solver<'_> {
         }
         let Some(g) = own else { return Some(None) };
         let need = room(r);
-        let Some(f) = self.b.groups[g] else { return Some(Some((g, need.frame()))) };
+        let Some(f) = self.b.groups[g] else {
+            return Some(Some((g, need.frame())));
+        };
         if f.rect().contains(need) {
             return Some(None);
         }
         let grown = f.rect().union(need);
         let title = header(&self.b.graph.groups[g], grown.frame()).pad(PITCH);
-        let nodes = self.b.nodes.iter().enumerate().filter_map(|(k, f)| f.map(|f| (k, f.rect())));
+        let nodes = self
+            .b
+            .nodes
+            .iter()
+            .enumerate()
+            .filter_map(|(k, f)| f.map(|f| (k, f.rect())));
         let clash = nodes.filter(|&(k, _)| k != n).any(|(k, r)| {
-            if self.b.graph.group_of(k) == own { title.overlaps(r) } else { grown.pad(PITCH).overlaps(r) }
+            if self.b.graph.group_of(k) == own {
+                title.overlaps(r)
+            } else {
+                grown.pad(PITCH).overlaps(r)
+            }
         });
-        let zones = self.b.groups.iter().enumerate().filter_map(|(k, f)| f.map(|f| (k, f.rect())));
+        let zones = self
+            .b
+            .groups
+            .iter()
+            .enumerate()
+            .filter_map(|(k, f)| f.map(|f| (k, f.rect())));
         let clash = clash
-            || zones.filter(|&(k, _)| k != g).any(|(_, z)| grown.pad(PITCH).overlaps(z))
+            || zones
+                .filter(|&(k, _)| k != g)
+                .any(|(_, z)| grown.pad(PITCH).overlaps(z))
             || self.b.routes.iter().flatten().any(|o| blocks(o, title));
-        if clash || title.overlaps(r) { None } else { Some(Some((g, grown.frame()))) }
+        if clash || title.overlaps(r) {
+            None
+        } else {
+            Some(Some((g, grown.frame())))
+        }
     }
 
     /// A quick estimate of what one connection will cost.
@@ -367,15 +527,29 @@ impl Solver<'_> {
 
     /// Puts a node down and routes around it, giving up once `limit` is reached.
     /// On failure the board is as it was.
-    fn attempt(&mut self, n: usize, site: &Site, links: &[Link], limit: Option<i64>) -> Option<Trial> {
-        let mut undo = Undo { nodes: vec![], groups: vec![], routes: vec![] };
+    fn attempt(
+        &mut self,
+        n: usize,
+        site: &Site,
+        links: &[Link],
+        limit: Option<i64>,
+    ) -> Option<Trial> {
+        let mut undo = Undo {
+            nodes: vec![],
+            groups: vec![],
+            routes: vec![],
+        };
         let mut fixed = 0;
         let mut placed = site.shoves.clone();
         placed.push((n, site.at));
         for &(k, f) in &site.shoves {
             let p = self.b.nodes[k].unwrap();
             let far = i64::from(length((p.x, p.y), (f.x, f.y)));
-            fixed += if self.site[k] { SHOVE_AT_SITE + 2 * far } else { SHOVE + far };
+            fixed += if self.site[k] {
+                SHOVE_AT_SITE + 2 * far
+            } else {
+                SHOVE + far
+            };
         }
         for &(k, f) in &placed {
             undo.nodes.push((k, self.b.set_node(k, Some(f))));
@@ -387,10 +561,13 @@ impl Solver<'_> {
         for e in 0..self.b.routes.len() {
             let (s, t) = self.b.ends[e];
             let loose = self.b.routes[e].as_ref().is_some_and(|o| {
-                placed.iter().any(|&(k, f)| k == s || k == t || blocks(o, f.rect().pad(PITCH)))
+                placed
+                    .iter()
+                    .any(|&(k, f)| k == s || k == t || blocks(o, f.rect().pad(PITCH)))
             });
             if loose {
-                undo.routes.push((e, self.b.set_route(e, None), self.base[e]));
+                undo.routes
+                    .push((e, self.b.set_route(e, None), self.base[e]));
                 cost += self.upheaval(e);
                 edges.push(e);
             }
@@ -423,12 +600,20 @@ impl Solver<'_> {
         let d = self.b.graph.direction;
         for l in links {
             let m = self.b.nodes[l.peer].unwrap();
-            let (a, z) = if l.incoming { (m, site.at) } else { (site.at, m) };
+            let (a, z) = if l.incoming {
+                (m, site.at)
+            } else {
+                (site.at, m)
+            };
             if progress(d, a, z) < (depth(d, a) + depth(d, z)) / 2 {
                 fixed += BACKWARD;
             }
         }
-        Some(Trial { cost: cost + fixed, fixed, undo })
+        Some(Trial {
+            cost: cost + fixed,
+            fixed,
+            undo,
+        })
     }
 
     fn rollback(&mut self, undo: Undo) {
@@ -447,5 +632,7 @@ impl Solver<'_> {
 
 /// How far a resized node ends up from where it was.
 fn drift(site: &Site, hint: Option<Frame>) -> i64 {
-    hint.map_or(0, |p| 2 * i64::from(length((site.at.x, site.at.y), (p.x, p.y))))
+    hint.map_or(0, |p| {
+        2 * i64::from(length((site.at.x, site.at.y), (p.x, p.y)))
+    })
 }

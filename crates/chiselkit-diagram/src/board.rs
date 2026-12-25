@@ -79,7 +79,11 @@ impl Grid {
     }
     fn block(&mut self, solid: bool, r: Rect, on: bool) {
         let nx = self.xs.len();
-        let layer = if solid { &mut self.solid } else { &mut self.taken };
+        let layer = if solid {
+            &mut self.solid
+        } else {
+            &mut self.taken
+        };
         let [across, down] = layer;
         for j in within(&self.ys, r.t, r.b) {
             for i in gaps(&self.xs, r.l, r.r) {
@@ -171,10 +175,12 @@ impl<'a> Board<'a> {
         let old = std::mem::replace(&mut self.groups[g], f);
         let group = &self.graph.groups[g];
         if let Some(f) = old {
-            self.grid.block(true, header(group, f).pad(HEADER_PAD), false);
+            self.grid
+                .block(true, header(group, f).pad(HEADER_PAD), false);
         }
         if let Some(f) = f {
-            self.grid.block(true, header(group, f).pad(HEADER_PAD), true);
+            self.grid
+                .block(true, header(group, f).pad(HEADER_PAD), true);
         }
         old
     }
@@ -191,6 +197,10 @@ impl<'a> Board<'a> {
         self.graph.nodes[n].shape
     }
     pub fn titles(&self) -> impl Iterator<Item = Rect> + '_ {
-        self.graph.groups.iter().zip(&self.groups).filter_map(|(g, f)| f.map(|f| header(g, f)))
+        self.graph
+            .groups
+            .iter()
+            .zip(&self.groups)
+            .filter_map(|(g, f)| f.map(|f| header(g, f)))
     }
 }

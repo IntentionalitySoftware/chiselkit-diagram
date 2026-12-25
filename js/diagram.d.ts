@@ -42,7 +42,7 @@ export type ChangeSet = {
     /** Moved nodes the edit neither named nor connected. */
     movedUnrelatedNodes: string[]
     reroutedEdges: string[]
-    /** Rerouted edges the edit did not itself change. */
+    /** Rerouted edges that did not have to change: not edited, and neither box moved. */
     reroutedUnrelatedEdges: string[]
     movedLabels: string[]
     resizedGroups: string[]
@@ -65,7 +65,10 @@ export type Code =
 export type Outcome<T> = { ok: true; value: T } | { ok: false; code: Code; message: string; details?: Record<string, unknown> }
 
 export interface Diagram {
-  create(graph: GraphInput): Outcome<{ document: Document }>
+  /** Any request, as the response's exact JSON text. */
+  raw(request: { op: string; [field: string]: unknown }): string
+  /** Lays the graph out, or, given a scene, takes that geometry over unchanged once it passes every check. */
+  create(graph: GraphInput, scene?: Scene): Outcome<{ document: Document }>
   verify(document: Document): Outcome<{ tx: number; digest: string }>
   preview(document: Document, edits: Edit[], baseTx?: number): Outcome<{ changes: ChangeSet }>
   apply(document: Document, edits: Edit[], baseTx?: number): Outcome<{ document: Document; changes: ChangeSet }>

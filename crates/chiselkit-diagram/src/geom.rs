@@ -36,7 +36,12 @@ pub struct Rect {
 
 impl Rect {
     pub fn pad(self, p: Unit) -> Rect {
-        Rect { l: self.l - p, t: self.t - p, r: self.r + p, b: self.b + p }
+        Rect {
+            l: self.l - p,
+            t: self.t - p,
+            r: self.r + p,
+            b: self.b + p,
+        }
     }
     /// Whether the interiors intersect.
     pub fn overlaps(self, o: Rect) -> bool {
@@ -46,16 +51,31 @@ impl Rect {
         self.l <= o.l && self.t <= o.t && self.r >= o.r && self.b >= o.b
     }
     pub fn union(self, o: Rect) -> Rect {
-        Rect { l: self.l.min(o.l), t: self.t.min(o.t), r: self.r.max(o.r), b: self.b.max(o.b) }
+        Rect {
+            l: self.l.min(o.l),
+            t: self.t.min(o.t),
+            r: self.r.max(o.r),
+            b: self.b.max(o.b),
+        }
     }
     pub fn frame(self) -> Frame {
-        Frame { x: (self.l + self.r) / 2, y: (self.t + self.b) / 2, w: self.r - self.l, h: self.b - self.t }
+        Frame {
+            x: (self.l + self.r) / 2,
+            y: (self.t + self.b) / 2,
+            w: self.r - self.l,
+            h: self.b - self.t,
+        }
     }
 }
 
 /// The bounding box of an axis-aligned segment.
 pub fn span(p: Point, q: Point) -> Rect {
-    Rect { l: p.0.min(q.0), t: p.1.min(q.1), r: p.0.max(q.0), b: p.1.max(q.1) }
+    Rect {
+        l: p.0.min(q.0),
+        t: p.1.min(q.1),
+        r: p.0.max(q.0),
+        b: p.1.max(q.1),
+    }
 }
 
 pub fn length(p: Point, q: Point) -> Unit {
@@ -88,13 +108,25 @@ pub fn meet(a: (Point, Point), b: (Point, Point)) -> Meet {
         (false, true) => (t, s),
         _ => return Meet::Touch,
     };
-    if h.l < v.l && v.l < h.r && v.t < h.t && h.t < v.b { Meet::Cross } else { Meet::Touch }
+    if h.l < v.l && v.l < h.r && v.t < h.t && h.t < v.b {
+        Meet::Cross
+    } else {
+        Meet::Touch
+    }
 }
 
 /// The 10 px square an arrowhead occupies behind its tip.
 pub fn arrow(points: &[Point]) -> Rect {
     let (tip, tail) = (points[points.len() - 1], points[points.len() - 2]);
     let h = 5 * PX;
-    let c = (tip.0 + (tail.0 - tip.0).signum() * h, tip.1 + (tail.1 - tip.1).signum() * h);
-    Rect { l: c.0 - h, t: c.1 - h, r: c.0 + h, b: c.1 + h }
+    let c = (
+        tip.0 + (tail.0 - tip.0).signum() * h,
+        tip.1 + (tail.1 - tip.1).signum() * h,
+    );
+    Rect {
+        l: c.0 - h,
+        t: c.1 - h,
+        r: c.0 + h,
+        b: c.1 + h,
+    }
 }

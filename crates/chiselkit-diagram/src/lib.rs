@@ -38,7 +38,7 @@ use serde_json::{Value, json};
 use change::ChangeSet;
 use error::{Code, Failure};
 use json::Obj;
-use model::{Document, Graph};
+use model::{Document, Graph, Scene};
 
 /// Runs one JSON request and returns one JSON response. Never panics on bad input.
 pub fn run(request: &str) -> String {
@@ -54,24 +54,36 @@ pub fn run(request: &str) -> String {
 fn dispatch(v: &Value) -> Result<Value, Failure> {
     let op = v.get("op").and_then(Value::as_str).unwrap_or_default();
     let fields: &[&str] = match op {
-        "create" => &["op", "graph"],
+        "create" => &["op", "graph", "scene"],
         "verify" => &["op", "document"],
         "preview" | "apply" => &["op", "document", "edits", "baseTx"],
         "undo" => &["op", "document", "changes", "baseTx"],
         "replay" => &["op", "document", "changes"],
         "relayout" => &["op", "document", "baseTx"],
         _ => {
-            let message = "request.op: expected create, verify, preview, apply, undo, replay or relayout";
+            let message =
+                "request.op: expected create, verify, preview, apply, undo, replay or relayout";
             return Err(Failure::new(Code::BadRequest, message));
         }
     };
     let o = Obj::new(v, "request", fields)?;
     if op == "create" {
-        let doc = Document::create(Graph::from_json(o.need("graph")?, "graph")?)?;
+        let graph = Graph::from_json(o.need("graph")?, "graph")?;
+        let doc = match v.get("scene").filter(|s| !s.is_null()) {
+            Some(s) => {
+                let scene = Scene::from_json(s, "scene", &graph)?;
+                Document::adopt(graph, scene)?
+            }
+            None => Document::create(graph)?,
+        };
         return Ok(json!({ "document": doc.to_json() }));
     }
     let doc = Document::from_json(o.need("document")?, "document")?;
-    let base = if fields.contains(&"baseTx") { o.count("baseTx")? } else { None };
+    let base = if fields.contains(&"baseTx") {
+        o.count("baseTx")?
+    } else {
+        None
+    };
     let changes = || ChangeSet::from_json(o.need("changes")?, "changes");
     let (next, set) = match op {
         "verify" => return Ok(json!({ "tx": doc.tx, "digest": doc.digest() })),

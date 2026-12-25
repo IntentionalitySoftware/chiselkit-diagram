@@ -1,0 +1,2254 @@
+{
+ "corpus": [
+  {
+   "id": "approval",
+   "nodes": 5,
+   "edges": 5,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 1
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 3
+   },
+   "unrelatedNodes": 3,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 4,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "99edc3a4435b4be00c8f5b135a3eb7f1c4766f7bad302827a09b5b927d55a669",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 2,
+    "unrelatedNodesMovedAfterTranslation": 1,
+    "unrelatedEdgesRerouted": 3
+   }
+  },
+  {
+   "id": "retry",
+   "nodes": 6,
+   "edges": 6,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 4
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 4
+   },
+   "unrelatedNodes": 4,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 5,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "e8448ff317f4c0d89d0f5bb96f2ca1168efce30af2ca0dac5be46e822240e360",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 1
+    },
+    "unrelatedNodesMoved": 2,
+    "unrelatedNodesMovedAfterTranslation": 2,
+    "unrelatedEdgesRerouted": 4
+   }
+  },
+  {
+   "id": "catalog",
+   "nodes": 7,
+   "edges": 8,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 7
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 9
+   },
+   "unrelatedNodes": 5,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 7,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "c00192758ecc0372b858ef3aa3bde1ac84b3d26877b95d75b0915e449f612931",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 0,
+    "unrelatedNodesMovedAfterTranslation": 0,
+    "unrelatedEdgesRerouted": 0
+   }
+  },
+  {
+   "id": "ci",
+   "nodes": 6,
+   "edges": 7,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 6
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 4
+   },
+   "unrelatedNodes": 4,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 6,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "9de9692ea3a5e9f186aceafaafedb053986a06b84ab7726f310cc9176ec0040a",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 1,
+    "unrelatedNodesMovedAfterTranslation": 1,
+    "unrelatedEdgesRerouted": 3
+   }
+  },
+  {
+   "id": "channels",
+   "nodes": 5,
+   "edges": 6,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 4
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 6
+   },
+   "unrelatedNodes": 3,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 5,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "335a6e03f1f116eb5017919d5429266ef2003ba0af9f1c5da3d282912404f339",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 3,
+    "unrelatedNodesMovedAfterTranslation": 2,
+    "unrelatedEdgesRerouted": 5
+   }
+  },
+  {
+   "id": "regions",
+   "nodes": 6,
+   "edges": 4,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 0
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 2
+   },
+   "unrelatedNodes": 4,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 3,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "ac3832753419570e60d85ee249c67431651927af3a82f1c16cdf266af2b49758",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 0,
+    "unrelatedNodesMovedAfterTranslation": 0,
+    "unrelatedEdgesRerouted": 0
+   }
+  },
+  {
+   "id": "support",
+   "nodes": 7,
+   "edges": 7,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 8
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 7
+   },
+   "unrelatedNodes": 5,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 6,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "aa79dc3a2a5fd7a6269fa2cbcafc803a9acb108d3c9d734302956c94b5736e26",
+   "m0": {
+    "before": {
+     "pass": false,
+     "valid": false,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 3,
+    "unrelatedNodesMovedAfterTranslation": 2,
+    "unrelatedEdgesRerouted": 4
+   }
+  },
+  {
+   "id": "poll",
+   "nodes": 6,
+   "edges": 6,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 6
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 6
+   },
+   "unrelatedNodes": 4,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 5,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "fcece0ebc7bddf15bdc83272aed7fe7281138b18af476987d75c60c0713aa39b",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 1
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 1
+    },
+    "unrelatedNodesMoved": 4,
+    "unrelatedNodesMovedAfterTranslation": 2,
+    "unrelatedEdgesRerouted": 5
+   }
+  },
+  {
+   "id": "zones",
+   "nodes": 8,
+   "edges": 8,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": null,
+    "faults": {},
+    "bends": 10
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": null,
+    "faults": {},
+    "bends": 11
+   },
+   "unrelatedNodes": 6,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 7,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "51f27d51b1678d1c5add6f48251a67f5c39ae8c74973694da50ea75ea6a57925",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 6,
+    "unrelatedNodesMovedAfterTranslation": 4,
+    "unrelatedEdgesRerouted": 7
+   }
+  },
+  {
+   "id": "incident",
+   "nodes": 12,
+   "edges": 15,
+   "before": {
+    "pass": true,
+    "crossings": 1,
+    "cap": 1,
+    "faults": {},
+    "bends": 14
+   },
+   "after": {
+    "pass": true,
+    "crossings": 1,
+    "cap": 1,
+    "faults": {},
+    "bends": 17
+   },
+   "unrelatedNodes": 10,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 14,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "6edc537e79e022b93e714318f57e55e25b11d9611a16c11c895b7eb29ecfe7f8",
+   "m0": {
+    "before": {
+     "pass": false,
+     "valid": true,
+     "crossings": 2
+    },
+    "after": {
+     "pass": false,
+     "valid": true,
+     "crossings": 2
+    },
+    "unrelatedNodesMoved": 8,
+    "unrelatedNodesMovedAfterTranslation": 2,
+    "unrelatedEdgesRerouted": 12
+   }
+  },
+  {
+   "id": "mesh50",
+   "nodes": 50,
+   "edges": 80,
+   "before": {
+    "pass": true,
+    "crossings": 75,
+    "cap": 99,
+    "faults": {},
+    "bends": 184
+   },
+   "after": {
+    "pass": true,
+    "crossings": 74,
+    "cap": 104,
+    "faults": {},
+    "bends": 186
+   },
+   "unrelatedNodes": 48,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 79,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "43a054796b4c0d50bc0f27221e86898a996454932dc7b97f238c07d333b1b18d",
+   "m0": {
+    "before": {
+     "pass": false,
+     "valid": false,
+     "crossings": 152
+    },
+    "after": {
+     "pass": false,
+     "valid": false,
+     "crossings": 168
+    },
+    "unrelatedNodesMoved": 48,
+    "unrelatedNodesMovedAfterTranslation": 47,
+    "unrelatedEdgesRerouted": 79
+   }
+  },
+  {
+   "id": "mesh100",
+   "nodes": 100,
+   "edges": 180,
+   "before": {
+    "pass": true,
+    "crossings": 239,
+    "cap": 278,
+    "faults": {},
+    "bends": 395
+   },
+   "after": {
+    "pass": true,
+    "crossings": 239,
+    "cap": 279,
+    "faults": {},
+    "bends": 395
+   },
+   "unrelatedNodes": 98,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 179,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "b61c1a10e1e1cc310ef9861d15842235c96c2e07e94fbe202751b08caa3cd893",
+   "m0": {
+    "before": {
+     "pass": false,
+     "valid": false,
+     "crossings": 356
+    },
+    "after": {
+     "pass": false,
+     "valid": false,
+     "crossings": 368
+    },
+    "unrelatedNodesMoved": 98,
+    "unrelatedNodesMovedAfterTranslation": 98,
+    "unrelatedEdgesRerouted": 179
+   }
+  },
+  {
+   "id": "identity",
+   "nodes": 5,
+   "edges": 4,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 0
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 2
+   },
+   "unrelatedNodes": 3,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 3,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "cf9a23ba7ed5452a924f0251d808729edaa9839a669ca0f2307d79ddf8bdfa79",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 2,
+    "unrelatedNodesMovedAfterTranslation": 1,
+    "unrelatedEdgesRerouted": 2
+   }
+  },
+  {
+   "id": "invoice",
+   "nodes": 6,
+   "edges": 6,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 2
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 4
+   },
+   "unrelatedNodes": 4,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 5,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "c62f1ed444e8c6d7748d2edcc385058d708e683352866e7acdea11234cf8a85d",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 4,
+    "unrelatedNodesMovedAfterTranslation": 3,
+    "unrelatedEdgesRerouted": 5
+   }
+  },
+  {
+   "id": "images",
+   "nodes": 6,
+   "edges": 7,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 6
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 4
+   },
+   "unrelatedNodes": 4,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 6,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "3c4f78490671e736cbaa35d055113dc37d0394dbc6ce19024fd557420781ef47",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 1,
+    "unrelatedNodesMovedAfterTranslation": 1,
+    "unrelatedEdgesRerouted": 3
+   }
+  },
+  {
+   "id": "vacation",
+   "nodes": 7,
+   "edges": 7,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 2
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 3
+   },
+   "unrelatedNodes": 5,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 6,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "15be62faf47c36163a5d87c7ecfed7c360922e8a01acec2628e0e48e69a3149c",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 1
+    },
+    "unrelatedNodesMoved": 2,
+    "unrelatedNodesMovedAfterTranslation": 2,
+    "unrelatedEdgesRerouted": 4
+   }
+  },
+  {
+   "id": "shipment",
+   "nodes": 6,
+   "edges": 6,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 6
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 7
+   },
+   "unrelatedNodes": 4,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 5,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "0b615e6842a3a59dcac4dbdc699829d25556f7b979c82da8a362b6ed6b3a57b8",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 1
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 1
+    },
+    "unrelatedNodesMoved": 1,
+    "unrelatedNodesMovedAfterTranslation": 1,
+    "unrelatedEdgesRerouted": 1
+   }
+  },
+  {
+   "id": "oncall",
+   "nodes": 7,
+   "edges": 9,
+   "before": {
+    "pass": true,
+    "crossings": 1,
+    "cap": 1,
+    "faults": {},
+    "bends": 12
+   },
+   "after": {
+    "pass": true,
+    "crossings": 1,
+    "cap": 1,
+    "faults": {},
+    "bends": 12
+   },
+   "unrelatedNodes": 5,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 8,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "2d87149a020a144f4fd18992ed756042ff28d48dd4f1e996b37d20e8ef07f482",
+   "m0": {
+    "before": {
+     "pass": false,
+     "valid": true,
+     "crossings": 2
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 5,
+    "unrelatedNodesMovedAfterTranslation": 3,
+    "unrelatedEdgesRerouted": 8
+   }
+  },
+  {
+   "id": "events",
+   "nodes": 6,
+   "edges": 7,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 10
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 10
+   },
+   "unrelatedNodes": 4,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 6,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "818f9dcb6863952982ea0a14b258b447c595d515979d541308e885cc0ca29637",
+   "m0": {
+    "before": {
+     "pass": false,
+     "valid": true,
+     "crossings": 4
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 4,
+    "unrelatedNodesMovedAfterTranslation": 3,
+    "unrelatedEdgesRerouted": 6
+   }
+  },
+  {
+   "id": "infra",
+   "nodes": 7,
+   "edges": 7,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": null,
+    "faults": {},
+    "bends": 4
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": null,
+    "faults": {},
+    "bends": 4
+   },
+   "unrelatedNodes": 5,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 6,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "0bc0644a5a1340bf48501a266e4fdf0fdb7bfbb9d038859724a10a84cf438fac",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 4,
+    "unrelatedNodesMovedAfterTranslation": 1,
+    "unrelatedEdgesRerouted": 5
+   }
+  },
+  {
+   "id": "backups",
+   "nodes": 7,
+   "edges": 6,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 1
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 3
+   },
+   "unrelatedNodes": 5,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 5,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "c1748539658caec208a37f21436bce3cd0af0a0ddb9ec2298fc6dbaf0a195e3d",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 1,
+    "unrelatedNodesMovedAfterTranslation": 1,
+    "unrelatedEdgesRerouted": 1
+   }
+  },
+  {
+   "id": "audit",
+   "nodes": 9,
+   "edges": 6,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 0
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 0
+   },
+   "unrelatedNodes": 7,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 5,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "1c2882a616cfa984ed990bf7121e7229e89e9bbbd9bcc9b8445db1585d1f83e6",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 0,
+    "unrelatedNodesMovedAfterTranslation": 0,
+    "unrelatedEdgesRerouted": 0
+   }
+  },
+  {
+   "id": "mail",
+   "nodes": 8,
+   "edges": 9,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 4
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 9
+   },
+   "unrelatedNodes": 6,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 8,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "da97507b2368173eaa4085777c7f06243ae0af506d52affa675908e7cfceb95c",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 1
+    },
+    "after": {
+     "pass": false,
+     "valid": true,
+     "crossings": 3
+    },
+    "unrelatedNodesMoved": 6,
+    "unrelatedNodesMovedAfterTranslation": 3,
+    "unrelatedEdgesRerouted": 8
+   }
+  },
+  {
+   "id": "gateway",
+   "nodes": 11,
+   "edges": 15,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 15
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 15
+   },
+   "unrelatedNodes": 9,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 14,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "17daa4f9c7ff5bad485f5cebcd5ffa1106f2420290a3566b1812f45144035a1b",
+   "m0": {
+    "before": {
+     "pass": false,
+     "valid": true,
+     "crossings": 4
+    },
+    "after": {
+     "pass": false,
+     "valid": false,
+     "crossings": 4
+    },
+    "unrelatedNodesMoved": 7,
+    "unrelatedNodesMovedAfterTranslation": 7,
+    "unrelatedEdgesRerouted": 12
+   }
+  },
+  {
+   "id": "import",
+   "nodes": 7,
+   "edges": 7,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 8
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 0,
+    "faults": {},
+    "bends": 8
+   },
+   "unrelatedNodes": 5,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 6,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "74200f4c03a4ba0bfea734cdb2853f8cd51b34e3ec3bd16a3f21c409420f2271",
+   "m0": {
+    "before": {
+     "pass": false,
+     "valid": false,
+     "crossings": 0
+    },
+    "after": {
+     "pass": false,
+     "valid": false,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 3,
+    "unrelatedNodesMovedAfterTranslation": 2,
+    "unrelatedEdgesRerouted": 4
+   }
+  },
+  {
+   "id": "cart",
+   "nodes": 12,
+   "edges": 15,
+   "before": {
+    "pass": true,
+    "crossings": 1,
+    "cap": 1,
+    "faults": {},
+    "bends": 13
+   },
+   "after": {
+    "pass": false,
+    "crossings": 2,
+    "cap": 1,
+    "faults": {},
+    "bends": 13
+   },
+   "unrelatedNodes": 10,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 14,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "f75aec62c094cd8a80e4f168b6805d4aa3c7c6b1ff99a30dd3b9e2583c8c5890",
+   "m0": {
+    "before": {
+     "pass": false,
+     "valid": true,
+     "crossings": 2
+    },
+    "after": {
+     "pass": false,
+     "valid": true,
+     "crossings": 6
+    },
+    "unrelatedNodesMoved": 10,
+    "unrelatedNodesMovedAfterTranslation": 7,
+    "unrelatedEdgesRerouted": 14
+   }
+  },
+  {
+   "id": "reports",
+   "nodes": 16,
+   "edges": 18,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 12
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 13
+   },
+   "unrelatedNodes": 14,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 17,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "4f8797886fa353d9ad358bc4b681f595750ce18d6a3cdcee068e350f4f107570",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 1
+    },
+    "unrelatedNodesMoved": 14,
+    "unrelatedNodesMovedAfterTranslation": 8,
+    "unrelatedEdgesRerouted": 17
+   }
+  },
+  {
+   "id": "rollout",
+   "nodes": 25,
+   "edges": 31,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 22
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 2,
+    "faults": {},
+    "bends": 23
+   },
+   "unrelatedNodes": 23,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 30,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "f9927a2f6cd1850bcef15c0465f271b97b7e7c9ad1f5e1b64535af9b1fc7bfeb",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": false,
+     "valid": true,
+     "crossings": 10
+    },
+    "unrelatedNodesMoved": 23,
+    "unrelatedNodesMovedAfterTranslation": 16,
+    "unrelatedEdgesRerouted": 30
+   }
+  },
+  {
+   "id": "packages",
+   "nodes": 36,
+   "edges": 50,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 40
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 1,
+    "faults": {},
+    "bends": 41
+   },
+   "unrelatedNodes": 34,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 49,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "fd9db62a53ff65c2a121401261dccb9c0e8103c972b083603dad1d32c7c2d7a8",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "unrelatedNodesMoved": 34,
+    "unrelatedNodesMovedAfterTranslation": 31,
+    "unrelatedEdgesRerouted": 49
+   }
+  },
+  {
+   "id": "platform",
+   "nodes": 49,
+   "edges": 66,
+   "before": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 3,
+    "faults": {},
+    "bends": 46
+   },
+   "after": {
+    "pass": true,
+    "crossings": 0,
+    "cap": 15,
+    "faults": {},
+    "bends": 46
+   },
+   "unrelatedNodes": 47,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdges": 65,
+   "unrelatedEdgesRerouted": 0,
+   "undone": true,
+   "digest": "0e8b07c2b6663431607c823295e3a139ef2950f09974092cfcbaa168ab7b37a4",
+   "m0": {
+    "before": {
+     "pass": true,
+     "valid": true,
+     "crossings": 0
+    },
+    "after": {
+     "pass": true,
+     "valid": true,
+     "crossings": 9
+    },
+    "unrelatedNodesMoved": 47,
+    "unrelatedNodesMovedAfterTranslation": 46,
+    "unrelatedEdgesRerouted": 65
+   }
+  }
+ ],
+ "adoptedM0Scenes": {
+  "edits": 26,
+  "applied": 26,
+  "refused": {},
+  "refusals": [],
+  "collisions": 0,
+  "nodesMovedAtTheEdit": 1,
+  "movingUnrelatedNodes": 0,
+  "unrelatedNodesMoved": 0,
+  "reroutingUnrelatedEdges": 2,
+  "unrelatedEdgesRerouted": 2,
+  "addedCrossings": -8,
+  "worstAddedCrossings": 0,
+  "undoneExactly": 26,
+  "rows": [
+   {
+    "id": "approval",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "retry",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 1
+   },
+   {
+    "id": "catalog",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "ci",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "channels",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "regions",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "poll",
+    "crossingsBefore": 1,
+    "crossingsAfter": 1,
+    "m0CrossingsAfter": 1
+   },
+   {
+    "id": "zones",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "incident",
+    "crossingsBefore": 2,
+    "crossingsAfter": 2,
+    "m0CrossingsAfter": 2
+   },
+   {
+    "id": "identity",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "invoice",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "images",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "vacation",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 1
+   },
+   {
+    "id": "shipment",
+    "crossingsBefore": 1,
+    "crossingsAfter": 1,
+    "m0CrossingsAfter": 1
+   },
+   {
+    "id": "oncall",
+    "crossingsBefore": 2,
+    "crossingsAfter": 1,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "events",
+    "crossingsBefore": 4,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "infra",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "backups",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "audit",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "mail",
+    "crossingsBefore": 1,
+    "crossingsAfter": 1,
+    "m0CrossingsAfter": 3
+   },
+   {
+    "id": "gateway",
+    "crossingsBefore": 4,
+    "crossingsAfter": 2,
+    "m0CrossingsAfter": 4
+   },
+   {
+    "id": "cart",
+    "crossingsBefore": 2,
+    "crossingsAfter": 1,
+    "m0CrossingsAfter": 6
+   },
+   {
+    "id": "reports",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 1
+   },
+   {
+    "id": "rollout",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 10
+   },
+   {
+    "id": "packages",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 0
+   },
+   {
+    "id": "platform",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "m0CrossingsAfter": 9
+   }
+  ]
+ },
+ "everySplit": {
+  "approval": {
+   "edits": 5,
+   "applied": 5,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 5
+  },
+  "retry": {
+   "edits": 6,
+   "applied": 6,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 6
+  },
+  "catalog": {
+   "edits": 8,
+   "applied": 8,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 2,
+   "worstAddedCrossings": 1,
+   "undoneExactly": 8
+  },
+  "ci": {
+   "edits": 7,
+   "applied": 7,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 2,
+   "worstAddedCrossings": 1,
+   "undoneExactly": 7
+  },
+  "channels": {
+   "edits": 6,
+   "applied": 6,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 6
+  },
+  "regions": {
+   "edits": 4,
+   "applied": 4,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 4
+  },
+  "support": {
+   "edits": 7,
+   "applied": 7,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 7
+  },
+  "poll": {
+   "edits": 6,
+   "applied": 6,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 6
+  },
+  "zones": {
+   "edits": 8,
+   "applied": 8,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 1,
+   "worstAddedCrossings": 1,
+   "undoneExactly": 8
+  },
+  "incident": {
+   "edits": 15,
+   "applied": 15,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 4,
+   "worstAddedCrossings": 2,
+   "undoneExactly": 15
+  },
+  "mesh50": {
+   "edits": 80,
+   "applied": 80,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 7,
+   "unrelatedEdgesRerouted": 8,
+   "addedCrossings": 116,
+   "worstAddedCrossings": 14,
+   "undoneExactly": 80
+  },
+  "mesh100": {
+   "edits": 180,
+   "applied": 180,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 15,
+   "unrelatedEdgesRerouted": 16,
+   "addedCrossings": 141,
+   "worstAddedCrossings": 8,
+   "undoneExactly": 180
+  },
+  "identity": {
+   "edits": 4,
+   "applied": 4,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 4
+  },
+  "invoice": {
+   "edits": 6,
+   "applied": 6,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 6
+  },
+  "images": {
+   "edits": 7,
+   "applied": 7,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 2,
+   "worstAddedCrossings": 1,
+   "undoneExactly": 7
+  },
+  "vacation": {
+   "edits": 7,
+   "applied": 7,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 7
+  },
+  "shipment": {
+   "edits": 6,
+   "applied": 6,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 6
+  },
+  "oncall": {
+   "edits": 9,
+   "applied": 9,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 3,
+   "worstAddedCrossings": 1,
+   "undoneExactly": 9
+  },
+  "events": {
+   "edits": 7,
+   "applied": 7,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 7
+  },
+  "infra": {
+   "edits": 7,
+   "applied": 7,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 7
+  },
+  "backups": {
+   "edits": 6,
+   "applied": 6,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 6
+  },
+  "audit": {
+   "edits": 6,
+   "applied": 6,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 2,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 6
+  },
+  "mail": {
+   "edits": 9,
+   "applied": 9,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 1,
+   "worstAddedCrossings": 1,
+   "undoneExactly": 9
+  },
+  "gateway": {
+   "edits": 15,
+   "applied": 15,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 1,
+   "worstAddedCrossings": 1,
+   "undoneExactly": 15
+  },
+  "import": {
+   "edits": 7,
+   "applied": 7,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 7
+  },
+  "cart": {
+   "edits": 15,
+   "applied": 15,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 2,
+   "worstAddedCrossings": 1,
+   "undoneExactly": 15
+  },
+  "reports": {
+   "edits": 18,
+   "applied": 18,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 1,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 18
+  },
+  "rollout": {
+   "edits": 31,
+   "applied": 31,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 1,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 3,
+   "unrelatedEdgesRerouted": 3,
+   "addedCrossings": 7,
+   "worstAddedCrossings": 2,
+   "undoneExactly": 31
+  },
+  "packages": {
+   "edits": 50,
+   "applied": 50,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 11,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 6,
+   "unrelatedEdgesRerouted": 6,
+   "addedCrossings": 13,
+   "worstAddedCrossings": 2,
+   "undoneExactly": 50
+  },
+  "platform": {
+   "edits": 66,
+   "applied": 66,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 26,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 12,
+   "unrelatedEdgesRerouted": 12,
+   "addedCrossings": 11,
+   "worstAddedCrossings": 2,
+   "undoneExactly": 66
+  }
+ },
+ "editKinds": {
+  "relabel a node": {
+   "edits": 298,
+   "applied": 295,
+   "refused": {
+    "LayoutUnsatisfied": 3
+   },
+   "refusals": [
+    "audit updateNode n3",
+    "audit updateNode n4",
+    "audit updateNode n5"
+   ],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 295,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 5,
+   "unrelatedEdgesRerouted": 5,
+   "addedCrossings": 33,
+   "worstAddedCrossings": 5,
+   "undoneExactly": 295
+  },
+  "relabel a node, 55 characters": {
+   "edits": 298,
+   "applied": 295,
+   "refused": {
+    "LayoutUnsatisfied": 3
+   },
+   "refusals": [
+    "audit updateNode n3",
+    "audit updateNode n4",
+    "audit updateNode n5"
+   ],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 295,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 7,
+   "unrelatedEdgesRerouted": 8,
+   "addedCrossings": 64,
+   "worstAddedCrossings": 5,
+   "undoneExactly": 295
+  },
+  "label an edge": {
+   "edits": 348,
+   "applied": 348,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 7,
+   "unrelatedEdgesRerouted": 7,
+   "addedCrossings": 1,
+   "worstAddedCrossings": 1,
+   "undoneExactly": 348
+  },
+  "label an edge, 55 characters": {
+   "edits": 348,
+   "applied": 348,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 3,
+   "unrelatedEdgesRerouted": 7,
+   "addedCrossings": 132,
+   "worstAddedCrossings": 5,
+   "undoneExactly": 348
+  },
+  "clear an edge label": {
+   "edits": 348,
+   "applied": 348,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 348
+  },
+  "add an edge": {
+   "edits": 298,
+   "applied": 298,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 7,
+   "unrelatedEdgesRerouted": 7,
+   "addedCrossings": 64,
+   "worstAddedCrossings": 2,
+   "undoneExactly": 298
+  },
+  "add a connected node": {
+   "edits": 298,
+   "applied": 298,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 40,
+   "worstAddedCrossings": 2,
+   "undoneExactly": 298
+  },
+  "add a loose node": {
+   "edits": 28,
+   "applied": 28,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": 0,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 28
+  },
+  "retarget an edge": {
+   "edits": 348,
+   "applied": 348,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 2,
+   "unrelatedEdgesRerouted": 2,
+   "addedCrossings": 85,
+   "worstAddedCrossings": 3,
+   "undoneExactly": 348
+  },
+  "remove a node and its edges": {
+   "edits": 298,
+   "applied": 298,
+   "refused": {},
+   "refusals": [],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 0,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 0,
+   "unrelatedEdgesRerouted": 0,
+   "addedCrossings": -12,
+   "worstAddedCrossings": 0,
+   "undoneExactly": 298
+  },
+  "insert two steps at once": {
+   "edits": 348,
+   "applied": 346,
+   "refused": {
+    "LayoutUnsatisfied": 2
+   },
+   "refusals": [
+    "audit splitEdge e2, splitEdge mid",
+    "audit splitEdge e3, splitEdge mid"
+   ],
+   "collisions": 0,
+   "nodesMovedAtTheEdit": 36,
+   "movingUnrelatedNodes": 0,
+   "unrelatedNodesMoved": 0,
+   "reroutingUnrelatedEdges": 24,
+   "unrelatedEdgesRerouted": 24,
+   "addedCrossings": 141,
+   "worstAddedCrossings": 3,
+   "undoneExactly": 346
+  }
+ },
+ "sequences": {
+  "seed": 20261225,
+  "stepsPerDiagram": 12,
+  "edits": 336,
+  "applied": 336,
+  "refused": {},
+  "refusals": [],
+  "collisions": 0,
+  "nodesMovedAtTheEdit": 24,
+  "movingUnrelatedNodes": 1,
+  "unrelatedNodesMoved": 1,
+  "reroutingUnrelatedEdges": 11,
+  "unrelatedEdgesRerouted": 11,
+  "addedCrossings": 49,
+  "worstAddedCrossings": 3,
+  "undoneExactly": 336,
+  "rows": [
+   {
+    "id": "approval",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "unwound": true,
+    "digest": "0b0a203cd17144c71ecb16852e8c250ed8467a64b2f37ef87709ceb1d0c30b7e"
+   },
+   {
+    "id": "retry",
+    "crossingsBefore": 0,
+    "crossingsAfter": 1,
+    "unwound": true,
+    "digest": "af26f921baf0916073c275403ce4b844935ce81ad2eefbcd6dee10fccec399ca"
+   },
+   {
+    "id": "catalog",
+    "crossingsBefore": 0,
+    "crossingsAfter": 2,
+    "unwound": true,
+    "digest": "03d6ad8ef56c22893f692414b8c326aaa8aca85561e8f0788bdcd9e1a8990d26"
+   },
+   {
+    "id": "ci",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "unwound": true,
+    "digest": "b92c2dbd784e37e1638bb1dbce54901c15cd48f363df9d9e642312035cb5e677"
+   },
+   {
+    "id": "channels",
+    "crossingsBefore": 0,
+    "crossingsAfter": 1,
+    "unwound": true,
+    "digest": "9caccb28f261d459a960ecefcae65e9e76bb168978372c48faa775079d77f376"
+   },
+   {
+    "id": "regions",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "unwound": true,
+    "digest": "dbe6ae976e818651379ee693d8895af940f74929b695b65be99313d04055254e"
+   },
+   {
+    "id": "support",
+    "crossingsBefore": 0,
+    "crossingsAfter": 1,
+    "unwound": true,
+    "digest": "d7ac753f34e2f83339972de40ade242bbbb8355569351836f647fd755ae00db0"
+   },
+   {
+    "id": "poll",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "unwound": true,
+    "digest": "e0a54b11c0d44712f5c93c75198f47d114ad95d76c5d1069c733e467ac94ef1e"
+   },
+   {
+    "id": "zones",
+    "crossingsBefore": 0,
+    "crossingsAfter": 2,
+    "unwound": true,
+    "digest": "6841a109f946af127c352a8ae80cd95a88aaef333f9b139b60e42b430ce54022"
+   },
+   {
+    "id": "incident",
+    "crossingsBefore": 1,
+    "crossingsAfter": 1,
+    "unwound": true,
+    "digest": "7c83bf1bdbfceb5d9e84537bb40fd605e032bebb7c72b91fcd0f8a581c5daa9a"
+   },
+   {
+    "id": "identity",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "unwound": true,
+    "digest": "ab152af32edb71bde7ad9f0e1f6cf79670482869094c059f8e8a4db9ee533899"
+   },
+   {
+    "id": "invoice",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "unwound": true,
+    "digest": "bede86837471cda9e767f011f4c3e8f001efe8695c803b85da70c49b0ca55b9e"
+   },
+   {
+    "id": "images",
+    "crossingsBefore": 0,
+    "crossingsAfter": 4,
+    "unwound": true,
+    "digest": "311147825eeef779cf51d5e005f162c4141a478a62077d3b775292cfeeb717aa"
+   },
+   {
+    "id": "vacation",
+    "crossingsBefore": 0,
+    "crossingsAfter": 1,
+    "unwound": true,
+    "digest": "170f3abcf7d2c363d52cda7c2607f13ea336f6608d6bffb65a71ab534909ad46"
+   },
+   {
+    "id": "shipment",
+    "crossingsBefore": 0,
+    "crossingsAfter": 2,
+    "unwound": true,
+    "digest": "5faf90f369c99bc8c31d122937d4704f2b147fe2d5fbac0f7bf5d57a7b10df33"
+   },
+   {
+    "id": "oncall",
+    "crossingsBefore": 1,
+    "crossingsAfter": 0,
+    "unwound": true,
+    "digest": "998cb5029f82f67a6a901704e0d78232b3b2567725cc320ada0b98a5e0a2f11d"
+   },
+   {
+    "id": "events",
+    "crossingsBefore": 0,
+    "crossingsAfter": 2,
+    "unwound": true,
+    "digest": "af2c83d3766d97b911e0d5235827412d882416801d793dcbf6e084eda6bcfa9a"
+   },
+   {
+    "id": "infra",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "unwound": true,
+    "digest": "1d95fb101f2123f358af5824c50ab8c4c567885b1297813b21bacd730e104cf8"
+   },
+   {
+    "id": "backups",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "unwound": true,
+    "digest": "2f6c3070e1389622af901061af74f2539c49ab16d70ade521b7018ac2a2dd831"
+   },
+   {
+    "id": "audit",
+    "crossingsBefore": 0,
+    "crossingsAfter": 0,
+    "unwound": true,
+    "digest": "e9e1a21c2daeb32b41428d7445849c83d916d4187bc66a2c0cca4e394e81485f"
+   },
+   {
+    "id": "mail",
+    "crossingsBefore": 0,
+    "crossingsAfter": 3,
+    "unwound": true,
+    "digest": "0038f46963356171d0261ae21cd67a054d61d238287c192e11fb74dbe40eec0e"
+   },
+   {
+    "id": "gateway",
+    "crossingsBefore": 0,
+    "crossingsAfter": 6,
+    "unwound": true,
+    "digest": "530f5920fcd0b59892d8d73e28e6b3278ec851d5861e15abcd313c81edb1f652"
+   },
+   {
+    "id": "import",
+    "crossingsBefore": 0,
+    "crossingsAfter": 3,
+    "unwound": true,
+    "digest": "761af74a8d83f1f9d734d58c7e56696fe93830f6ff8872326a302910dd8206fc"
+   },
+   {
+    "id": "cart",
+    "crossingsBefore": 1,
+    "crossingsAfter": 7,
+    "unwound": true,
+    "digest": "731802e86c2ffaf2f304e89fdb2bdfac87820172206a4adc6a67004eb19c5e84"
+   },
+   {
+    "id": "reports",
+    "crossingsBefore": 0,
+    "crossingsAfter": 1,
+    "unwound": true,
+    "digest": "670f36beb9f3de6670b7cf92e868198c3cab5c3eb7c73913a57252947541fc8f"
+   },
+   {
+    "id": "rollout",
+    "crossingsBefore": 0,
+    "crossingsAfter": 2,
+    "unwound": true,
+    "digest": "48509e3022f2e0e9c864c11d240a84d68db792b119b482d037b378959ca96cd9"
+   },
+   {
+    "id": "packages",
+    "crossingsBefore": 0,
+    "crossingsAfter": 5,
+    "unwound": true,
+    "digest": "1a500d354c91d01672e60c73bf6033bfb50f917ce3635104866f8b0d5384770f"
+   },
+   {
+    "id": "platform",
+    "crossingsBefore": 0,
+    "crossingsAfter": 8,
+    "unwound": true,
+    "digest": "ba3793801e66582e41718336d17f742a070709bfc509e5de1888f495105dd4d9"
+   }
+  ]
+ },
+ "summary": {
+  "m1": {
+   "laidOutCleanly": 30,
+   "bothPass": 29,
+   "unrelatedNodesMoved": 0,
+   "unrelatedEdgesRerouted": 0
+  },
+  "m0": {
+   "laidOutCleanly": 21,
+   "bothPass": 19,
+   "unrelatedNodesMoved": 343,
+   "unrelatedEdgesRerouted": 535
+  },
+  "unrelatedNodes": 388,
+  "unrelatedEdges": 578,
+  "flatCrossings": {
+   "m0": [
+    525,
+    575
+   ],
+   "m1": [
+    317,
+    317
+   ]
+  }
+ }
+}

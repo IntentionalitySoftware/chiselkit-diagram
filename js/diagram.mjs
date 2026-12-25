@@ -7,7 +7,7 @@ const decoder = new TextDecoder()
 /** @param {WebAssembly.Module} module */
 export function open(module) {
   let api = null
-  const call = (request) => {
+  const raw = (request) => {
     try {
       api ??= new WebAssembly.Instance(module, {}).exports
       const bytes = encoder.encode(JSON.stringify(request))
@@ -15,16 +15,18 @@ export function open(module) {
       new Uint8Array(api.memory.buffer, at, bytes.length).set(bytes)
       const length = api.ck_run() >>> 0
       const out = new Uint8Array(api.memory.buffer, api.ck_out_ptr() >>> 0, length)
-      return JSON.parse(decoder.decode(out))
+      return decoder.decode(out)
     } catch (error) {
       if (!(error instanceof WebAssembly.RuntimeError)) throw error
       // A trapped instance cannot be trusted again. Documents live with the caller.
       api = null
-      return { ok: false, code: "EngineUnavailable", message: "the engine stopped; it is safe to retry" }
+      return '{"ok":false,"code":"EngineUnavailable","message":"the engine stopped; it is safe to retry"}'
     }
   }
+  const call = (request) => JSON.parse(raw(request))
   return {
-    create: (graph) => call({ op: "create", graph }),
+    raw,
+    create: (graph, scene) => call({ op: "create", graph, scene }),
     verify: (document) => call({ op: "verify", document }),
     preview: (document, edits, baseTx) => call({ op: "preview", document, edits, baseTx }),
     apply: (document, edits, baseTx) => call({ op: "apply", document, edits, baseTx }),

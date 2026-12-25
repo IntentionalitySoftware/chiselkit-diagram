@@ -99,7 +99,9 @@ pub mod metrics {
     use super::*;
 
     fn cells(text: &str) -> Unit {
-        text.chars().map(|c| if c >= '\u{1100}' { 2 } else { 1 }).sum()
+        text.chars()
+            .map(|c| if c >= '\u{1100}' { 2 } else { 1 })
+            .sum()
     }
     pub fn node(label: &str, shape: Shape) -> (Unit, Unit) {
         let n = cells(label);
@@ -109,7 +111,11 @@ pub mod metrics {
         }
     }
     pub fn edge(label: &str) -> (Unit, Unit) {
-        if label.is_empty() { (0, 0) } else { ((7 * cells(label) + 14) * PX, 20 * PX) }
+        if label.is_empty() {
+            (0, 0)
+        } else {
+            ((7 * cells(label) + 14) * PX, 20 * PX)
+        }
     }
     pub fn header(label: &str) -> (Unit, Unit) {
         ((7 * cells(label) + 10) * PX, 16 * PX)
@@ -120,5 +126,10 @@ pub mod metrics {
 pub fn header(group: &Group, frame: Frame) -> Rect {
     let (w, h) = metrics::header(&group.label);
     let top = frame.rect().t + 4 * PX;
-    Rect { l: frame.x - w / 2, t: top, r: frame.x + w / 2, b: top + h }
+    Rect {
+        l: frame.x - w / 2,
+        t: top,
+        r: frame.x + w / 2,
+        b: top + h,
+    }
 }

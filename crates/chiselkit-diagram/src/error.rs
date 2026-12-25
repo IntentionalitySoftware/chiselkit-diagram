@@ -31,13 +31,18 @@ pub struct Failure {
 
 impl Failure {
     pub fn new(code: Code, message: impl Into<String>) -> Failure {
-        Failure { code, message: message.into(), details: Value::Null }
+        Failure {
+            code,
+            message: message.into(),
+            details: Value::Null,
+        }
     }
     pub fn with(self, details: Value) -> Failure {
         Failure { details, ..self }
     }
     pub fn to_json(&self) -> Value {
-        let mut out = json!({ "ok": false, "code": format!("{:?}", self.code), "message": self.message });
+        let mut out =
+            json!({ "ok": false, "code": format!("{:?}", self.code), "message": self.message });
         if !self.details.is_null() {
             out["details"] = self.details.clone();
         }

@@ -46,7 +46,11 @@ fn normal(shape: Shape, r: Rect, p: Point, q: Point) -> bool {
         let off = 2 * dx.abs() as i64 * h + 2 * dy.abs() as i64 * w - w * h;
         return off.abs() <= 4 * w.max(h);
     }
-    if vx != 0 { dx.abs() == w / 2 && dy.abs() <= h / 2 } else { dy.abs() == h / 2 && dx.abs() <= w / 2 }
+    if vx != 0 {
+        dx.abs() == w / 2 && dy.abs() <= h / 2
+    } else {
+        dy.abs() == h / 2 && dx.abs() <= w / 2
+    }
 }
 
 fn well_formed(points: &[Point]) -> bool {
@@ -61,7 +65,10 @@ fn well_formed(points: &[Point]) -> bool {
         if i > 0 && (segs[i - 1].0.0 == p.0) == (p.0 == q.0) {
             return false;
         }
-        if segs[..i.saturating_sub(1)].iter().any(|&s| meet(s, (p, q)) != Meet::Apart) {
+        if segs[..i.saturating_sub(1)]
+            .iter()
+            .any(|&s| meet(s, (p, q)) != Meet::Apart)
+        {
             return false;
         }
     }
@@ -85,14 +92,21 @@ pub fn crossings(a: &Route, b: &Route) -> (u32, bool) {
 
 pub fn total_crossings(scene: &Scene) -> u32 {
     let e = &scene.edges;
-    (0..e.len()).map(|i| (0..i).map(|j| crossings(&e[i], &e[j]).0).sum::<u32>()).sum()
+    (0..e.len())
+        .map(|i| (0..i).map(|j| crossings(&e[i], &e[j]).0).sum::<u32>())
+        .sum()
 }
 
 /// Every violation in the scene, in a fixed order.
 pub fn violations(graph: &Graph, scene: &Scene) -> Vec<Violation> {
     let mut out = Vec::new();
     let mut add = |fault, nodes: &[usize], edges: &[usize], groups: &[usize]| {
-        out.push(Violation { fault, nodes: nodes.into(), edges: edges.into(), groups: groups.into() })
+        out.push(Violation {
+            fault,
+            nodes: nodes.into(),
+            edges: edges.into(),
+            groups: groups.into(),
+        })
     };
     if scene.nodes.len() != graph.nodes.len()
         || scene.edges.len() != graph.edges.len()
@@ -103,7 +117,12 @@ pub fn violations(graph: &Graph, scene: &Scene) -> Vec<Violation> {
     }
     let boxes: Vec<Rect> = scene.nodes.iter().map(|f| f.rect()).collect();
     let zones: Vec<Rect> = scene.groups.iter().map(|f| f.rect()).collect();
-    let titles: Vec<Rect> = graph.groups.iter().zip(&scene.groups).map(|(g, &f)| header(g, f)).collect();
+    let titles: Vec<Rect> = graph
+        .groups
+        .iter()
+        .zip(&scene.groups)
+        .map(|(g, &f)| header(g, f))
+        .collect();
     for (i, (n, f)) in graph.nodes.iter().zip(&scene.nodes).enumerate() {
         if (n.width, n.height) != (f.w, f.h) {
             add(Fault::Mismatch, &[i], &[], &[]);
@@ -115,7 +134,11 @@ pub fn violations(graph: &Graph, scene: &Scene) -> Vec<Violation> {
         }
         for (k, z) in zones.iter().enumerate() {
             let inside = graph.group_of(i) == Some(k);
-            if if inside { !z.contains(boxes[i]) } else { z.overlaps(boxes[i]) } {
+            if if inside {
+                !z.contains(boxes[i])
+            } else {
+                z.overlaps(boxes[i])
+            } {
                 add(Fault::Containment, &[i], &[], &[k]);
             }
         }
@@ -135,7 +158,11 @@ pub fn violations(graph: &Graph, scene: &Scene) -> Vec<Violation> {
             }
         }
     }
-    let labels: Vec<Option<Rect>> = scene.edges.iter().map(|r| r.label.map(|f| f.rect())).collect();
+    let labels: Vec<Option<Rect>> = scene
+        .edges
+        .iter()
+        .map(|r| r.label.map(|f| f.rect()))
+        .collect();
     for (i, (e, r)) in graph.edges.iter().zip(&scene.edges).enumerate() {
         let size = r.label.map(|f| (f.w, f.h));
         if size != (!e.label.is_empty()).then_some((e.label_width, e.label_height)) {
@@ -152,12 +179,16 @@ pub fn violations(graph: &Graph, scene: &Scene) -> Vec<Violation> {
                 add(Fault::LabelOverlap, &[], &[i], &[j]);
             }
         }
-        for j in 0..i {
-            if labels[j].is_some_and(|m| l.overlaps(m)) {
+        for (j, m) in labels[..i].iter().enumerate() {
+            if m.is_some_and(|m| l.overlaps(m)) {
                 add(Fault::LabelOverlap, &[], &[j, i], &[]);
             }
         }
-        if !r.points.windows(2).any(|s| l.pad(16 * PX).overlaps(span(s[0], s[1]).pad(1))) {
+        if !r
+            .points
+            .windows(2)
+            .any(|s| l.pad(16 * PX).overlaps(span(s[0], s[1]).pad(1)))
+        {
             add(Fault::LabelDetached, &[], &[i], &[]);
         }
     }
@@ -193,14 +224,17 @@ pub fn violations(graph: &Graph, scene: &Scene) -> Vec<Violation> {
                 add(Fault::RouteThroughLabel, &[], &[i, j], &[]);
             }
         }
-        for j in 0..i {
-            if good[j] && crossings(r, &scene.edges[j]).1 {
+        for (j, o) in scene.edges[..i].iter().enumerate() {
+            if good[j] && crossings(r, o).1 {
                 add(Fault::SharedRun, &[], &[j, i], &[]);
             }
         }
         let head = arrow(p);
         if length(p[k - 2], p[k - 1]) < 10 * PX
-            || boxes.iter().enumerate().any(|(n, bx)| n != b && head.overlaps(*bx))
+            || boxes
+                .iter()
+                .enumerate()
+                .any(|(n, bx)| n != b && head.overlaps(*bx))
             || titles.iter().any(|t| head.overlaps(*t))
             || labels.iter().flatten().any(|l| head.overlaps(*l))
         {

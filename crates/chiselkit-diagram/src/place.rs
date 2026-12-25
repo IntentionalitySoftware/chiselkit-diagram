@@ -37,8 +37,11 @@ fn unit(v: f64) -> Unit {
 
 impl Placer for Dugong {
     fn place(&self, graph: &Graph, spacing: Spacing) -> Option<Placement> {
-        let mut g: Layered<NodeLabel, EdgeLabel, GraphLabel> =
-            Layered::new(GraphOptions { multigraph: true, compound: true, directed: true });
+        let mut g: Layered<NodeLabel, EdgeLabel, GraphLabel> = Layered::new(GraphOptions {
+            multigraph: true,
+            compound: true,
+            directed: true,
+        });
         g.set_graph(GraphLabel {
             rankdir: match graph.direction {
                 Direction::TopBottom => RankDir::TB,
@@ -54,7 +57,14 @@ impl Placer for Dugong {
         // Indexes keep node, group and edge names from colliding upstream.
         let (node, group) = (|i: usize| format!("n{i}"), |i: usize| format!("g{i}"));
         for (i, n) in graph.nodes.iter().enumerate() {
-            g.set_node(node(i), NodeLabel { width: px(n.width), height: px(n.height), ..Default::default() });
+            g.set_node(
+                node(i),
+                NodeLabel {
+                    width: px(n.width),
+                    height: px(n.height),
+                    ..Default::default()
+                },
+            );
         }
         for i in 0..graph.groups.len() {
             g.set_node(group(i), NodeLabel::default());
@@ -80,11 +90,20 @@ impl Placer for Dugong {
         let frame = |id: String| {
             let z = g.node(&id)?;
             let all = [z.x?, z.y?, z.width, z.height];
-            all.iter().all(|v| v.is_finite()).then(|| Frame { x: unit(all[0]), y: unit(all[1]), w: unit(all[2]), h: unit(all[3]) })
+            all.iter().all(|v| v.is_finite()).then(|| Frame {
+                x: unit(all[0]),
+                y: unit(all[1]),
+                w: unit(all[2]),
+                h: unit(all[3]),
+            })
         };
         Some(Placement {
-            nodes: (0..graph.nodes.len()).map(|i| frame(node(i))).collect::<Option<_>>()?,
-            groups: (0..graph.groups.len()).map(|i| frame(group(i))).collect::<Option<_>>()?,
+            nodes: (0..graph.nodes.len())
+                .map(|i| frame(node(i)))
+                .collect::<Option<_>>()?,
+            groups: (0..graph.groups.len())
+                .map(|i| frame(group(i)))
+                .collect::<Option<_>>()?,
         })
     }
 }

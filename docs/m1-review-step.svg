@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 464" width="716" height="464" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" text-anchor="middle"><rect width="100%" height="100%" fill="#fff"/>
+<text x="16" y="18" text-anchor="start" font-weight="bold">Before</text><g transform="translate(16 42)"><polyline points="128,64 192,64" fill="none" stroke="#556" stroke-width="1.6"/><polygon points="192,64 182,59 182,69" fill="#556"/>
+<polyline points="400,64 536,64 536,32 552,32" fill="none" stroke="#556" stroke-width="1.6"/><polygon points="552,32 542,27 542,37" fill="#556"/>
+<polyline points="358.390625,80 512,80 512,96 532,96" fill="none" stroke="#556" stroke-width="1.6"/><polygon points="532,96 522,91 522,101" fill="#556"/>
+<rect x="0" y="42" width="128" height="44" rx="3" fill="#fff" stroke="#334" stroke-width="1.4"/><text x="64" y="64" dy=".34em" >Submit order</text>
+<polygon points="296,24 400,64 296,104 192,64" fill="#fff" stroke="#334" stroke-width="1.4"/><text x="296" y="64" dy=".34em" >Payment OK?</text>
+<rect x="552" y="2" width="112" height="44" rx="3" fill="#fff" stroke="#334" stroke-width="1.4"/><text x="608" y="24" dy=".34em" >Ship order</text>
+<rect x="532" y="82" width="152" height="44" rx="3" fill="#fff" stroke="#334" stroke-width="1.4"/><text x="608" y="104" dy=".34em" >Notify customer</text>
+
+<text x="451" y="50" dy=".34em" font-size="11" fill="#234a7a">approved</text>
+<text x="441.390625" y="94" dy=".34em" font-size="11" fill="#234a7a">rejected</text></g><text x="16" y="250" text-anchor="start" font-weight="bold">After splitEdge on “rejected”</text><g transform="translate(16 274)"><polyline points="128,64 192,64" fill="none" stroke="#556" stroke-width="1.6"/><polygon points="192,64 182,59 182,69" fill="#556"/>
+<polyline points="400,64 536,64 536,32 552,32" fill="none" stroke="#556" stroke-width="1.6"/><polygon points="552,32 542,27 542,37" fill="#556"/>
+<polyline points="296,104 296,144 324,144" fill="none" stroke="#1558c0" stroke-width="2.2"/><polygon points="324,144 314,139 314,149" fill="#1558c0"/>
+<polyline points="460,144 512,144 512,112 532,112" fill="none" stroke="#1558c0" stroke-width="2.2"/><polygon points="532,112 522,107 522,117" fill="#1558c0"/>
+<rect x="0" y="42" width="128" height="44" rx="3" fill="#fff" stroke="#334" stroke-width="1.4"/><text x="64" y="64" dy=".34em" >Submit order</text>
+<polygon points="296,24 400,64 296,104 192,64" fill="#fff" stroke="#334" stroke-width="1.4"/><text x="296" y="64" dy=".34em" >Payment OK?</text>
+<rect x="552" y="2" width="112" height="44" rx="3" fill="#fff" stroke="#334" stroke-width="1.4"/><text x="608" y="24" dy=".34em" >Ship order</text>
+<rect x="532" y="82" width="152" height="44" rx="3" fill="#fff" stroke="#334" stroke-width="1.4"/><text x="608" y="104" dy=".34em" >Notify customer</text>
+<rect x="324" y="130" width="136" height="44" rx="10" fill="#e2edff" stroke="#1558c0" stroke-width="2.4"/><text x="392" y="152" dy=".34em" >Manual review</text>
+
+<text x="451" y="50" dy=".34em" font-size="11" fill="#234a7a">approved</text>
+<text x="257" y="130" dy=".34em" font-size="11" fill="#234a7a">rejected</text>
+</g>
+</svg>
