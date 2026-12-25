@@ -1,0 +1,21 @@
+[package]
+name = "chiselkit-diagram"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT OR Apache-2.0"
+description = "Headless, deterministic flowchart core with stable incremental layout"
+repository = "https://github.com/IntentionalitySoftware/chiselkit-diagram"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "chiselkit-diagram"
+path = "src/main.rs"
+
+[dependencies]
+dugong = "=0.12.4"
+dugong-graphlib = "=0.12.4"
+serde_json = "=1.0.157"
